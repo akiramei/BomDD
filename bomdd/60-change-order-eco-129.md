@@ -370,3 +370,37 @@ work to check); how that product runs it in practice was not looked at.
 U2-U4. No design is written here. A way that stops the worker by the harness's permissions was declined before for reasons
 that still hold (EXP-20261010-02) and is not proposed again. `status: filed` stays; `required_gates` is unchanged until the
 design is.
+
+## Revision 3 (2026-12-04, after `45012da`, before manufacture) — where it sits in BomDD, and who decides the conditions
+
+Two statements of the user, in answer to the direction the producer had sketched (the worker as a separate, bounded run):
+
+> BomDDでは、Control Plan/M-BOM/Routingの担当が作業指示を行います。この時、指示を受けたAIに対して、Routing担当が完了条件を決めて
+> 監視者を付けると考えていました。
+
+> 「私と条件を共有する」は、Routing担当が私に完了条件を伝えるだけでよい。裁定は不要です。もし、完了条件が不適切だった場合は、
+> 現場の修正ではなく、工程の見直しやルール作りの範疇と考えています。
+
+**What they settle (rulings; they change the request of section 1 and Revision 1):**
+
+- **Who decides the completion conditions**: the one who derives the Routing and issues the work instruction (playbook: the
+  orchestrating AI that derives M-BOM, Control Plan and Routing). The conditions belong to the work instruction, not to the
+  ECO's filing.
+- **Sharing is telling.** The Routing owner tells the user the conditions; no ruling is asked and no stop waits for an answer.
+  P1's "shown at the filing stop, and the answer recorded" and the filing step of P3 fall away in that form.
+- **A watcher is attached to the AI that received the instruction**, by the Routing owner. The evaluator of U3 is that
+  watcher: it does not wait to be called by the worker.
+- **A completion condition that turns out to be wrong is not repaired on the floor.** Neither the worker nor the watcher
+  changes it during the work; it goes to a review of the process or to rule-making.
+
+**The producer's readings of these words (not rulings):** the event the watcher acts on is written by the Routing owner in the
+work instruction; "a review of the process or rule-making" is, in this repository's terms, a process ECO or a return to the
+method, and the product at hand keeps the paths it already has (a golden that fails returns to the same change).
+
+**What does not survive from the earlier text:** the conditions "written from the requester's words at filing and shown at the
+filing stop" (P1, P3); the reviewer "called at the completion check" (A1, as a caller's step); the direction sketched in the
+report of Revision 2 where an unnamed "side that starts the runs" held the control. The report of findings outside the
+conditions and the requester's choice among them (P1, A3) are not touched by these statements.
+
+**State.** Unchanged: the design is to be made again, now on this frame — work instruction, completion conditions decided by
+the Routing owner and told to the user, a watcher who judges at an event and takes the work away. No design is written here.
