@@ -234,3 +234,97 @@ Conditions are frozen at filing; results go to the closing section.
 - 未収束事項: the form (no round at zero); K6, which the user has not seen and which makes the kit's R10 differ from the
   product's; D1 and D5 above. Whether the rule shortens the work after the first pass is a prediction and is not verified
   here.
+
+## Revision 1 (2026-12-04, after the filing commit `addd69a`, before manufacture)
+
+**Why.** After the filing was reported, the user pasted into this session an excerpt of the conversation in which the
+product rule was made ("以下はやり取りの一部です。"). It carries no instruction to this session; it is input. Read against
+sections 1-3, the filed request leaves out things the user asked for there in so many words, and one of the producer's
+details (K6) runs against the flow the user confirmed there. Source of the quotations below: that excerpt as pasted; apart
+from the two sentences the product's R10 itself quotes, they were not compared with the product's records.
+
+Sections 0-3 above stay as filed. Where this revision and a filed sentence differ, this revision is the one read.
+
+### Completion conditions of this ECO (from the user's words; shown with this revision — not yet answered)
+
+The filed order had none. The user's words in this session: the trouble (an AI that has met the purpose sets itself another
+goal and keeps working, and 「それを何とかしたい」); 「ViewTubeではその対策を行い、これに期待しています。」; and 「測るものを付ける」.
+
+- **C1 — the countermeasure taken in that product is in the kit.** Checked against what the user asked for there (A1-A3 below)
+  and what the filed P1 already carries (the report, the requester's choice).
+- **C2 — something measures it.** On a product history, a number comes out for the work done after the purpose was met.
+
+The purpose itself — that such work gets shorter — is **not** a condition this ECO can be judged on: no number appears until a
+product uses the kit (section 2).
+
+**The producer's readings, not conditions:** the number R10 and leaving R9 unused; the R8 sentence's wording (P2); the two
+trailer names, their value forms and the cause words (P4, K2); the tool's name, its output lines and C20c (P5); K1, K3, K4, K5;
+N1 and N2 below; the item in playbook §8.5 (P6); every figure and arm in V1-V6. The user chose none of these; each can be
+changed without touching C1 or C2.
+
+### A — taken in from the user's words
+
+- **A1 — a reviewer who judges the completion conditions.** 「指示内容に対して、完了条件を定め、私と条件を共有する。完了条件を
+  満たしているかを判断するレビュアーを立てるようにして。」 P1 gains: the completion check and the report are judged by a reviewer
+  in a fresh context that does not read the worker's transcript and judges from the requester's side. Its inputs, and nothing
+  else: the requester's words verbatim, the completion conditions, the producer's readings listed as not conditions, and what
+  is judged with its evidence. It returns a verdict per condition and one conclusion (met, not met, not judgeable), recorded
+  in the ECO. **Whether a finding shows a condition not met is judged by that reviewer or the requester, never by the
+  worker.** As filed, the worker could judge "not met" itself and go on under the cause `condition`, and the count's main
+  number (no cause) would stay at zero.
+- **A2 — the completion check holds the conditions and nothing else.** No value that is only the producer's reading is in it.
+  In the excerpt the user asks what happens when a worker that has not reached its own reading does not regard the work as a
+  candidate at all; the answer ruled into the product's R10 (its step 2) is that the first pass is the pass of a check made
+  of the conditions only, so it does not wait on the worker's view of its own work.
+- **A3 — the order of the flow, with the heavy inspection once at the end.** 「作業完了->完了条件を確かめる->合格なら打ち切り/
+  不合格なら継続->レビューで指摘->指摘内容を直す」; on which findings are corrected, 「判断できる作業者、レビュアーは存在しない
+  のでは？」 — the requester chooses; and 「影響範囲だけテストして、単体で動作することが確実になり、最後に重いテストをするはず。」
+  The kit's flow under R10 is therefore: work with light tests only (the build, the ECO's probes, the changed test classes) →
+  the completion check → on its first pass, the cut-off and the first-pass commit (K1) → the juxtaposition (R7) and the review
+  (R8) → the report → the requester chooses → only the chosen findings are corrected, with light tests → the full mechanical
+  acceptance once, on the final form → the golden (golden n/a: the acceptance request).
+
+### B — the producer's details that are withdrawn
+
+- **K6 is withdrawn.** It put the report at the golden presentation; the full acceptance would then run before the choice and
+  again after every chosen correction.
+- **P3's "the completion check after the mechanical acceptance" is withdrawn**; A3 gives the order.
+- **The report of 2026-12-04 said the order of inspection weight differs by product and would not be added. That is taken
+  back**: it is in the user's words.
+
+### C — decisions the withdrawal makes necessary (the producer's readings; not seen by the user; not converged)
+
+- **N1 — how R4 counts the new stop.** The report is a stop before the golden. The kit's R4 names two kinds of human gate; it
+  gains one clause, as it did for the looped route: the report stop is where the requester chooses which findings are
+  corrected, counted under the ruling kind, and the kinds stay two.
+- **N2 — a fourth cause word, `inspection`**: a commit that repairs a red of the full mechanical acceptance on the final form.
+  Without it such a repair would be counted as no cause.
+
+### What V1-V6 read
+
+No gate is added and `required_gates` is unchanged. V1 reads P1 as revised (A1, A2, the flow of A3, N1). V2 reads P4 with four
+cause words; its arms gain `inspection` as a counted cause. V4 reads the flow of A3 (the first-pass commit comes before the
+full acceptance). V3, V5 and V6 are as filed.
+
+### Corrections of the filed text
+
+- P3's correction of one line in `/eco-turn` stands under "the six parts as shown to the user"; the user was shown three
+  skills, not that line.
+- K1 calls the first-pass commit "the same shape" as the looped route's candidate commits. Only the absence of a state
+  transition is the same; `pass(eco-NNN):` is a new prefix, and whether the commit-msg hook accepts it is a prediction (V4).
+- The /preflight row gives ECO-079 as "implemented since 2026-09-15". That is the entry's date field; the day it became
+  implemented was not read.
+
+### The trajectory after the ruling
+
+The cut-off was ruled on 6 → 2 → 1. Since then: at the writing of the order, 2 (K1, K6); at the reading after the filing
+commit, 2 (no judge; the order of inspection) and the three corrections above; at the user's excerpt, 2 more (the check could
+hold a reading; the order had no completion conditions of its own), one disposition reversed (the order of inspection) and
+one detail withdrawn (K6), which brought N1 and N2. **The basis of the ruling has changed**; the design is 未収束, and sending
+it back is one of the answers open to the user.
+
+### What still differs from the product's R10 after this revision
+
+The kit's text names no drawing comparison at a drawn viewport, no capture plans and no acceptance project — those are that
+product's instruments; the kit says R7, R8 and "the full mechanical acceptance". The product's rule has no trailers and no
+count. N1 exists only in the kit.
