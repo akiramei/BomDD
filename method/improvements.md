@@ -10866,3 +10866,7 @@ ViewTube に何も書いていない。上の表は開始時の判定のまま�
   - 2 例目の条件: 別の製品または別の回で、還元の依頼が製品リポの中の起票になった事例。対照= 製品のセッションが候補と出典を挙げ、BomDD 側の `/lesson-promote` に渡した事例。
   source: ViewTube ECO-VT-287
   evidence: ViewTube `bomdd/eco/ECO-VT-287.md` の §3・§9(`f7e000e6`)と §26(`6e6cd6b0`)。BomDD `method/templates/product-profile/change-management.md` §1
+- [open] EXP-20261204-06 — **重い検査を最後の形に 1 回だけ走らせる順は、BomDD ECO-129 の範囲に入れなかった。判断の時点は、製品が R9 の下で ECO を 3 件回したとき**(user の言葉: 「影響範囲だけテストして、単体で動作することが確実になり、最後に重いテストをするはず。」。ECO-129 の設計は、重いコマンドを完了の確認の外に置けるところまでで、`/eco-fix` 手順 3 は COMPLETE のたびに走る。見るもの= `watched-run.py count` の出力と、完了の後に機械受入を走らせた回数)
+  - Machine face: なし(ECO-129 が適用されるまで、数える道具が無い)。
+  source: BomDD ECO-129
+  evidence: BomDD `bomdd/60-change-order-eco-129.md` の Revision 1(A3)と Revision 7(7.7)

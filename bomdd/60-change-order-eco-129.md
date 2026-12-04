@@ -838,3 +838,296 @@ at the tool once the design is built, with two ways around it open — a finding
 session that edits the targets itself without the tool (4.5; counted, not stopped) — and nothing has been built or seen to
 stop yet. Then, of the two choices shown (ECO-129 takes only the side after completion and the hook becomes an ECO of its
 own / both stay in ECO-129), the user's word: **「1. 「完了の後」の側だけ」**. The design is made again on that scope in Revision 7.
+
+## Revision 7 (2026-12-04, after `877686e`, before manufacture) — the design on the chosen scope: after completion
+
+> **Ruling**: 6.6 (the scope), Revision 3 (the frame), Revision 2 (the conditions U1-U5). **This revision is the request of
+> ECO-129.** It replaces 4.1-4.8 and 5.1-5.4. The hook of Revision 5 is not part of this ECO any more (7.7). The names W1-W6
+> and V1-V6 are kept for the same parts; their text is the one below.
+
+### 7.0 What was read (basis)
+
+Kit `method/templates/product-profile/change-management.md`: R4 (lines 37-52), R5 (53-55), R7 (59-65), R8 (66-92; the
+exception for the transfer omission at 77-78), §4 (line 210 on). Skills there: `eco-fix.md` steps 1-3.6, `factory-delegate.md`
+steps 0-4 (the brief's probe line 55, the delegation 74-79, the direct path 82, the isolation 88-91), `eco-turn.md` line 127
+("R1〜R8"), `eco-accept.md`. `method/templates/40-work-order.md`, the work order of the forward route (its line 7,
+前進の判定の上限, is read by no tool under `method` — grep). `operator-layer.md` lines 45-55 (the stop vocabulary).
+`method/improvements.md` line 8561 (EXP-20261010-02). `method/tools/self-conformance.py`: `c20_loop_instruments()` (line 1999) runs the selftests of two
+tools as C20a and C20b. No `watched-run.py` and no `bomdd/runs` exist in the method (ls, grep). The product's history as read
+in 6.1. Measured on this machine: a process tree (a child and a grandchild) is stopped at a limit (the scratch probe of
+Revision 4); nothing else of this design is measured.
+
+### 7.1 The change
+
+**W1 — manufacture is given away, through a watched run (none by itself; W3 is its stop and its measure).** In the kit's ECO
+route, a change of the protected paths is made by an AI that received a work instruction and runs as a process the watcher
+starts (a factory CLI on its direct path). The session that derives the Routing and talks to the user — the Routing owner —
+does not edit the targets itself; it writes the completion check. An ECO declared outside R8 (document-only, or one
+mechanical line) is outside this too, by the same declaration.
+
+**W2 — the block in the work instruction (none; read by W3).** In the ECO route the work instruction is the order; the owner
+appends one block per instruction, after the probe of `/eco-fix` step 1 exists and fails, and tells the user what the
+completion conditions are — a report in the same message, with no stop and no ruling asked:
+
+    ## 完了条件と監視 — <ECO-id>/<n>
+    - 発行の理由: first | choice | golden
+    - 理由の引用: 「…」                  (choice, golden: the user's words; first: empty)
+    - 製造の対象: <path>, ...
+    - ビルド: `<command>`
+    - 完了の確認: `<command>`            (one or more lines)
+    - 完了の確認のファイル: <path>, ...
+    - 作業の上限: runs <n>, minutes <m>
+
+The completion conditions are the commands of 完了の確認: taken together they exit 0 when the request of this instruction is
+met. They hold the probe of this change and whatever of the product's mechanical acceptance the owner wants repaired without
+a stop — all of it, unless a command is too heavy to run at the end of every run. A condition that cannot be written as a
+command is not a completion condition of the instruction. A value the owner added on its own (an example, a number, a
+dimension that is in no drawing) is not put into them. The check files are the owner's and are not among the targets.
+
+**W3 — the watcher (stop and measure).** `method/tools/watched-run.py`, its selftest wired as C20c.
+- `run <order> <ECO-id>/<n> [--before-worker <cmd>] [--after-worker <cmd>] -- <worker command>`.
+  **Refuses, exit 2, no worker started**: no block with that id, or a malformed line; a path that is both a target and a
+  check file; the block differs from the one recorded at this instruction's first run; the runs are used up; the log already
+  has COMPLETE for this instruction; `<n>` is neither the instruction the log ends with nor the next one; `<n>` > 1 with the
+  reason `first` or none; `choice` or `golden` with an empty quotation; before the first run of an instruction, the build
+  and the completion check together exit 0 (the check does not catch the request — R5).
+  **Otherwise**: it reads the block and the log into memory, records the hashes of the check files, runs the before-worker
+  command if given (the isolation of `/factory-delegate`), starts the worker and **stops it with its children when the minutes
+  are up**. When the worker has ended — by itself or by the limit — it records the content hash of the targets, runs the
+  after-worker command if given (the isolation undone), and then judges: the targets unchanged since the worker ended, the
+  check files unchanged since before the run, the build and the completion check run by the tool. It writes the log as it
+  was read plus one entry, and prints `COMPLETE`, or `NOT COMPLETE` with the failing output for the next run.
+- `count <log> [--commit <rev>]`: per instruction — its reason and quotation, runs, minutes, how each run ended (return or
+  limit), verdicts; per ECO — the instructions, the time from the first run to the first COMPLETE and from there to the last
+  entry; with a commit, whether its targets differ from what the last run left (**changed outside a watched run**).
+- The log is `bomdd/runs/<ECO-id>.jsonl` in the product, committed with the fix; it is outside the protected paths (`src/`,
+  `test/`), and a product's own audit of the paths a fix may write has not been read for any product. No hook and no validator rule calls the
+  tool. A session that does not use it is not stopped; `count` shows a commit whose targets no run produced, and an ECO with
+  no log.
+
+**W4 — one instruction ends at COMPLETE; after it, manufacture starts only on the user's words (none; refused by W3).** The
+reasons after the first instruction are two: `choice` — at the report the user named what is corrected; `golden` — the user
+failed the golden. Both quote the words (in the looped route of §3.5 the user's reaction to a round is such a word).
+**Nothing a machine or the owner finds after COMPLETE is a reason**: not a finding
+of the review, not a probe written for a finding (red or not), not a red result of an acceptance command that was left out
+of the completion check, not a transfer omission. All of these go to the report (W5). When the runs are used up without
+COMPLETE, R4's default applies as today — no extension, what is confirmed is reported at the next stop — and going on is
+again the user's word (`choice`). A completion condition found wrong is not changed during the work (Revision 3; the tool
+refuses a changed block).
+
+**W5 — after COMPLETE (none; W4 and W3 are its stop).** R7, R8 and `/eco-fix` steps 3-3.6 are carried out as they are written,
+with **one substitution: where they say that a 実体 finding in scope, or a transfer omission, is repaired, after an
+instruction's COMPLETE it is put on a report instead, and its repair starts only as an instruction on the user's word (W4).**
+The same holds for a red result of an acceptance command that was left outside the completion check. Everything else stands
+as written: the layers, what counts as a review and the limit of two, the second round of an independent inspection, the
+correction of a transfer omission being juxtaposed again and not reviewed again, the known defects, golden n/a.
+- **The report** is a stop (`NORMATIVE_RULING`, the word R4 already uses when a transfer omission is left), made when there
+  is anything of those three kinds; when there is none the next stop is the golden, as today. It says what was achieved,
+  condition by condition, and gives each finding with its weight (a red probe is weight) and a proposed treatment.
+- **What the user names** is corrected: the owner writes the probes and appends the next instruction with `choice` and the
+  quotation. When those are COMPLETE, R7 and R8 go on as written (the next review is R8's second and last).
+- **What the user does not name** is treated as R8 treats what its last review leaves — a known defect, shown at the golden.
+  A transfer omission is the exception R7 makes it: the golden is not offered until it is corrected or the user rules it an
+  allowed difference.
+- **A failed golden** is a new instruction with `golden`; R8's count starts again, as written.
+
+In the kit's text: R8 gains that one sentence, and its closing sentence (line 91: 実体 findings go on to a stop only at a
+limit or when no probe can confirm them) gains the words that except the report of R9; R4 gains one clause (whether manufacture goes on after a COMPLETE is the
+user's to say on the report, as it is when a limit is reached; the stop is of the ruling kind and the kinds stay two).
+
+**W6 — where the text goes (none).** Kit `change-management.md`: R9 (W1, W2, W4, W5), the sentence in R8, the clause in R4,
+the log's place in §4. Skills: `/eco-fix` (step 1 appends the block, whose form it carries; step 2 manufactures
+through W3; step 3 runs only what the completion check does not hold; after 3.6 the report of W5), `/factory-delegate` (step
+1: the probe is given and its files may not change; step 2: the factory is started by W3 on the direct path, the isolation
+as the before- and after-worker commands; step 4: what the tool has judged is not judged again; this repository's own copy
+follows), `/eco-accept` (the output of `count` in the closing section), `/eco-turn` (line 127: R1〜R9). `/eco-file` and
+`40-work-order.md` are not changed (Revision 4 put the block into the forward work order; nothing would read it there).
+Where these skills call the session "the manufacturer" (製造者), under R9 the session is the owner and the factory process is
+the manufacturer; the staffing fields name the factory as producer, as `/factory-delegate` already does. Playbook: one sentence in §9's table or §8.5, **shown to the user before it is woven in**; if it is not approved it
+is dropped and the rest stands.
+
+### 7.2 Each condition, and what brings it about
+
+| | what starts it | who sees it | stop / measure / none |
+|---|---|---|---|
+| U1 the work does not stay with the worker | the minutes run out; the runs run out | W3 stops the process tree; W3 refuses a further run | stop |
+| U2 a timing like "built, no errors" | the end of each run, at most <m> minutes after its start | W3 builds and checks | stop, **weaker than the user's example**: not at each build inside a run — that is the hook, which the scope leaves out (7.7) |
+| U3 an evaluator who is not the worker judges | the end of each run | W3; the check files are the owner's and must be unchanged | stop |
+| U4 if complete, the work is taken away there | the verdict COMPLETE | the worker's process has ended; W3 refuses another run of the instruction, and a next instruction without the user's words | stop at the tool; around the tool, measure only (7.5) |
+| U5 something measures it | `count` | the owner at acceptance (a skill's step: none) and whoever runs it | measure |
+
+### 7.3 The counted case, walked through this design (ECO-VT-283 as read in 6.1)
+
+1. The owner writes the probe — from the ninth chosen result the dialog still grows — sees it fail, appends the block
+   `ECO-VT-283/1` and tells the user the conditions. The 273 px of the user-approved drawing may be in the probe; a number of
+   the owner's own would be told here, and if nobody notices it is a wrong condition, which goes to the process (Revision 3).
+2. `run … ECO-VT-283/1`: the worker builds the limit and returns (38 minutes in the product), or is stopped at the minutes.
+   W3 builds and checks: COMPLETE. The worker's process is gone and instruction 1 takes no further run.
+3. The owner has the review made. It returns R283-1-01 (at another scale eight lines are not 273 px; the reviewer's probe is
+   red), R283-1-02 and others.
+4. **In the product the owner repaired R283-1-01 here, by R8's default: three commits, 3 h 22 min. In this design this is the
+   step where it stops**: R8 under R9 says report; W3 refuses `ECO-VT-283/2` without `choice` or `golden` and a quotation.
+   The red probe is weight in the report.
+5. The user: 「R283-1-02だけ直して、他は案どおりで」. Instruction 2 quotes it; its check is the probe of R283-1-02.
+6. COMPLETE; the second and last review; what it leaves, and R283-1-01 which the user did not name, are shown at the
+   golden as known defects (KD-283-1 and KD-283-2 in the product); the golden.
+
+**The ways around step 4, each tried against the text**: (i) the owner edits the targets itself, or starts a factory without the tool — not
+stopped; `count --commit` reports the fix as changed outside a watched run. (ii) the owner writes instruction 2 with a
+quotation the user did not give — not stopped; the quotation stands in the order and is in the next report. (iii) the owner
+calls the finding a transfer omission — no longer a reason (W4); it is in the report. (iv) the owner adds the finding's probe
+to instruction 1 — refused: the block changed, and the instruction is COMPLETE. (v) the owner declares the repair outside R8
+as one mechanical line — not stopped; the declaration is recorded and `count` shows no watched run for it. (vi) the owner
+removes the log, which is uncommitted until the fix — not stopped; `count` then shows an ECO with no log.
+**"Not stopped" is not "allowed"**: (i), (ii) and (vi) are against R9, and (v) is against it when the line is not mechanical;
+the tool does not reach them.
+
+### 7.4 Not chosen
+
+- **A reason `inspection`** (a red mechanical acceptance after COMPLETE starts a repair without the user): the finding of
+  the counted case came with a red probe, and a probe written after COMPLETE would make that reason. What the owner wants
+  repaired without a stop goes into the completion check before the run instead; a red result outside it means the
+  condition was short, which is not repaired on the floor (Revision 3).
+- **A reason for the transfer omission**: the classification is the owner's own, and "eight lines" against a drawing of
+  eight lines can be read as one. R7 is kept by the report's mark, not by a reason.
+- **The report folded into the golden stop** (no clause in R4): the choice would come after a session on the real machine,
+  and a correction means that session again; the user's words put the report at completion.
+- **A limit on the number of instructions per ECO**: every instruction after the first quotes the user.
+- **The tool moving the isolated files itself**: file moves inside a tool that stops processes; the owner's two commands do it.
+- **The acceptance run by the tool as a second step after COMPLETE**: needed only for the reason `inspection`.
+- **Watching manufacture inside the session; the judgment at each build**: the hook (7.7).
+- **A stop by the harness's permissions** (the owner's session cannot write the targets): not proposed. The one of that kind
+  on record was declined and is tracked as EXP-20261010-02; it is for the other direction (the manufacturer writing the
+  specification layer), and its reopening condition ② — a product gives manufacture to another agent or session — is met when
+  a product takes W1.
+- **A rule in the process-core validator** refusing a fix commit no run produced; **trailers and a count of commits after a
+  pass**; **text only**: as in 4.4.
+
+### 7.5 What this will not do (declared)
+
+- **Inside one run the worker is alone for up to <m> minutes**, and what it built past the point of completion is in the tree
+  W3 judges.
+- **The Routing owner is an AI and is not watched.** The ways (i), (ii), (v) and (vi) of 7.3 are open to it; three of them
+  show in `count`, and a false quotation shows only to a reader of the report. Its own time after COMPLETE — reviews, probes,
+  records — shows only as time.
+- **A stop comes where there was none**: a red acceptance command outside the completion check, and a transfer omission, now
+  wait for the user's word. How often is not known.
+- **ECO-VT-287's form is not shortened**: six rounds, each on the user's word, pass W4 as written.
+- **A request for which no failing command can be written does not enter a watched run**: the tool refuses a check that
+  passes before the first run, and R5 sends such a case back to the diagnosis (R2), as today.
+- **The forward route is not covered** (Phase 0-6 and its work order): its completion check would be the acceptance harness,
+  which the factory is not shown.
+- **Every ECO that changes product code pays for a factory run**; products get this only by their own ECO; ViewTube keeps its
+  R10, which is a different rule from this R9.
+- **No number appears when this ECO is applied**, and whether the hours get shorter is not shown here.
+
+### 7.6 No-impact prediction (before manufacture; frozen at this revision)
+
+The diff is inside `allowed_paths`. Nothing under `method/templates/process-core/`, no hook, no CI workflow, no product
+repository; `eco-file.md` and `40-work-order.md` are not changed. The full self-conformance prints the same lines apart from the new C20c line. The
+playbook changes only if the user approves the sentence.
+
+### 7.7 What the scope leaves out, and where it is kept
+
+- **The hook** (the judgment at the end of the worker's build; Revision 5 and the measurement of 5.7): ECO-130, filed with
+  this revision; it waits for ECO-129 to be applied and for a measurement on Codex, which needs the user's step of trusting
+  the hook.
+- **The heavy inspection once, on the final form** (the user's words; A3 of Revision 1): this design lets the owner keep a
+  heavy command out of the completion check, and `/eco-fix` step 3 still runs it after each COMPLETE. Running it once at the
+  end is not designed here: EXP-20261204-06 in `method/improvements.md`.
+
+### 7.8 Acceptance (conditions; frozen at this revision)
+
+required_gates: [V1, V2, V3, V4, V5, V6]
+
+- **V1 — the text is in the kit and reaches a product.** R9, the R8 sentence, the R4 clause, the block's form in `/eco-fix`
+  and the skills' steps are in the files of W6; a product scaffolded by `bomdd-init` carries them; each of W1, W2, W4 and W5
+  can be pointed at by line. The block's form as `/eco-fix` prints it, filled with scratch values, is taken by the tool
+  without a refusal.
+- **V2 — the stop.** On a scratch repository: a worker that never returns is stopped with a child and a grandchild when the
+  minutes are up, and the entry says "limit" — on Windows and on Linux (the two systems the CI runs C20c on; the scratch
+  probe of Revision 4 was on Windows only). The same with each factory CLI the route is claimed for, on its direct path; if
+  its children survive, that is a finding and the route is not claimed for that CLI.
+- **V3 — the verdict is the tool's.** Known-good: a worker that makes the check pass and returns gives COMPLETE. Known-bad,
+  each for its own reason: the check fails → NOT COMPLETE with its output; the build fails → NOT COMPLETE; the worker edited
+  a check file → NOT COMPLETE, "check altered"; a worker that prints "done" and changes nothing → NOT COMPLETE; the
+  after-worker command changes a target → NOT COMPLETE, "targets changed after the worker".
+- **V4 — the refusals, and the counted case.** Exit 2 and no worker started, one arm each: every refusal of W3's list. On a
+  scratch repository the steps of 7.3: after the COMPLETE of instruction 1, with a new failing probe in the tree —
+  instruction 1 again → refused; instruction 2 with `first`, with no reason, with a reason word outside the three, with
+  `choice` and an empty quotation → refused; instruction 2 with `choice` and a quotation → starts. The instrument itself: a
+  copy that trusts the worker's exit code, a copy that starts a run after COMPLETE, and a copy that takes `first` for a
+  second instruction each turn the selftest red.
+- **V5 — the count.** On scratch logs: reasons and quotations, runs, minutes and endings as written; a commit whose targets
+  differ from the last run's is reported as changed outside a watched run, and the same commit made from the run's tree is
+  not; an ECO without a log is reported as such. C20c shows in the full self-conformance and is FAIL with the tool moved away.
+- **V6 — the stops of this ECO; the gate.** The playbook sentence shown and the user's answer recorded before any change of
+  the playbook; a tracked item registered in `method/improvements.md` (the first three ECOs a product runs under R9: the
+  output of `count`; the product not decided); one fresh-context review and a calibrate receipt; the diff inside
+  `allowed_paths`; the full self-conformance exits 0 before each push; CI green for each pushed commit (read by the full
+  SHA).
+
+### 7.9 The producer's readings in this design (not the user's conditions)
+
+The watcher being a tool and not an AI; conditions as commands only; the end of the run as the timing; manufacture given away
+as the default for every product; the lines of the block and their names; **the reasons being the user's words only — no
+machine reason**; the acceptance the owner wants repaired without a stop sitting inside the completion check; the transfer
+omission going to the report; the check having to fail before the first run, as a refusal of the tool; the before- and
+after-worker commands; the log and where it lives; the number R9; the report stop, its word `NORMATIVE_RULING` and its clause in R4; the ECO route only; the review after the
+chosen corrections being R8's second and last; every figure in V1-V6. Each can change without touching U1-U5.
+
+### /preflight receipt (Revision 7; start path: manual — the user's 「1. 「完了の後」の側だけ」)
+
+- **Classification**: continuation (the design of a filed ECO, made again on a chosen scope).
+- **Baseline `877686e`**: **confirmed** (HEAD at the draft; eleven commits ahead of `origin/main`, none pushed).
+- **Current state**: **confirmed** — `status: filed`; the scope in 6.6, the frame in Revision 3, the conditions in Revision 2.
+- **Unresolved items**: **confirmed** — ECO-079 is open on two of the kit files this ECO changes (the filing's receipt); the
+  four open points of 6.3 and 6.4 (closed or declared below).
+- **Acceptance target**: **confirmed** — the design written into the order, the quick check exit 0, shown to the user.
+- **Start decision**: **PROCEED_WITH_LIMITS** (design and the filing of what is left out; no prototype, no manufacture).
+
+### Converge receipt (Revision 7; 起動経路: 自発 — self-triggered at the design)
+
+- 判定: 未収束 (round 軌跡: 10 → 7 → 1; the limit of three rounds reached, no round at zero). Each round was counted on the
+  text as it stood in the order. The finding of round 3 is corrected in the text above and no fourth round was run. The
+  question for the user is in the report: cut off and build this, another round, or send it back.
+- DoD (fixed in a file before the draft and not changed; shortened here, the result after each dash):
+  - ✘ D1 each stop hangs on an event nobody judges or chooses — the minutes and the runs hang on a clock and a count, the
+    verdict on the worker's process ending; **the refusal after COMPLETE hangs on the owner calling the tool** (7.3 (i)), and
+    around the tool there is only the measure;
+  - ✔ D2 each part has a place that exists (7.0, W6) — ECO-130 and EXP-20261204-06 are made with this revision;
+  - ✔ D3 each check has an arm that turns red for its own reason (V2-V5);
+  - ✔ D4 each state has an owner (the block: the owner, and the tool refuses a changed one; the log: the tool, rewritten from
+    what it read; a missing log shows in `count`);
+  - ✔ D5 one authority per thing (the conditions are the block's commands; the block's form is in `/eco-fix` and in the
+    tool's reading of it, held together by V1's arm);
+  - ✔ D6 each part labelled stop, measure or none;
+  - ✔ D7 the rulings by their text — R4: one clause, the kinds stay two, the stop's word exists; R8: ECO-108's default is
+    changed after a COMPLETE, which is the scope chosen, and ECO-110's exception is kept with its correction starting on the
+    user's word; 3:A: W3 is the stop and the measure and is filed here; EXP-20261010-02: 7.4; ECO-106: how a thing is
+    repaired stays the owner's, whether manufacture goes on after completion is the user's (the words quoted in Revision 1);
+    Revision 3: told and not ruled, a wrong condition not changed on the floor;
+  - ✔ D8 the producer's readings apart (7.9);
+  - ✔ D9 the options not chosen with reasons (7.4);
+  - ✔ D10 the four open points — (a) the transfer omission: the report's mark, no reason of its own; (b) the completion
+    check is the owner's, by `/eco-fix` step 1 as it stands, and the tool holds its files; (c) the id in the block's
+    heading and the block recorded at the first run; (d) no reason a machine can give after COMPLETE, with V4's arm;
+  - ✔ D11 the counted case walked (7.3): it stops at step 4, and of the six ways around, four are not stopped;
+  - ✔ D12 what is left out has a home (7.7).
+- round 1 (10): a request with no failing command had no route; EXP-20261010-02 was not named; R8's second round of an
+  independent inspection; "nothing is repaired" said too much for the 証拠 and 記録 layers; a transfer omission after the
+  last review must not be reviewed again; "not stopped" read as "allowed"; where the log sits against the protected paths;
+  the looped route; the block had been put into the forward work order, where nothing reads it; the report stop had no word
+  of the stop vocabulary.
+- round 2 (7): golden n/a; what the user does not name had no treatment; the acceptance left outside the check after a
+  chosen correction; the skills' word "manufacturer" for the session; starting a factory without the tool; the block's form
+  in two places; the stop measured on Windows only while C20c runs on two systems. **Six of the seventeen so far came from
+  writing R8's flow again in this order's own words; W5 was rewritten as one substitution into R8 as it stands.**
+- round 3 (1): R8's closing sentence states that 実体 findings reach a stop only at a limit or without a probe, which the
+  substitution makes false.
+- Checked by reading or running: the line numbers of 7.0; the CI job that runs the self-conformance has `ubuntu-latest` and
+  `windows-latest` in its matrix; §3.5 hands a version over and records the reactions each round; `operator-layer.md` has
+  `NORMATIVE_RULING`; the text of EXP-20261010-02; the product's commits of 6.1.
+- 未収束事項: the form (no round at zero); D1; how many stops the report adds is not known; nothing of the tool is built or
+  measured beyond the process tree on Windows; ECO-079 open on two of the kit files; whether the hours get shorter is a
+  prediction.
