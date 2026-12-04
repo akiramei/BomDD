@@ -2171,6 +2171,20 @@ producer; the minutes running through the requester's time (D5).
   two separate runs — the tree writable (9.22), the git directory not (9.16) — and whether `codex sandbox` can be
   given that is not known. The help names options that might (`-c <key=value>`, `-P <permission profile>`, a sandbox
   state as JSON); none was tried, and choosing one is the user's.
+- **Found beside the questions** (added after the first writing): the text of (p3)'s error came out unreadable after
+  `[WinError 5]` — the system's message in the machine's own code page, read as UTF-8 with replacement, which is how
+  the tool's `_run` reads output too. So the same is to be expected in the tool, where it was not measured: in the
+  `output_tail` the ledger keeps, and in the failing output that D5 hands to the next brief (the setup of 9.20 was
+  written to stop on such output). Not corrected here; a correction in `_run` is a change of piece 1's arms.
+- **The width of what is said above**: every write that was tried was refused — beside the ledger, the ledger for
+  appending, a file in the tree, `__pycache__` — on this machine's configuration, by this path, once. The exit codes
+  3, 5, 1 and 0 came through as they were. Of a model: no trace in the outputs, and each command back in about half a
+  second; no more than that.
+- **A form the measurement itself might suggest, and why it is not put forward as the design's**: the responsible
+  does not build again and runs only the check there. It holds for a check that writes nothing and needs no build.
+  9.3's request and V3 have the responsible run the build itself (a failing build is `NOT YET`), and a check that
+  runs on what the worker's build left would judge files that are not among the certified ids. Whether the checks of
+  the kit's products write is not measured.
 - **What it does not show**: any other machine, system or Codex configuration; whether a process can leave the
   sandbox; how long a real build's start takes there. One run of each command.
 - **Nothing is changed by this**: 9.23, the tool and the kit's text stand as they were. Question A is still open.
