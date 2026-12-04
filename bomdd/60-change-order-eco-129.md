@@ -1145,3 +1145,71 @@ chosen corrections being R8's second and last; every figure in V1-V6. Each can c
 - **A correction of what the user was told before choosing** (6.6): the answer called a stop by permissions "the proposal
   declined before (ECO-103's proposal 3)". That proposal is for the other direction — the manufacturer writing the
   specification layer (7.4). A stop of the owner's own writes to the targets is of the same kind and is not proposed.
+
+## Revision 8 (2026-12-04, after `c9de62f`, before manufacture) — the hook is back in ECO-129; the choice of scope is not a ruling
+
+> **Ruling**: the user's words in 8.0. **The request of ECO-129 is Revision 7 as amended in 8.2.**
+
+### 8.0 The user's words (2026-12-04, in order)
+
+1. After being told that only a stop by permissions would make the stop certain: 「これは、製造側がコードを書き、ビルドをした後、
+   テストや動作確認をするまえに、依頼元に制御を返す、もしくは作業継続の是非を判断を依頼する、を実現できると考えてよいか？」 Answered:
+   no. Revision 7 judges when the worker's process ends, the worker can test and adjust inside a run up to its minutes, and
+   the build as the timing had been moved to ECO-130.
+2. 「実現できないことが分かったが、これは私の指示を理解していなかったという意味か？それとも、異なる作業をして私が満足すると予想したのか？」
+3. Asked who the requester is: 「製造側に作業指示を出すのはControl Plan/M-BOM/Routingの担当AIもしくは、彼が指名した監視役。私には
+   完了条件の通知を行うだけ。」
+
+### 8.1 What went wrong (the producer's account, as it was given to the user)
+
+- **Understood, and taken out by the producer.** "At the build, judge; if complete, cut off" was understood, designed as a hook
+  (Revision 5) and measured once. In the split review the producer counted the product's commits, read that none of the
+  counted work was of the kind a hook cuts, and on that count recommended moving the hook to an ECO of its own. The user chose
+  from the producer's table, in which the loss of the timing the user had named was one line in a cell. The producer put its
+  own count above the user's words.
+- **Not understood.** "The worker" was read as the factory process only; the session that issues the instruction going on
+  by itself after the worker has ended was declared as a limit in every revision. "Before tests or operation checks" was
+  never designed: "an evaluator judges" was read as "a tool runs the check", "taken away" as "the process ends".
+- **Withdrawn**: the recommendation of the split's first choice. The user's 「1. 「完了の後」の側だけ」 (6.6) was chosen from that
+  table and is not treated as a ruling of scope; 6.6 stays as the record of what was said.
+
+### 8.2 The amendments to Revision 7
+
+- **The requester** of the manufacturing side is the Routing owner, or the watcher it appoints. The watcher of W3 — the tool,
+  started by the owner — is that appointed watcher: it is what gives the work back to the worker (with the failing output)
+  and what ends it. The user is told the completion conditions and the limit (W2, 7.10); nothing is asked of the user at
+  the instruction.
+- **W3 gains the judgment at the worker's build**, as written in 5.1 and corrected in 5.8: for a run, a hook fires after the
+  worker's build command; the watcher runs the completion check itself while the worker waits; not met, the failing output
+  goes back and the worker goes on; met, the entry is COMPLETE and the worker is ended there. The end of the run and the
+  minutes stay, for a build the hook does not see. `count` says which of the two judged.
+- **The rows U2 and U4 of 7.2** read: U2 — the worker's build command, seen by the hook; a stop where the hook fires
+  (measured once, for one client in one mode — 5.7; not measured for Codex), otherwise the end of the run. U4 — the verdict
+  while the worker waits; the worker is ended there, and W4 holds after it.
+- **V2 and V3 gain the arms of 5.4**, per factory CLI; for a CLI where the hook fails, only the judgment at the end of the
+  run is claimed.
+- **Withdrawn from Revision 7**: 7.4's line that leaves the judgment at each build to the hook's own ECO; 7.7's first item;
+  the words "weaker than the user's example" where the hook is measured. **ECO-130 is superseded by this revision**; its
+  order and its register entry say so. 7.7's second item (the heavy inspection once) stays out, at EXP-20261204-06.
+
+### 8.3 The user's form, part by part
+
+| the user's words | what brings it about | measured |
+|---|---|---|
+| 製造側に作業指示を出すのは…担当AIもしくは、彼が指名した監視役 | W1 and W2; the watcher of W3 | — |
+| コードを書き、ビルドをした後 | the hook on the worker's build command | once, Claude Code in non-interactive mode; not for Codex |
+| テストや動作確認をするまえに | the worker waits while the hook judges (its next command began after the hook had ended). **Not brought about**: a worker that runs tests before its build command, as its build, or inside a script — the hook sees the build command only. A hook before the command that refuses the worker's own test commands is not measured and not designed here | in part, once |
+| 依頼元に制御を返す | at the hook the watcher holds the control and runs the completion check | once |
+| もしくは作業継続の是非を判断を依頼する | not met: the watcher returns the output and the worker goes on; met: the worker is ended (after `continue: false` the next command never ran) | once |
+| 私には完了条件の通知を行うだけ | W2: told, with no stop. After a COMPLETE the report of W5 still asks the user which findings are corrected; that comes from the user's words quoted in Revision 1 and is not part of the instruction | — |
+
+### 8.4 Open, and state
+
+- **Carried back with the hook** (5.5, 5.8, 6.4): whether the version judged is the version taken; a check that outlasts the
+  hook's time-out; Codex — the kit's default factory — where nothing is measured and a measurement needs the user's step of
+  trusting a hook; an interactive session; a tool call made by a sub-agent; a process the worker left running; the worker
+  changing the hook; the worker's own test commands (8.3).
+- **Unchanged**: after the worker has ended, the owner's own work — the rest of the acceptance, the juxtaposition, the
+  review — has no limit (7.5); the ways around of 7.3; the two points of 7.10.
+- 未収束. Revision 7's receipt stands for what it covered (10 → 7 → 1); no round was run on this revision, which puts back a
+  part that was 未収束 when it was written (5.6). Nothing is built. Manufacture waits for the user's word.

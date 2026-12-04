@@ -1,4 +1,9 @@
-# Change Order — ECO-130 (the judgment at the end of the worker's build, by a hook, for the watched run of ECO-129)
+# Change Order — ECO-130 (the judgment at the end of the worker's build, by a hook, for the watched run of ECO-129) (superseded)
+
+> **Superseded on 2026-12-04, the day it was filed.** The choice of scope this filing rests on was made from the producer's
+> table and is not treated as a ruling (ECO-129's order, 8.1). The hook is part of ECO-129 again (its order's Revision 8),
+> and the open points listed below are carried there (8.4). Nothing was designed or built under this id. The text below is
+> kept as it was filed.
 
 > Ruling: user, 2026-12-04, 「1. 「完了の後」の側だけ」 — the answer to two choices shown for ECO-129 (it takes only the side after
 > completion and the hook becomes an ECO of its own / both stay in ECO-129). This is the filing of the hook's side. The timing
