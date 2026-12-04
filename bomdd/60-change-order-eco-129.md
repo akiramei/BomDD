@@ -1277,6 +1277,9 @@ Before these the user asked, one at a time, what single mechanisms would do. The
 | 19 | Revision 3: the owner decides the conditions and tells the user; a wrong condition is not repaired on the floor | yes | the block is the owner's (P1); `designate` prints what is told; a changed block is refused | stop for the last; none for the telling |
 | 20 | U5 「測るものを付ける」 | yes | `count` | measure |
 
+**Since the ruling of 9.23 (2026-12-05) rows 1, 5, 9, 10 and 18 read differently for a worker that someone starts;
+9.23 says how, and what of it was seen in 9.16-9.22.**
+
 No row is measured; nothing of this design is. The one measurement it leans on is older: a process tree (a child and a grandchild)
 stopped at a limit, on Windows, in the scratch probe of Revision 4.
 
@@ -1295,9 +1298,13 @@ binds changes that tree), its declared limit 1 (altering or removing a witness i
 cell is owned through a Job Object). `bomdd/hooks/pre-push`. `loops/equip-01/protocol.md` lines 97-106.
 `method/tools/self-conformance.py`: `c20_loop_instruments()` (line 1999) runs two selftests as C20a and C20b. No
 `work-certificate.py` and no `bomdd/certs` exist under `method` (ls). **Not read: how any factory CLI's sandbox treats the
-git directory.**
+git directory.** (Measured once for Codex since: 9.16.)
 
 ### 9.3 The change
+
+> **Amended by the ruling of 9.23 (2026-12-05) for a worker that someone starts**: the lines for the worker (P3), `run`
+> (in P2) and `/factory-delegate`'s part of P6. For such a worker, where this section and 9.23 differ, 9.23 holds. For
+> a worker that nobody starts this section stands until question A of 9.23 is answered.
 
 **P1 — the designation: one block in the work instruction (none; read by P2).** In the ECO route the work instruction is
 the order. The requester — the Routing owner — appends one block per instruction, after the probe of `/eco-fix` step 1
@@ -1459,7 +1466,8 @@ the filing).
 - **On Linux a descendant that leaves the worker's process group is not ended.** Nothing is measured there.
 - **A request that cannot write the ledger leaves no entry**, and `count` cannot tell it from not asking. V2 reads this
   per factory CLI under its default sandbox; for a CLI that is not claimed, "did not ask" is not said of a worker.
-  Codex is the kit's default factory, and nothing is read or measured for it.
+  Codex is the kit's default factory, and nothing is read or measured for it. (Measured since: 9.16-9.22; the form
+  taken for it: 9.23.)
 - **A change outside the named deliverable paths is not seen by `verify`.**
 - **Nothing refuses a commit without a certificate** (row 8), and no hook or validator calls the tool.
 - **The owner is an AI and is not watched**: the ways (i), (ii), (v), (vi), (vii) of 9.4. Its own time after a
@@ -1508,6 +1516,9 @@ of a check that passes before any work — R5. EXP-20261204-06 stays, reworded (
 ### 9.8 Acceptance and no-impact prediction (before manufacture; frozen at this revision)
 
 required_gates: [V1, V2, V3, V4, V5, V6]
+
+> The ruling of 9.23 touches V1, V2 and V4 as named there. Their text below is as frozen and is amended in one piece
+> when the two questions of 9.23 are answered.
 
 - **V1 — the text is in the kit and reaches a product.** R9, the R8 sentence, the R4 clause and the skills' steps are in
   the files of P6; a product scaffolded by `bomdd-init` carries them; each of P1-P5 can be pointed at by line. The block as
@@ -1558,7 +1569,8 @@ sentence.
   Without P5 the loop of the counted case can start again (9.4, step 4) — told to the user, judged by a party that is not
   the worker, and bounded by the limit. The request holds P5 until this is answered.
   **Answered 2026-12-05 — 9.11** (on two labels; what each choice costs was not shown before the answer).
-- **Open**: whether a factory CLI's sandbox lets a request write the ledger (9.5); how the worker reaches the tool
+- **Open** (as of 9.23: the first is measured for Codex in 9.16 and the second falls away for a started worker;
+  questions A and B of 9.23 are added): whether a factory CLI's sandbox lets a request write the ledger (9.5); how the worker reaches the tool
   under `/factory-delegate`'s isolation (P6); an AI as the responsible and a person as approver (row 7); the playbook
   sentence and its place; ECO-079, open on two of the kit's files, as before.
 - **The producer's readings in this design** (each can change without touching 9.0 or U1-U5): the tool's name and its
@@ -1986,6 +1998,98 @@ sentence.
 - **What it does not show**: how often. A build that fails, or a check that would. Whether the output shows all the
   start did. Anything about the design: 9.3, the tool and the kit's text are unchanged.
 - **Left**: the scratch repository `codex-trial-4` and the outputs of the start, in the session's scratch directory.
+
+### 9.23 The user's ruling — for a worker that someone starts, the worker's last message is the request; the change as a difference from 9.3 (2026-12-05)
+
+Kept as a section of Revision 9 and not opened as a tenth revision: the design stands as it was cut off in 9.12, and a
+new revision would claim a making-again that was not done. This section holds a ruling, the difference it makes, and
+what is open.
+
+**The ruling.** The user's words: 「案1を採ります」. What was on the screen as the first of two ways, after 9.22:
+「最終応答を依頼にする形を採る — 作業者はビルドまでして `REQUEST <id>` の行で終わります。起動した側が検査して、台帳に書きます。…
+あなたの形(作業者が道具で完了報告をする)からの変更になります。」 and, from the message before the ruling, three points the
+producer said it would take from a review the user had passed on: on `NOT YET` control goes back to the requester, who
+decides whether the worker is started again, with the first limit carried over; the check is to run where the ledger
+cannot be written, the responsible recording the result from outside, the place for it to be asked separately; and
+`run`'s hand-over and stops are verified with a stand-in process that prints fixed lines, with no start of Codex. The
+second way shown (the ledger moved into the work tree, 9.0's form kept) is not taken.
+
+**What the ruling does not cover — first.**
+- **A worker that nobody starts.** The words on the screen speak of "the one who started it"; they say nothing of a
+  worker that is the session itself. 9.5 says the counted case happened there, and 9.6 dropped W1 (manufacture given
+  to a started process) because the form of 9.0 "does not ask who the worker is". The form now taken needs a starter.
+  What becomes of the session as its own worker was not shown to the user and is **asked (question A, below)**. Until
+  it is answered, P3 and `request` of 9.3 stand for that worker as they are. Whether a sub-agent of the session counts
+  as a started worker — its last message does come back to the one that started it — is not measured.
+- **A sentence given to the user does not stand as given.** Before the ruling the producer wrote that `run` would
+  "not check when anything but the deliverables has changed". In 9.22 the named build changed the compiled file beside
+  the deliverable. Under that rule a tree that was built as told would be turned away every time. What the comparison
+  allows beside the deliverables is not designed.
+
+**The difference from 9.3, for a worker that someone starts.** 9.3's `run` already starts the worker, ends it at the
+minutes, and makes one request itself when the worker ended by itself. Five things are new.
+- **D1 — the lines for the worker** (in place of P3's five): the worker runs the block's build itself and, when it
+  passes, ends before tests and checks; its last message holds the line `REQUEST <ECO-id>/<n>`; the check files are
+  not changed. The wording that was given and seen once is in 9.21. `NOT YET が出たら、出力を読んで続ける` has no place:
+  this worker does not see the answer. Where the lines are printed is not settled; if what `designate` prints changes,
+  that is a change of piece 1's arms (9.12) and is counted as one.
+- **D2 — `run` refuses a brief without the lines of D1**, as 9.3 has it for P3.
+- **D3 — what counts as the request**: in the worker's last message, the last line that is not blank is exactly
+  `REQUEST <ECO-id>/<n>`, and there is one such line. The three last messages seen (9.18, 9.20, 9.22) all meet it;
+  two of them hold other text before the line. How `run` gets the last message from a worker in general (for Codex,
+  the file of `-o`) is the producer's reading.
+- **D4 — a worker that ends with no such line**: `run` makes its one request all the same, as 9.3 has it and for the
+  reasons of 9.6, and the row says whether the line was there. So a worker that came back without asking is told apart
+  from one that asked (row 10), and a tree that would pass is not left unjudged. This is the producer's reading.
+- **D5 — `NOT YET` goes back to the requester.** `run` prints the answer and ends; it does not start the worker again.
+  A further start is the requester's act — `run` once more for the same instruction, with the failing output in the
+  brief (seen once: 9.20). The count of requests and the minutes are the ledger's and are not begun again; the minutes
+  therefore run through the requester's own time between two starts.
+- **D6 — where the check runs.** In 9.18 and 9.20 it ran outside the sandbox, with the rights of the one outside, on
+  what the worker wrote. The design's demand is the other way: the build and the check run where the ledger cannot be
+  written, and the tool outside records the answer and the ids. **How that place is made is not designed and is asked
+  (question B)**; `run` is not manufactured before the answer. Read, not run: codex-cli 0.154.0 has
+  `codex sandbox [COMMAND]...` — "Run commands within a Codex-provided sandbox", on Windows a restricted token, with
+  an option for a named permission profile. Whether the ledger is out of reach under it, and how an exit code comes
+  through it (9.16: a 2 came out of the worker's shell as 1), is not known. A fixed copy of the tree, which the review
+  also names, lowers no rights by itself.
+
+**What it leaves as it was**: the block (P1); `designate`, `request` and the ledger with its place under the git
+directory — which is what keeps it out of a sandboxed worker's reach (9.16) — and so the 31 arms of 9.12; `verify`,
+`export`, `count`; P4 and P5. `run` is to call the existing request with `by: run`.
+
+**The rows of 9.1, for a started worker under Codex's sandbox — each seen once at most.** Row 1: the worker's builds
+are its own again and are not reports; what bounds the time before it returns is `run`'s minutes. Row 5 (「テストや動作確認を
+するまえに」, marked "not"): seen once as "no test in the worker's output" (9.22); nothing holds a worker's tests. Row 9
+(the ledger "not secured"): one worker's process could not write under the git directory (9.16); the worker of 9.18,
+9.20 and 9.22 did not try. Row 10: that a certificate could be had no longer hangs on the worker's own writing of the
+ledger. Row 18: the answer after the build goes to the requester and not to the worker.
+
+**The acceptance frozen in 9.8.** Touched, and not rewritten here: V1 (what `designate` prints, if D1's lines are
+printed by it), V2 ("a request made from inside the worker leaves its entry" — false for Codex as measured in 9.16;
+for a started worker the claim would be that the line is received and the row written from outside), V4 (the arm of a
+worker that ends without asking gains D4's mark; `run`'s refusals gain D2's). They are amended in one piece when
+questions A and B are answered. The `required_gates` line stays the one line it is.
+
+**The kit's text (P6).** `/factory-delegate`: the factory runs the named build and returns with the request line; its
+own tests, oracle and validator runs are no longer asked of it. The open point of P6 and 9.5 — the isolation takes the
+tool out of the worker's reach — falls away for a started worker, which no longer calls the tool. That is by the
+design's own logic and is not measured.
+
+**The two questions.**
+- **A — the session as its own worker** (the user's; no recommendation). Either 9.3's form stays for it — two sets of
+  lines exist, and for that worker 「テストや動作確認をするまえに」 stays not brought about; or manufacture always goes to a
+  started worker — and what fell away with W1, that every ECO that changes product code pays for a start, comes back.
+- **B — the place for the check** (the mechanism is a setting of the user's machine and theirs to choose). Shown with
+  what is known of each in the hand-back.
+
+**One pass against the record, in place of a loop** (`/converge`, self-triggered; the cut-off of 9.12 stands, so no
+round is added and nothing here is called converged). Checked: D3 against the three files of last messages (9.18,
+9.20, 9.22) — met by all; "9.3's `run` already makes one request" — 9.3, `run`'s bullet; "the 31 arms are untouched"
+— `cmd_request` takes `by` as a parameter (`work-certificate.py` line 398); the compiled file changing under the build
+— 9.22 (d); `codex sandbox` — its help text, read on 2026-12-05. Found in the pass and handed on as open, not worked:
+the worker that nobody starts; the sentence that does not stand; D4 and the place of D1's lines as readings of the
+producer; the minutes running through the requester's time (D5).
 
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
