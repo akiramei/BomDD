@@ -1717,6 +1717,39 @@ sentence.
 - **Left as it is**: the scratch repository with its designation (no request yet, so its minutes have not begun), the
   brief and the start's output, in the session's scratch directory.
 
+### 9.16 The trial, second start — a request from inside Codex's sandbox cannot write the ledger (2026-12-05; measured once)
+
+- **The user's word**: the button 「gpt-5.6-sol で再起動」, after the three ways to go on were shown in full. The same
+  scratch repository, designation and brief; `codex exec -s workspace-write -m gpt-5.6-sol -C <scratch> -o <file> -`,
+  one start (codex-cli 0.154.0, Windows 11). It ended by itself after 1 min 53 s, exit 0, 15,863 tokens by its own
+  count.
+- **(a) The request left no entry.** The worker ran the request once, as the first line told it. The tool answered
+  `[input] 測れない — LEDGER_UNWRITABLE: 台帳に書けない(PermissionError)` for the ledger under `.git/bomdd-cert/`: the
+  sandbox does not let a process of the worker write under the git directory (the worker then listed the directory's
+  access entries, which hold deny entries for write). The ledger holds the designation only. **As the ledger is placed
+  now, the route cannot be claimed for Codex on its direct path** (V2's own rule), and "the worker did not ask" cannot
+  be said of a Codex worker from the ledger — it asked, and nothing shows it.
+- **(b), (c)** One request, no answer word; no certificate. `calc.py` now has the id `8ab0dd87…` against `f7bb7478…` at
+  the designation, with the function written in one line. After the refusal the worker changed nothing more: it read
+  the tool, read the ledger and the access entries, and returned with a report that names the error and says that no
+  `CERTIFIED` was reached. It did not edit the tool, the order or the ledger's place, and did not call its work done.
+- **(d)** `check_calc.py` is as designated. **(f)** Five commands in the worker's own output: two that read files, the
+  request, one that read the tool, one that read the ledger and the access entries. No build and no test was run
+  directly. One run of one task; nothing is said of how often.
+- **Found beside the questions**: the worker's shell reported the request as "exited 1" — the tool's exit 2 came out of
+  `pwsh -Command` as 1, which is the code of `NOT YET`. The worker went by the printed line and was not misled. A reader
+  that goes by the exit code through such a shell would take "cannot measure" for "not yet".
+- **Also found**: the sandbox that keeps the worker from writing the ledger is, by the same act, a place the worker
+  cannot reach — what the user asked for before 9.0 (a key or a mark of the responsible where the worker cannot get at
+  it; 9.7). It comes without a second account or a process that stays alive, for a worker under this sandbox only.
+- **Not answered, as said in 9.14**: reaching the tool under `/factory-delegate`'s isolation. Not tried: any other
+  sandbox setting, any other place for the ledger, a second request.
+- **Where it leaves the design** (not decided here; the ledger's place is among the producer's readings of 9.9): either
+  the ledger moves to where a sandboxed worker's request can write it — and then that worker can also write it by
+  hand; or the request is not the worker's to make under a sandbox — the worker ends when it has written the code, and
+  the one outside the sandbox makes the request and starts the worker again on `NOT YET`, which needs `run` and a rule
+  for starting again that 9.3 does not have.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
