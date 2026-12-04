@@ -1389,7 +1389,7 @@ starts as an instruction on the user's word. **Basis**: the walk of 9.4, and the
 findings are corrected — 「判断できる作業者、レビュアーは存在しないのでは？」. Those words say that no worker and no reviewer can
 judge it. That the one who then chooses is the user is the producer's reading: Revision 1 wrote "the requester chooses"
 when the requester was the user, and since 8.0-3 the one who instructs the manufacturing side is the Routing owner, which
-is an AI. Asked in 9.9.
+is an AI. Asked in 9.9; answered in 9.11, with the limit written there.
 
 **P6 — where the text goes (none), by file.**
 - Kit `change-management.md`: R9 (P1-P5); in R8 the sentence of 7.1 W5 and the words at line 91; the clause in R4 (the
@@ -1557,6 +1557,7 @@ sentence.
   is asked at the report which findings are corrected, which is more than 「私には完了条件の通知を行うだけ」 (8.0-3) says.
   Without P5 the loop of the counted case can start again (9.4, step 4) — told to the user, judged by a party that is not
   the worker, and bounded by the limit. The request holds P5 until this is answered.
+  **Answered 2026-12-05 — 9.11** (on two labels; what each choice costs was not shown before the answer).
 - **Open**: whether a factory CLI's sandbox lets a request write the ledger (9.5); how the worker reaches the tool
   under `/factory-delegate`'s isolation (P6); an AI as the responsible and a person as approver (row 7); the playbook
   sentence and its place; ECO-079, open on two of the kit's files, as before.
@@ -1573,6 +1574,29 @@ sentence.
   they no longer start with the key; the list in them is unchanged. After that the job view reads `stop_type: NONE`.
 - **EXP-20261204-06 in `method/improvements.md`** named `watched-run.py count` and "COMPLETE"; it is reworded to the tool
   and the word of this revision. Its state and id are unchanged.
+
+### 9.11 The user's answer to the question of 9.9 (2026-12-05) — given on two labels; what each choice costs was shown only after it
+
+- **The answer**: the button 「A: 私の言葉だけ」. It is a label in the producer's wording, pressed by the user. It is not a
+  sentence of the user's own.
+- **What was on the screen when it was pressed** (read from the session's record, not from memory): the question
+  「証明書の後の次の作業指示は、誰が開けるようにしますか?」, the two labels 「A: 私の言葉だけ」 and 「B: 担当が開く」, a recap of
+  three sentences, and the report of this revision. The report listed what the form does not bring about and the design in
+  short. It did not name P5, did not say that certificates alone do not stop the counted case (9.4), and did not say what
+  either label costs. The cut-off of the non-convergence was not put as a question; the recap said 未収束 and no more.
+- **Not shown before the answer; told to the user after it, the same day**: under A the user is asked, at each report
+  after a certificate, which findings are corrected — more than 「私には完了条件の通知を行うだけ」 (8.0-3; row 6 of 9.1).
+  Under B the loop of the counted case can start again (9.4, step 4) — told to the user, judged by a party that is not the
+  worker, and bounded by the limit.
+- **What it changes**: nothing in 9.3. A is what P5 already says: P5 stands and row 6 of 9.1 stays "in part". The
+  sentence in P5, that the one who chooses is the user is the producer's reading, now has this answer beside it, with the
+  limit of the two points above. B stays the user's to say.
+- **What it does not change**: the design is 未収束 (6 → 11 → 3) and the cut-off is the user's ruling, not yet asked as a
+  question of its own. Of the receipt's 未収束事項 only "the question of 9.9" has an answer. No round was run over this
+  note. Nothing is built; manufacture waits for the user's word.
+- **How it came about** (the producer's lapse): the message with the two choices written out was to come before the box
+  and was not written, and a summary of the session then said that it had been. Found by reading the record before this
+  note was written.
 
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
