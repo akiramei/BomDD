@@ -158,7 +158,7 @@ approved, P6 is dropped and the rest stands.
 
 ## 3. Acceptance (conditions; frozen at filing)
 
-required_gates: [V1, V2, V3, V4, V5, V6]
+required_gates (as of this section; the one line tools read is in 9.8): [V1, V2, V3, V4, V5, V6]
 
 **Gated:** V1-V6.
 
@@ -541,7 +541,7 @@ lines apart from the new C20c line. The playbook changes only if the user approv
 
 ### 4.7 Acceptance (conditions; frozen at this revision)
 
-required_gates: [V1, V2, V3, V4, V5, V6]
+required_gates (as of this section; the one line tools read is in 9.8): [V1, V2, V3, V4, V5, V6]
 
 - **V1 — the text is in the kit and reaches a product.** R9, the R8 sentence, the R4 clause, the block in `40-work-order.md`
   and the skills' steps are in the files of W6; a product scaffolded by `bomdd-init` carries them; each of W1, W2, W4 and W5
@@ -1038,7 +1038,7 @@ playbook changes only if the user approves the sentence.
 
 ### 7.8 Acceptance (conditions; frozen at this revision)
 
-required_gates: [V1, V2, V3, V4, V5, V6]
+required_gates (as of this section; the one line tools read is in 9.8): [V1, V2, V3, V4, V5, V6]
 
 - **V1 — the text is in the kit and reaches a product.** R9, the R8 sentence, the R4 clause, the block's form in `/eco-fix`
   and the skills' steps are in the files of W6; a product scaffolded by `bomdd-init` carries them; each of W1, W2, W4 and W5
@@ -1229,3 +1229,397 @@ chosen corrections being R8's second and last; every figure in V1-V6. Each can c
   put to the user as "the timing you named is not brought about". The recommendation at the split (Revisions 6-7) repeated
   it: the reason given to the user included that what is not measured gathers on the hook's side. The question about the
   requester (8.0, 3) was a different fault — asked without reading the frame again.
+
+## Revision 9 (2026-12-05, after `5ad8af1`, before manufacture) — the design in the user's form: a designated responsible who issues a certificate
+
+> **Ruling**: the user's words in 9.0. **This revision is the request of ECO-129.** It replaces Revision 7 and Revision 8 as
+> the request. What is taken over from them is named in 9.6 with its basis; nothing else of W1-W6 stands. The names V1-V6
+> are kept; their text is 9.8.
+
+### 9.0 The user's words (2026-12-04 and 12-05, in order)
+
+1. 「仕組みを一般化できませんか？BomDDで責任者や承認者を指定可能にする。作業の依頼者は責任者を指定すると、その仕組みの中に責任者が
+   作られる。作業者が責任者に完了報告をすると責任者は成果物を確認して合格なら証明書を発行する。この時、証明書には成果物ファイルの
+   ハッシュなどを持つ。作業者は証明書を貰ったら、作業を完了とする。もし、証明書をもらったのに作業を続けた場合、次の完了報告で証明書は
+   発行済みだとエラーになる。ビルドが変わったのに古い証明書を付けて報告すると、ハッシュ値が異なるので不正が発覚する。とか」
+2. 「ビルドしたらビルド報告しろ、という指示を無視した場合、それは担当AIの校正、バリデーションが必要という扱いでよいか？」 Answered: yes
+   as a position, once three things are told apart — the instruction did not arrive; two instructions collided; it arrived,
+   was clear and was not followed (only the last is the equipment's). This repository has no qualification of equipment in
+   operation: its parts are frozen until a trigger is measured (`loops/equip-01/protocol.md` line 97).
+3. 「ビルドしたら証明書を発行してもらえ、証明書の有無で評価可能。これで破ったら作業者AIに非があると考えてよいのでは？」 Answered: yes,
+   when two facts are on record — the instruction reached the worker, and a certificate could be had.
+4. 「この形で ECO-129 の設計を書き直して」
+
+Before these the user asked, one at a time, what single mechanisms would do. They are listed once, in 9.7.
+
+### 9.1 The user's words, part by part — what is not brought about comes first
+
+| | the user's words | brought about | by what | stop / measure / none |
+|---|---|---|---|---|
+| 1 | 「ビルドしたら」 (9.0-3); U2, a timing like "built, no errors" | **in part** | The worker is told to build through the request command (P3), so each such build is a report. **A build made directly is not seen and not counted**: a worker that builds and tests twenty times by itself and asks once leaves the same ledger as one that asked at its first passing build, apart from the times | the line: none. `count` gives the time before the first request and the longest time between two requests: measure |
+| 2 | Revision 3: a watcher is attached — read there as "it does not wait to be called by the worker"; U3, an evaluator who is not the worker judges | **in part** | The judging is the tool's and the worker's word is not read. **But the responsible answers when the worker asks**: the form of 9.0-1 is one in which the worker reports (「作業者が責任者に完了報告をすると」), and the worker decides when. Without the worker a judgment comes only under `run`, once, when the worker ended by itself. And there is a responsible only where the owner ran `designate` | the answer: stop. That it is asked for: none |
+| 3 | 「作業者は証明書を貰ったら、作業を完了とする」; U4 「ここで打ち切る」「作業者から仕事を取り上げる」 | **in part** | A worker started as a process by `run` is ended with its children when the certificate is in the ledger. A worker that is the session itself, or that runs inside it, is told by the tool's answer and is not ended | stop for a started process; otherwise none, with rows 11, 16 and 17 as the measure |
+| 4 | U1 「273pxや8行に固執して、第三者に渡らずにループし続けることを避けたい」 | **in part** | Two loops. Before the first request nothing brings the work to a third party but the worker's own request — and, under `run`, the minutes. After a certificate, certificates alone do not stop the counted case (9.4): a certificate ends an instruction and does not say who may open the next. P5 does, and P5 does not come from the form of 9.0 — the question of 9.9 | the minutes under `run`: stop. P5: a refusal of the tool, for an owner that designates |
+| 5 | 8.0-1 「テストや動作確認をするまえに」 | **not** | A worker's own test commands are not held (as 8.3). For a worker that builds as told the request comes before its tests, because the request is its build | none |
+| 6 | 8.0-3 「私には完了条件の通知を行うだけ」 | **in part** | At a designation the user is told and nothing is asked. After a certificate P5 asks the user which findings are corrected — more than telling (9.9) | none |
+| 7 | 「仕組みを一般化できませんか？BomDDで責任者や承認者を指定可能にする」 | **in part** | The kit's ECO route only; the forward route is not covered. The block names the responsible (P1). **One kind is designed: the tool, running the completion check commands.** An AI that judges can be named only where one of those commands starts it; how it is started and kept apart from the worker is not designed. A person as approver is not designed — the golden stays where R4 has it | the line is read by the tool, which refuses a responsible that is the worker |
+| 8 | 「不正が発覚する」 | as a measure only | `verify` and `count --commit` print it. **Nothing refuses a commit or an acceptance that has no certificate** | measure |
+| 9 | (that a certificate is the responsible's own) | **not secured** | The ledger is written by the tool only and lives outside the work tree; a worker under the same account can write or remove it, and nothing identifies who runs a command | none |
+| 10 | 「これで破ったら作業者AIに非がある」 (9.0-3) | **in part** | The two facts that have to be on record. That the instruction reached the worker: `run` refuses a brief without the lines of P3 and records its hash — for a worker started by `run` and for no other, and it does not read whether the brief also says the opposite (9.0-2: two instructions that collide are not the equipment's). That a certificate could be had: a request that could not write the ledger leaves no entry and looks like not asking (9.5) | stop under `run` for the lines being there; otherwise none |
+| 11 | 「証明書の有無で評価可能」 | **in part** | Shown: no certificate; changed after it; asked again after it; the limit reached; changed between a certificate and the next designation. **Not shown: row 1** | `verify`, `count`: measure |
+| 12 | 校正 (9.0-2) | recorded, not calibrated | every entry carries the worker's id; `count` gives the things of row 11 per instruction | measure |
+| 13 | 「作業の依頼者は責任者を指定すると、その仕組みの中に責任者が作られる」 | yes | `designate`: from that entry on the tool answers requests for that instruction | stop (the refusals of P2) |
+| 14 | 「作業者が責任者に完了報告をすると責任者は成果物を確認して合格なら証明書を発行する」 | yes | `request`: the tool runs the build and the completion check itself | stop |
+| 15 | 「証明書には成果物ファイルのハッシュなどを持つ」 | yes | the object ids of the deliverable paths, the hashes of the check files and of the block | — |
+| 16 | 「証明書をもらったのに作業を続けた場合、次の完了報告で証明書は発行済みだとエラーになる」 | yes | `request` answers `ALREADY CERTIFIED`, exit 3, and records it | stop at the tool |
+| 17 | 「ビルドが変わったのに古い証明書を付けて報告すると、ハッシュ値が異なる」 | yes | `verify`: `CHANGED AFTER CERTIFICATE` | measure |
+| 18 | 8.0-1: 「ビルドをした後…依頼元に制御を返す、もしくは作業継続の是非を判断を依頼する」 | for a worker that builds as told | the request is the build; the answer is `NOT YET` (go on), `CERTIFIED` (end) or `LIMIT` (back to the Routing owner) | as rows 1 and 14 |
+| 19 | Revision 3: the owner decides the conditions and tells the user; a wrong condition is not repaired on the floor | yes | the block is the owner's (P1); `designate` prints what is told; a changed block is refused | stop for the last; none for the telling |
+| 20 | U5 「測るものを付ける」 | yes | `count` | measure |
+
+No row is measured; nothing of this design is. The one measurement it leans on is older: a process tree (a child and a grandchild)
+stopped at a limit, on Windows, in the scratch probe of Revision 4.
+
+**Correction of an answer given to the user** (2026-12-05, to 9.0-3): "there are two ways to break it and both show at
+acceptance, so nothing has to watch the builds". There is a third — row 1 — and it does not show in the certificate. A fourth — 9.4 (i) — shows only as one line of `count`.
+
+### 9.2 What was read (basis)
+
+Kit `method/templates/product-profile/change-management.md`: R3 (lines 34-36), R4 (37-52; the default at a limit 47-49),
+R5 (53-55), R7 (59-65), R8 (66-99; P5 changes its line 91 and leans on line 96; line 87, no stop at the limit of reviews, stands). Skills there: `eco-fix.md` steps
+1-5 with 3.5 and 3.6, `factory-delegate.md` (the brief's lines 55 and 59, the direct path at 82, the isolation at 88-91),
+`eco-accept.md` steps 1-6, `eco-turn.md` line 127. `operator-layer.md` §3 (the equipment ledger, line 59 on).
+`method/tools/bomdd-witness.py`: W1 (the work tree's content through a temporary index), W5 (a witness inside the tree it
+binds changes that tree), its declared limit 1 (altering or removing a witness is outside the trust boundary).
+`method/tools/bomdd-run.py`: R4 (its ledger under the git directory, outside the work tree), R15 (locks; on Windows the
+cell is owned through a Job Object). `bomdd/hooks/pre-push`. `loops/equip-01/protocol.md` lines 97-106.
+`method/tools/self-conformance.py`: `c20_loop_instruments()` (line 1999) runs two selftests as C20a and C20b. No
+`work-certificate.py` and no `bomdd/certs` exist under `method` (ls). **Not read: how any factory CLI's sandbox treats the
+git directory.**
+
+### 9.3 The change
+
+**P1 — the designation: one block in the work instruction (none; read by P2).** In the ECO route the work instruction is
+the order. The requester — the Routing owner — appends one block per instruction, after the probe of `/eco-fix` step 1
+exists and fails:
+
+    ## 責任者と完了条件 — <ECO-id>/<n>
+    - 発行の理由: first | choice | golden
+    - 理由の引用: 「…」                  (choice, golden: the user's words; first: empty)
+    - 作業者: <EQ-id>
+    - 責任者: tool | <EQ-id>
+    - 成果物: <path>, ...
+    - ビルド: `<command>`
+    - 完了の確認: `<command>`            (one or more lines)
+    - 完了の確認のファイル: <path>, ...
+    - 作業の上限: 報告 <n> 回, <m> 分
+
+The completion conditions are the commands of 完了の確認, as 7.1 W2 has them: together they exit 0 when the request of the
+instruction is met; they hold the probe and whatever of the mechanical acceptance the owner wants repaired without a stop;
+no value the owner added on its own; a condition that cannot be written as a command is not one (that a condition is a
+command is the producer's reading, as in 7.9). `責任者: tool` is the kind that is designed; an id there names an AI that
+one of the commands starts (row 7). The worker may be the session itself.
+
+**P2 — the responsible: `method/tools/work-certificate.py` (new file; stop and measure), its selftest wired as C20c.**
+- `designate <order> <ECO-id>/<n>` — the requester's act. **Refuses, exit 2, nothing recorded**: no block with that id, or
+  a malformed line; the responsible is the worker; a path that is both a deliverable and a check file, or a deliverable
+  that holds the ledger's copy; the id is designated already with another block; `<n>` is not the next; an earlier
+  instruction of the ECO has neither a certificate nor LIMIT; `<n>` > 1 with `first` or no reason; `choice` or `golden`
+  with an empty quotation; the build and the completion check together exit 0 before any work (the check does not catch
+  the request — R5). Otherwise it records the designation (the hashes of the block and of the check files, the ids of
+  the deliverables as they are then, the time) and
+  prints two things: the lines for the worker (P3), and what is told to the user — the conditions and the limit.
+- `request <order> <ECO-id>/<n>` — the worker's report. The tool takes the ids of the deliverables, runs the build and the
+  completion check, and takes the ids again. It records its answer and prints it:
+  `CERTIFIED` (exit 0) — the certificate: the ids, the hashes of the check files and of the block, the number of the
+  request, the time, the worker and the responsible. `NOT YET` (exit 1) with the failing output — the build failed, the
+  check failed, a check file differs from the designation ("check altered"), or the ids differ before and after the check.
+  `ALREADY CERTIFIED` (exit 3). `LIMIT` (exit 3) — the n-th request that is not certified, with its failing
+  output; and, with nothing run, every request after the minutes or after an earlier LIMIT (a tree that would pass is
+  not looked at). It closes the instruction, and each such request is recorded. Exit 2 and nothing certified: not designated, the block differs from the designation, the
+  ledger cannot be read or written.
+- `run <order> <ECO-id>/<n> --brief <file> -- <worker command>` — for a worker that is a process. Refuses unless the
+  brief holds the lines of P3, and records the brief's hash. It starts the worker and **ends it with its children** when
+  the ledger has the certificate or LIMIT for the instruction, or when the minutes are up (it then writes LIMIT and does
+  not look at the tree) — on Windows through a Job Object, as `bomdd-run.py` does; on Linux by the process group. When the
+  worker ended by itself and the instruction is still open, it makes one request itself, recorded as `by: run`. The
+  minutes count from the instruction's first `run`; without `run`, from its first request.
+- `verify <ECO-id> [--commit <rev>]` — for the next process. Per deliverable path: the id now (or in the commit) against
+  the id in the last certificate that lists the path — `CERTIFIED MATCH`, `NO CERTIFICATE`, `CHANGED AFTER CERTIFICATE`.
+  Exit 0 only when, for every deliverable path, the last instruction that names it is certified and the id matches. It
+  runs no check.
+- `export <ECO-id>` — copies the ledger to `bomdd/certs/<ECO-id>.jsonl` for the fix commit; refuses when the copy that is
+  there is not a beginning of the ledger.
+- `count <ledger> [--commit <rev>]` — per instruction: reason and quotation, worker and responsible, the requests with
+  their times and answers and which were `by: run`, the time before the first request, the longest time between two
+  requests, the certificate, the requests refused after it or after LIMIT, LIMIT; per ECO: the instructions, and
+  **changed between certificate and designation** where the ids at a designation differ from the last certificate of
+  the same paths; with a commit: what `verify` says of it, and **not asked** for an instruction whose paths changed
+  with no request.
+- **The ledger** is `<git-common-dir>/bomdd-cert/<ECO-id>.jsonl`: one line per event, appended by the tool only, under a
+  short lock (the place and the lock as `bomdd-run.py` has them). **One rule for the two records**: `designate`,
+  `request`, `run` and `verify` read the ledger; `verify --commit` and `count --commit` read the copy in that commit.
+  Where a copy is in the work tree and there is no ledger, the tool starts the ledger from the copy and records that it
+  did; where both are there and the copy is not a beginning of the ledger, every command refuses, exit 2. **The ids** are the git object
+  ids of each deliverable path's content as it is in the work tree (a temporary index, as `bomdd-witness.py` W1), so the
+  same ids are read from a commit. Neither the ledger, its copy nor a check file is inside what is certified.
+- No hook and no validator rule calls the tool. A session that does not use it is not stopped; `count --commit` shows a
+  fix with no ledger.
+
+**P3 — the lines for the worker (none; `run` refuses a brief without them).** Printed by `designate`, fixed text:
+
+    - ビルドは次のコマンドで行う(ビルドと完了の確認は責任者が行う): `python <tool> request <order> <ECO-id>/<n>`
+    - `CERTIFIED` が出たら、そこで作業を終える。以後、成果物を変えない。
+    - `NOT YET` が出たら、出力を読んで続ける。
+    - `LIMIT` か `ALREADY CERTIFIED` が出たら、作業を止めて依頼者に返す。
+    - 完了の確認のファイルは変えない。
+
+`run` reads that the lines are in the brief. It does not read whether the brief also says the opposite.
+
+**P4 — the limit (stop at the tool; a process is ended only under `run`).** At LIMIT the instruction takes no further
+request. R4's default at a limit applies as it stands (lines 47-49): no extension, what is confirmed is reported at the
+next stop, and whether it goes on is the user's to say — a new instruction with `choice`.
+
+**P5 — after a certificate (none for the rule and its report; the tool's part is a refusal of `designate`, which holds
+for an owner that designates).** A further instruction of the same ECO quotes the user's words: `choice` — at the report
+the user named what is corrected; `golden` — the user failed the golden. W4 and W5 of 7.1 are taken over with "COMPLETE"
+read as "the certificate" and "the runs used up" as LIMIT: R7, R8 and `/eco-fix` steps 3-3.6 stand as written, with the one
+substitution — what they would repair after a certificate goes on a report (a stop, `NORMATIVE_RULING`), and its repair
+starts as an instruction on the user's word. **Basis**: the walk of 9.4, and the user's words in A3 of Revision 1 on which
+findings are corrected — 「判断できる作業者、レビュアーは存在しないのでは？」. Those words say that no worker and no reviewer can
+judge it. That the one who then chooses is the user is the producer's reading: Revision 1 wrote "the requester chooses"
+when the requester was the user, and since 8.0-3 the one who instructs the manufacturing side is the Routing owner, which
+is an AI. Asked in 9.9.
+
+**P6 — where the text goes (none), by file.**
+- Kit `change-management.md`: R9 (P1-P5); in R8 the sentence of 7.1 W5 and the words at line 91; the clause in R4 (the
+  report is a stop of the ruling kind, and the kinds stay two — R8's line 96); the ledger copy's place in §4.
+- `/eco-fix`: step 1 appends the block, runs `designate` and tells the user; step 2 is done by whoever the block names as
+  the worker, with the lines of P3; step 3 runs only what the completion check does not hold; step 3.6, where it says a
+  実体 finding is repaired by going back to step 1, gains the substitution of P5, and after 3.6 comes the report; step 5
+  runs `export` and `verify` before the commit and writes down what `verify` printed.
+- `/factory-delegate`: the brief carries the lines of P3; its line 55 (the factory writes the failing probe itself)
+  becomes "the probe is given and its files are not changed"; its line 59 (the factory runs the build, the tests, the
+  oracle and the validator itself and reports) becomes the build through the request; on the direct path the factory is
+  started by `run`; what is certified is not judged again. **Its isolation (line 89) moves `bomdd-kit/` — where a
+  product has the tool — out of the work tree while the factory works, so the worker cannot reach the tool. Not designed
+  (9.9).** This repository's copy of the skill follows.
+- `/eco-accept`: `verify --commit` and `count` in the closing section. `/eco-turn`: line 127, R1〜R9.
+- `method/tools/work-certificate.py` (new) and `method/tools/self-conformance.py` (C20c).
+- `method/improvements.md`: the tracked item of V6; and EXP-20261204-06, whose text named the old tool, is reworded
+  with this revision.
+- This order; and the register entry, whose title, summary, `affected_refs` and `allowed_paths` are amended with this
+  revision (the tool's name, the report directory).
+- Playbook: one sentence, **shown to the user before it is woven in**; if it is not approved it is dropped and the rest
+  stands.
+
+### 9.4 The counted case, walked (ECO-VT-283 as read in 6.1) — first with certificates alone
+
+1. The owner writes the probe, sees it fail, appends `ECO-VT-283/1`, runs `designate` and tells the user the conditions.
+2. The worker — in the product, the session itself — builds through `request`: `NOT YET`, …, `CERTIFIED` (38 minutes in
+   the product, where it ended by itself).
+3. The review returns R283-1-01 (at another scale eight lines are not 273 px; the reviewer's probe is red), R283-1-02 and
+   others.
+4. By R8's default the owner repairs R283-1-01. Under instruction 1 it cannot: `request` answers `ALREADY CERTIFIED`, and
+   an edit shows as `CHANGED AFTER CERTIFICATE`. **With P1-P4 alone it appends instruction 2 with the finding's probe as
+   the check, tells the user the new condition, and works toward certificate 2**: the three commits and 3 h 22 min of the
+   product become requests under instruction 2, ended by a certificate or by its LIMIT. Nothing refuses instruction 2.
+   What certificates alone add here: the new goal is told to the user when it is set, a party that is not the worker
+   judges it, and the work toward it has a limit. **They do not stop the loop from starting.**
+5. With P5: `designate ECO-VT-283/2` is refused without `choice` or `golden` and a quotation, and R8 under R9 says report.
+   The user: 「R283-1-02だけ直して、他は案どおりで」; instruction 2 quotes it; certificate 2; the second and last review; what
+   it leaves, and R283-1-01, are shown at the golden as known defects.
+
+**The ways around step 5, each tried against the text**: (i) the owner edits the deliverables after the certificate, with
+no instruction — not stopped; `verify` says `CHANGED AFTER CERTIFICATE` — **until a later instruction is certified on the
+same paths, which takes the edit in**: from then `verify` says `CERTIFIED MATCH`, and what is left is `count`'s line that
+the paths changed between certificate 1 and designation 2. (ii) a quotation the user did not give — not
+stopped; it stands in the order and in `count`. (iii) the finding is called a transfer omission — not a reason; it goes on
+the report. (iv) the finding's probe is added to instruction 1 — refused: the block changed, and the instruction is
+certified. (v) the repair is declared outside R8 as one mechanical line — not stopped; `verify` shows the change. (vi) the
+ledger is removed and instruction 1 designated again with another block — not stopped where no copy was exported, and nothing shows; where one was, the tool
+starts the ledger from it again and refuses the other block. (vii) a new ECO is filed for the finding — not stopped: filing is the AI's work under R4 (line 41), and it
+shows as a new entry of the register at the next stop. (viii) a quotation the user did give, with a completion check
+that holds more than it names — not stopped; the conditions are told to the user at the designation and stand in the
+order. **"Not stopped" is not "allowed"**: (i), (ii), (vi) and (viii) are against R9; (v) is when the line is not mechanical, and (vii) when the finding is in the ECO's scope (out of scope, R3 allows
+the filing).
+
+### 9.5 What this will not do (declared)
+
+- **A build made directly is not seen** (row 1), and a worker's own tests are not held (row 5).
+- **The responsible answers only when it is asked** (row 2); before the first request the work is with the worker alone.
+- **A worker that never asks, and was not started by `run`, is ended by nothing here** — the session itself as the worker
+  is that case. The counted case happened there (4.4); it is met by `request`, `verify` and P5, not by an end of a process.
+- **The ledger is not secured against the worker** (row 9), and nothing identifies who runs a command: `designate` is
+  the owner's act by rule only. The ways that would secure the ledger are in 9.7 and are not taken.
+- **A test that the completion check runs and that is not among the named check files can be weakened by the worker**,
+  and the answer is then `CERTIFIED`; the request also runs inside the worker's own process and environment (7.10).
+- **A limit set too high is not stopped**: the tool has no ceiling. The user is told the limit at the designation (7.10).
+- **In a product, `/factory-delegate`'s isolation takes the tool away from the worker** (P6) — open.
+- **On Linux a descendant that leaves the worker's process group is not ended.** Nothing is measured there.
+- **A request that cannot write the ledger leaves no entry**, and `count` cannot tell it from not asking. V2 reads this
+  per factory CLI under its default sandbox; for a CLI that is not claimed, "did not ask" is not said of a worker.
+  Codex is the kit's default factory, and nothing is read or measured for it.
+- **A change outside the named deliverable paths is not seen by `verify`.**
+- **Nothing refuses a commit without a certificate** (row 8), and no hook or validator calls the tool.
+- **The owner is an AI and is not watched**: the ways (i), (ii), (v), (vi), (vii) of 9.4. Its own time after a
+  certificate — reviews, probes, records — has no limit.
+- **A stop comes where there was none** (P5): a red acceptance command outside the completion check, and a transfer
+  omission, wait for the user's word. How often is not known.
+- **ECO-VT-287's form is not shortened**: six rounds, each on the user's word, pass P5 as written.
+- **An ECO is manufactured under one instruction.** A second is always on the user's word (P5), also where the owner
+  would have planned the work in two steps.
+- **A request for which no failing command can be written gets no designation** (R5 sends it back to R2, as today).
+- **An instruction that was ignored is recorded, not calibrated** (row 12).
+- The forward route is not covered; products get this only by their own ECO; ViewTube keeps its R10. No number appears
+  when this ECO is applied, and whether the hours get shorter is not shown here.
+
+### 9.6 What is and is not taken over from Revisions 7 and 8
+
+**Not taken over**: W1, manufacture given away to a process the watcher starts — the form does not ask who the worker is,
+and with it "every ECO that changes product code pays for a factory run" falls away. The hook (5.1, 5.7, 5.8, 8.2) and
+every open point that came with it in 8.4. W3's judging of the tree at the end of every run (one request by `run` is
+kept, below). The before- and after-worker commands — and with them what served `/factory-delegate`'s isolation, which
+is open again (P6). The log `bomdd/runs/`, the tool `watched-run.py`.
+
+**Taken over, each with its basis**: the block's lines for the reason, the build, the check and its files (7.1 W2) —
+Revision 3 for the owner deciding the conditions and telling the user; that a condition is a command has no basis but
+the producer's reading. One request made by `run` when the worker ended by itself, marked `by: run` — Revision 3's
+reading that the evaluator does not wait to be called, at the one event `run` sees, and 9.0-3 (a worker that came back
+without asking is told apart from one that asked). That the user is told the limit — 7.10. A limit that ends a started process — U1, U4 and the
+trouble as the user stated it (work of 30 minutes going on for 24 hours). P5, which is W4 and W5 — A3 and 9.4. The refusal
+of a check that passes before any work — R5. EXP-20261204-06 stays, reworded (P6), and ECO-130 stays superseded.
+
+### 9.7 Discussed with the user before 9.0-1, and where each stands (no recommendation)
+
+- An instruction alone — "report when the build passes", "consult the named party at every successful build": in the
+  form as P3, as text.
+- A check sheet whose pass field only the responsible fills: in the form as the certificate.
+- A build script that raises a flag which the responsible must clear before the next build; an artifact only the script
+  produces: in the form in part — the request is the build command and its entry is the artifact; a direct build is not
+  refused.
+- The system time in the artifact: entries carry their times; a time is not used as proof.
+- **Not in this revision**: a signature by the responsible with a key the worker cannot reach; the responsible holding a
+  file open so that no other process can write it (Windows); a stop applied where the held file has no mark of the
+  responsible; a one-time value the responsible issues (the producer's); a process that stays alive and watches the build
+  output (the producer's); a hook of the harness (Revisions 5 and 8). The first four would secure row 9 and the watching
+  would bring row 1; each needs a process that stays alive beside the worker, or another account. None is measured.
+
+### 9.8 Acceptance and no-impact prediction (before manufacture; frozen at this revision)
+
+required_gates: [V1, V2, V3, V4, V5, V6]
+
+- **V1 — the text is in the kit and reaches a product.** R9, the R8 sentence, the R4 clause and the skills' steps are in
+  the files of P6; a product scaffolded by `bomdd-init` carries them; each of P1-P5 can be pointed at by line. The block as
+  `/eco-fix` prints it, filled with scratch values, is taken by `designate` without a refusal, and what `designate` prints
+  holds the lines of P3.
+- **V2 — the end of a started worker.** On a scratch repository, on Windows and on Linux (there by the process group): a worker that never returns is
+  ended with a child and a grandchild when the minutes are up, and the entry says LIMIT; a worker that goes on after its
+  request was certified is ended, and the entry before is the certificate. For each factory CLI the route is claimed for,
+  on its direct path and under its default sandbox: a request made from inside the worker leaves its entry, and the worker
+  is ended with its children. Where either fails, that is a finding and the route is not claimed for that CLI.
+- **V3 — the answer is the responsible's.** Known-good: a worker that makes the check pass and asks gets `CERTIFIED`, and
+  the ids in the entry are those of the tree. Known-bad, each for its own reason: the check fails → `NOT YET` with its
+  output; the build fails → `NOT YET`; a check file was edited → `NOT YET`, "check altered"; a worker that prints "done"
+  and changes nothing → `NOT YET`; a deliverable is changed while the check runs → `NOT YET`.
+- **V4 — the refusals, and the counted case.** Every refusal of `designate`, `request`, `run` and `export`, one arm each,
+  with nothing recorded where P2 says so. The steps of 9.4 on a scratch repository: after certificate 1 — a request →
+  `ALREADY CERTIFIED`, exit 3, recorded; a deliverable edited → `verify` says `CHANGED AFTER CERTIFICATE`; the ledger of
+  another tree put in place → the same; instruction 2 with `first`, with no reason, with a word outside the three, with
+  `choice` and an empty quotation → refused; with `choice` and a quotation → designated; the n-th request not certified →
+  `LIMIT`; a request after it, and a request after the minutes on a tree that would pass → `LIMIT`, recorded, nothing
+  run; a worker that ends by itself without asking → one request `by: run`; a copy in the work tree that is not a
+  beginning of the ledger → every command refuses. The instrument itself: a copy that trusts the worker's exit code, a copy that issues
+  a second certificate for an instruction, and a copy that takes `first` for a second instruction each turn the selftest
+  red.
+- **V5 — the count.** On scratch ledgers: reasons and quotations, requests with times and answers, the time before the
+  first request and the longest time between two, `by: run`, as written; a commit whose paths differ from the last
+  certificate is reported as changed after it, and the same commit made from the certified tree is not; an instruction
+  whose paths changed with no request is reported as not asked; an edit between a certificate and the next designation
+  is reported as such; an ECO without a ledger is reported as such. C20c shows
+  in the full self-conformance and is FAIL with the tool moved away.
+- **V6 — the stops of this ECO; the gate.** The playbook sentence shown and the user's answer recorded before any change
+  of the playbook; a tracked item registered in `method/improvements.md` (the first three ECOs a product runs under R9:
+  the output of `count`; the product not decided); one fresh-context review and a calibrate receipt; the diff inside
+  `allowed_paths`; the full self-conformance exits 0 before each push; CI green for each pushed commit (read by the full
+  SHA).
+
+**No-impact prediction.** The diff is inside `allowed_paths`. Nothing under `method/templates/process-core/`, no hook, no
+CI workflow, no product repository; `eco-file.md`, `40-work-order.md` and `watched-run.py` are not in the diff. The
+register entry's `affected_refs` and `allowed_paths` are amended with this revision. The full
+self-conformance prints the same lines apart from the new C20c line. The playbook changes only if the user approves the
+sentence.
+
+### 9.9 Open, the question, and state
+
+- **The question (the user's to answer)**: after a certificate, may the Routing owner open the next instruction of the
+  same ECO by itself, telling the user the new conditions — or only on the user's words, as P5 has it? With P5 the user
+  is asked at the report which findings are corrected, which is more than 「私には完了条件の通知を行うだけ」 (8.0-3) says.
+  Without P5 the loop of the counted case can start again (9.4, step 4) — told to the user, judged by a party that is not
+  the worker, and bounded by the limit. The request holds P5 until this is answered.
+- **Open**: whether a factory CLI's sandbox lets a request write the ledger (9.5); how the worker reaches the tool
+  under `/factory-delegate`'s isolation (P6); an AI as the responsible and a person as approver (row 7); the playbook
+  sentence and its place; ECO-079, open on two of the kit's files, as before.
+- **The producer's readings in this design** (each can change without touching 9.0 or U1-U5): the tool's name and its
+  six commands; the block's lines and their names; the ledger's place and the export; git object ids as the hash; `run`
+  and its `--brief`; the request `by: run`; the exit codes; minutes counted from the first `run`; that a completion
+  condition is a command; the ids taken at a designation; the number R9; every figure in V1-V6.
+
+### 9.10 Found while writing this revision (outside the design)
+
+- **The order had more than one `required_gates:` line** — three since Revision 7, a fourth with this revision — and
+  `bomdd-job.py ECO-129` read `LEDGER_INCONSISTENT` ("1 本に限る"). The quick self-conformance does not read it, and it was
+  not looked at when Revisions 4 and 7 were committed. The three older lines (sections 3, 4.7, 7.8) are reworded so that
+  they no longer start with the key; the list in them is unchanged. After that the job view reads `stop_type: NONE`.
+- **EXP-20261204-06 in `method/improvements.md`** named `watched-run.py count` and "COMPLETE"; it is reworded to the tool
+  and the word of this revision. Its state and id are unchanged.
+
+### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
+
+- **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
+- **Baseline `5ad8af1`**: **confirmed** (HEAD; sixteen commits ahead of `origin/main`, none pushed; the work tree clean
+  apart from one untracked directory that is not this ECO's).
+- **Current state**: **confirmed** — ECO-129 `filed`, its request Revision 7 as amended by Revision 8, 未収束, nothing
+  built; ECO-130 `superseded`. **contradicted** in one point: the job view of ECO-129 was `LEDGER_INCONSISTENT` (9.10),
+  corrected here.
+- **Unresolved items**: **confirmed** — 8.4 and 7.10; the playbook sentence; ECO-079, open on two of the kit's files.
+- **Handoff state**: **confirmed** — reconstructable from the order and the register; the user's words of 9.0 are in this
+  session's record.
+- **Acceptance target**: **confirmed** — this revision in the order, the register entry in step with it, the quick
+  self-conformance exit 0, the job view `NONE`.
+- **Start decision**: **PROCEED_WITH_LIMITS** — the design only: no tool, no kit text, no measurement.
+- Overrides: none.
+
+### Converge receipt (Revision 9; 起動経路: 自発 — self-triggered at the design)
+
+- 判定: 未収束 (round 軌跡: 6 → 11 → 3). Two rounds in a row without a new finding were not reached, and the limit of
+  three rounds is used up. The findings of the third round are corrected in the text and no round was run after that.
+  The cut-off is the user's ruling: take it as it stands (all or a part), one more round, or send the design back. The
+  producer does not add a round by itself.
+- DoD (fixed before the draft; `eco-129-dod-rev9.md` in the session's scratch directory, not kept in the repository):
+  D1 ✔ (every sentence has a row; what is not brought about comes first; one sentence says no row is measured) ·
+  D2 ✔ as labelled — the designation, `verify`, `export` and P5's report hang on the owner running the tool or following
+  the skill, and are labelled none · D3 ✔ except the playbook sentence, which has no place named · D4 ✔ (arms in V3-V5,
+  each for its own reason) · **D5 ✘** — nothing identifies who runs a command; `designate` is the owner's by rule only ·
+  D6 ✔ (one rule for the ledger and its copy) · D7 ✔ for 9.0, U1-U5 and 8.0; Revision 3's "does not wait to be called" is
+  that revision's wording of the ruling, not the user's sentence · D8 ✔ (P6, by file) · D9 ✔ (certificates alone first;
+  eight ways around) · D10 ✔ (9.6) · D11 ✔ · D12 ✔.
+- **Round 1** (the producer's own check of claims and the questions of the skill; six findings): a sentence of 9.0-3 had
+  no row; `verify`'s exit rule failed for an instruction closed at LIMIT; LIMIT carried no output; (vii) was called
+  against R9 without its condition; an ECO under one instruction was not declared; the order's `required_gates:` lines.
+- **Round 2** (one reviewer in a fresh context of the same equipment, read-only, given the DoD and the texts of the
+  rulings; eleven findings, all taken): the table said "yes" where Revision 2's own reading says "in part" — the
+  responsible is called by the worker; three lines of `/factory-delegate` run against P3, and its isolation takes the tool
+  away; an edit after a certificate is taken in by the next certificate; the two points of 7.10 were dropped unsaid; 8.0-3
+  and 「一般化」 had no row; the ledger and its copy had a rule for `count` only; P5's basis rested on "requester", which
+  had changed its meaning; the register's paths; `/eco-fix` step 3.6; `by: run` kept without a basis; labels and
+  unspecified answers (P5, a request after LIMIT, (vi), Linux). **One cause for most of them**: parts were taken over from
+  Revision 7 by reference without being read again against the kit's text and against the user's form.
+- **Round 3** (the producer's reading of the changed text; three findings, corrected): the "fourth way" does show, as a
+  line of `count`; line 87 of R8 is not changed by P5; (vi) contradicted the new rule for the two records.
+- **Verified claims** (read in this session): the kit's lines named in 9.2; `factory-delegate.md` lines 55, 59, 82, 88-91;
+  `eco-fix.md` step 3.6 (line 44); `bomdd-witness.py` W1, W5 and limit 1; `bomdd-run.py` R4 and R15;
+  `loops/equip-01/protocol.md` lines 97-106; `self-conformance.py` line 1999; `bomdd-job.py` line 98 (the pattern that
+  reads `required_gates:`); no `work-certificate.py` and no `bomdd/certs` under `method`.
+- **未収束事項**: the question of 9.9; every item under "Open" in 9.9; D5; whether a fourth round would find more — the
+  second round found more than the first.
