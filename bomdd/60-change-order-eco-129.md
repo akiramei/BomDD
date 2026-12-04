@@ -328,3 +328,45 @@ it back is one of the answers open to the user.
 The kit's text names no drawing comparison at a drawn viewport, no capture plans and no acceptance project — those are that
 product's instruments; the kit says R7, R8 and "the full mechanical acceptance". The product's rule has no trailers and no
 count. N1 exists only in the kit.
+
+## Revision 2 (2026-12-04, after `1a961d5`, before manufacture) — the completion conditions in the user's words
+
+Shown C1 and C2 of Revision 1, the user answered with what is expected (verbatim):
+
+> 私が期待しているのは、作業者が自己ループに陥らないことです。今回の例だと、273pxや8行に固執して、第三者に渡らずにループし続ける
+> ことを避けたい。つまり、ビルドした。ビルドエラーなし。みたいなタイミングで、評価者が完了しているか判断。完了していれば、ここで
+> 打ち切る。みたいに、作業者から仕事を取り上げるタイミングがあることです。
+
+**The completion conditions of this ECO are these words.** C1 and C2 of Revision 1 were the producer's wording and are
+superseded. Written so that each can be checked:
+
+- **U1 — the work does not stay with the worker in a loop of its own**: it reaches a third party without waiting for the
+  worker to judge that it is finished.
+- **U2 — there is a timing at which that happens**, of the kind the user names: the build was run and has no errors. It is an
+  event that can be seen from outside the worker, early and often.
+- **U3 — at that timing an evaluator judges whether the request is complete**, and the evaluator is not the worker.
+- **U4 — if it is complete, the work is cut off there: it is taken away from the worker.**
+- **U5 — something measures it** (「測るものを付ける」, as before).
+
+**The producer's readings, not conditions:** which event is used in a given product (the user's is an example — "みたいな");
+how the evaluator is started and by what; how the work is taken away; what is counted for U5; and everything listed as a
+reading in Revision 1.
+
+**The request as filed and revised does not meet these conditions** (the producer's reading of its own text):
+
+- **U1, U2 — not met.** In P1 and A3 the flow is "work → the completion check", and the worker decides when its work is ready
+  for the check. No event outside the worker brings the work to the evaluator. A worker that keeps working toward a reading of
+  its own never gets there — the case the user names.
+- **U3 — met in part.** A1 gives the judgment to a reviewer who is not the worker, but the reviewer is called by the worker.
+- **U4 — not met as said.** P1's cut-off is carried out by the worker itself ("the producer starts no further work on its
+  own"); nothing takes the work away.
+- **U5 — met in part.** The count shows work after the first pass. It does not show how long the work stayed with the worker
+  before any evaluator saw it; the time to the first pass contains that and does not separate it.
+
+The same reading applies to the text of the product rule this request copies (its steps 1 and 2 are the worker's own move from
+work to check); how that product runs it in practice was not looked at.
+
+**State.** The design does not meet the completion conditions and is not ready for manufacture; it has to be made again around
+U2-U4. No design is written here. A way that stops the worker by the harness's permissions was declined before for reasons
+that still hold (EXP-20261010-02) and is not proposed again. `status: filed` stays; `required_gates` is unchanged until the
+design is.
