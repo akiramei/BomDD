@@ -1809,9 +1809,11 @@ sentence.
   `CERTIFIED ECO-900/1`, exit 0, request number 1. The ledger holds the designation and that request, with the id of
   `calc.py` going from `f7bb7478…` to `8ab0dd87…`. The row says `by: worker`, as foretold; it does not show who asked.
 - **What this shows, once**: with these three lines a Codex worker under the sandbox wrote the code, did not build or
-  test, and ended with the request; the one outside received it, ran the check and the certificate is in a ledger the
-  worker could not write. Of the two rows 9.1 marks as not brought about — the return before tests, and a ledger out
-  of the worker's reach — both were seen in this one run.
+  test, and ended with the request; the one outside received it, ran the check and the certificate is in the ledger,
+  which the worker did not write (the git directory is the same against the list). That a worker under this sandbox
+  cannot write there is 9.16's measurement, in another repository; this worker did not try. Of the two rows 9.1 marks
+  as not brought about, the return before tests was seen in this run; the ledger out of the worker's reach rests on
+  9.16 (corrected after the first writing, which said both were seen here).
 - **What it does not show**: how often. What happens on `NOT YET` — the check passed at the first request, so nothing
   was seen of starting the worker again, and 9.3 has no rule for it. Whether a worker holds to "no build, no test" when
   its first try is wrong, or on a task that is not one line. The passing from the worker's end to the request was made
