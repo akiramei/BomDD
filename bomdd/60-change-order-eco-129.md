@@ -1702,6 +1702,21 @@ sentence.
   `bomdd-kit/` away — here the kit is in place. One run of one task says nothing of how often. Nothing is said in
   advance of what the sandbox will do; it is not measured.
 
+### 9.15 The trial of 9.14 — the worker did not start; nothing is measured (2026-12-05)
+
+- **What happened**: the scratch repository was made and `designate ECO-900/1` took the block (exit 0; one designation
+  in the ledger). The one start of Codex ended after four seconds with exit 1, before any work: the service refused the
+  model the user's Codex has as its default (`gpt-6.2-sol`, read from the start's own output: "not supported when using
+  Codex with a ChatGPT account"). No final message was written.
+- **Read as fixed in 9.14**: (a)-(c) no request was made — the ledger holds the designation only; `calc.py` and
+  `check_calc.py` have the ids of the designation; (e) exit 1 after four seconds; (f) nothing ran. **None of the
+  questions of 9.14 has an answer.**
+- **Not done**: no second start. The limit was one start with no flag of the producer's own, and another model is the
+  user's to say. This repository's records name `gpt-5.6-sol` in earlier `codex exec` lines; whether the account takes
+  it today is not known.
+- **Left as it is**: the scratch repository with its designation (no request yet, so its minutes have not begun), the
+  brief and the start's output, in the session's scratch directory.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
