@@ -9863,7 +9863,7 @@ restates §9 ("a prose requirement is not evidence of compliance") as a filter o
 - The authority order now has its source in the method; the designer's memory points to §4.5.
 - Thought layer: [x] operational rule [x] control / probe [ ] template [ ] terminology [ ] method/concept claim [ ] none.
 - 期待効果の棚卸し: 該当 0 件 (no open item's trigger matches an authority-order or promotion-procedure change).
-- [open] EXP-20261029-03 — **Does the strict rule keep body text from growing without a stop or measure?** Measure: at each of the next three
+- [recovered 2026-11-10 via the section of 2026-11-10 on ViewTube ECO-VT-276 (three promotions counted: 2026-11-06, 2026-11-08, 2026-11-10 qc-test-management; 0 body texts proposed in each)] EXP-20261029-03 — **Does the strict rule keep body text from growing without a stop or measure?** Measure: at each of the next three
   promotions through /lesson-promote, the number of proposed body texts and how many carry a named stop or measure (target: all;
   any without one is a violation of the skill, counted, not excused). Trigger: the next three promotions.
   source: this section (the user's "3:A")
@@ -10653,3 +10653,216 @@ plants "ignores the hold", "holds everything" and "confirms on old inputs" and t
 check-surface design of the next state-holding UI ECO): all 21 Control Plan rows carry `transition_refs` to the specification's
 transition table, but this is neither a UI ECO nor a run that could show zero latent cross-cell findings — 機会なし.
 回収・再演 0 件.
+
+## 2026-11-10 ViewTube ECO-VT-276 and ECO-VT-230 — a probe that is red on the remedy's absence does not test the diagnosis: no body text, two watches (OBS-20261110-03, -04)
+
+Source: ViewTube `95f1e83b..b714c546` (ECO-VT-276: filed, implemented through two R8 rounds, then closed as `superseded`
+without a rule; its body `bomdd/eco/ECO-VT-276.md` section 10 and `bomdd/eco/ECO-VT-276-independent-review.md`), and ViewTube
+`7a6cae59` (ECO-VT-230 closed as `superseded` from `staged`, 2026-10-06). The user asked what in the method should improve, agreed
+that the first point is "the repair is inspected several times over and the diagnosis is not", and chose 「まずは1からです」
+(2026-11-10). Checked here: the two ECOs' commits and bodies, the method's R5 text
+(`method/templates/product-profile/change-management.md` R5; `skills/eco-fix.md` step 1; playbook §8.3), and that no check in
+`method/tools` or `method/templates` reads what a probe measures.
+
+Standing of the evidence: **one pair in one product, and the failing case is this session's producer's own** — the same producer
+wrote ECO-VT-276's diagnosis, its probe and both review briefs. What the outside reviewing AI was shown is not known here. The
+pair is one failure and one control, not two failures.
+
+Thought layer: [ ] operational rule [ ] control / probe [ ] template [ ] terminology [ ] method/concept claim [x] none — a
+record; no body text, template or tool changes (a body text would touch "control / probe"; none is proposed, below).
+
+Generalization and machine face, per proposition (product names dropped):
+
+1. **A correction that claims something existing is wrong is probed by a measurement that could come out the other way; a probe
+   that is red because the remedy is not there yet says nothing about the claim.** In the body: R5 asks the red before the fix to
+   confirm the cause ("真因の実測裏取り"), and §8.3 also accepts, for a feature ECO, "the contract's absence measured red on a
+   stub". Not in the body: which of the two a correction of process text or of an instruction takes. Evidence: ECO-VT-276 was
+   filed as "a correction of the process documents" on the claim that the M-BOM's entries were accounts of code written after it
+   and read by nobody; its probe was five, then eight, phrase checks on the instruction (RED 0 of 5, GREEN 8 of 8), which
+   satisfied the product's gate (`observed_failure_before_fix: true`); the claim was false on the route in use — the newest
+   entries were committed at 11:01 and their delivery at 20:20, the work orders define the delivery by them, and they are among
+   the delivery's frozen inputs. The control: ECO-VT-230's probe ran the suspected path on four catalogues, 0 of 3 cases went
+   red, and the ECO closed with no repair. (ECO-VT-273's probe had the same form — document clauses absent, 16 of 19 red — and
+   its diagnosis has not been refuted; the form is in use.) Machine face: 止める= なし (the product's gate reads that a red was
+   observed, not what it measured; BomDD's process-core has no probe check) / 測る= なし. → OBS-20261110-03.
+2. **A review whose brief states the diagnosis as the purpose reviews the repair against it.** Evidence: ECO-VT-276's two R8
+   rounds gave 12 findings and none on the diagnosis; round 2 weighed R276-2-03 "minor" by the stated purpose though it sat on
+   the only route that now writes the M-BOM; the producer recommended acceptance on that weight; a reviewer outside the process,
+   consulted by the user, objected, and the re-reading it caused refuted the diagnosis. Relation to OBS-20261106-03 (a brief
+   carries the purpose, the boundary and severity by effect): that form was used here and the review stayed inside its bound
+   (6 and 6 findings, two rounds), but that item's condition for a second example (a material finding later declared of small
+   weight) did not occur — the reverse did. Not counted there. Machine face: 止める= なし / 測る= なし. → OBS-20261110-04.
+3. **A count taken per entry was read as a count per clause.** BomDD ECO-102's "87 of 128 entries begin with an ECO id; 17 carry
+   a measured value, 54 a review finding" counts entries that carry a word; playbook §4.5 sorts by clause. An instance of
+   misreading an existing record, not a new proposition (§4.5's own text says "句の単位").
+4. **A thing listed as not measured was asserted at the next step** (whether the M-BOM is written before its code). An instance
+   of converge step 3 ("裏取れない主張は疑いへ降格"), not a new proposition.
+
+By the rule of this skill (止めるか測るものが無い規則は本文に入れない) no body text is proposed.
+
+- [watch 1/3] OBS-20261110-03 — **A correction that claims something existing is wrong needs a probe on the claim, one that could
+  come out the other way; a red on the remedy's absence passes the probe-first rule and tests nothing about the diagnosis** (one
+  failing ECO and one control in one product; the failing one is the recording producer's own).
+  - Machine face: なし. A measure is possible — the registers' history holds each `implemented → superseded` and
+    `staged → superseded` transition — but no instrument counts them.
+  - 2 例目の条件: an ECO, in any product, whose correction of an existing practice or text passed a red probe on the remedy's
+    absence and whose diagnosis was later corrected or refuted; a closure before repair because a probe on the claim did not go
+    red is a further control, not a second example.
+  source: ViewTube ECO-VT-276, ECO-VT-230
+  evidence: ViewTube `bomdd/eco/ECO-VT-276.md` section 10, `test-results/eco-vt-276-the-mbom-invariants-log-each-changes-code/probe276.py`; ViewTube `7a6cae59` (ECO-VT-230's closing commit)
+- [watch 1/3] OBS-20261110-04 — **A review given the diagnosis as its purpose inspects the repair, not the diagnosis; a finding's
+  weight by that purpose inherits the purpose's error** (two R8 rounds in one ECO; the objection came from outside the process).
+  - Machine face: なし.
+  - 2 例目の条件: an ECO whose diagnosis was refuted by a reader outside its process after its reviews had passed; or a review
+    round that, given the observations without the diagnosis, questions the diagnosis.
+  source: ViewTube ECO-VT-276
+  evidence: ViewTube `bomdd/eco/ECO-VT-276-independent-review.md` (rounds 1 and 2), `bomdd/eco/ECO-VT-276.md` section 10
+
+期待効果の棚卸し: worklist started (validation warnings 0; one PROMOTION DUE, OBS-20261018-02, not of this source).
+
+- **効果回収 — EXP-20261029-03** (does the strict rule keep body text from growing without a stop or measure; the next three
+  promotions): the three promotions after it are the sections of 2026-11-06 (ECO-119's lessons), 2026-11-08 (the withheld
+  22-line draft) and 2026-11-10 (qc-test-management). Proposed body texts: 0, 0 and 0, so "all carry a named stop or measure"
+  holds with nothing to carry; this section, the fourth, also proposes 0. No body text entered through a promotion. Limits, as
+  that item's own section said: on 2026-11-08 a draft was written into the playbook outside the skill and was taken out by the
+  user's ruling, not by the rule; and the four promotions left nine new `watch` items (4, 1, 2, 2) with machine face なし —
+  the rule holds text back, and nothing has yet moved a held lesson to a stop or a measure. The playbook itself changed by 11
+  lines added and 3 removed since 2026-10-29, through ECO-119, ECO-120 and ECO-124.
+- Near items checked, none an instance: OBS-20260717-04 (a probe's expected value is checked against the ruling — there the
+  probe contradicted a ruling; here the probe's red had another cause than the claim); OBS-20261106-03 (above);
+  EXP-20261010-01 (R8's independence over the next ten product-code ECOs — ECO-VT-276 changed no product code) — 機会なし.
+
+## 2026-12-04 ViewTube 還元 — ECO-VT-283〜287 を /lesson-promote の手順で通した記帳: 本文案 0・適用した改善 0・新規 watch 3(OBS-20261204-01, -04, -05)
+
+同じ日に、別の作業が同じ出典から BomDD ECO-127・128 を作業ツリーに置いていた(`AGENTS.md` の文 2 か所・`/lesson-promote` の
+手順 0・台帳の 2 件・order 2 つ・本ファイルの記帳 2 節。どれも commit されていない)。この節は、同じ出典を `/lesson-promote` の
+手順 1〜5 で読み直した記録である。書いた後、user の「外す」(2026-12-04)で ECO-127・128 の一式を作業ツリーから外した
+(入口と台帳は `22632a4` の状態に戻し、差分・order・記帳 2 節はリポの外に退避した)。外した記帳にあった追跡項目のうち、
+EXP-20261204-01〜03 は入口の文の期待効果だったので、文と一緒に無くなった(commit されたことは無い。番号は使い直さない)。
+OBS-20261204-01 は教訓 4 としてこの節に移した。
+
+**preflight receipt(continuation)。** 分類の根拠= 同じ出典の還元が作業ツリーに未 commit で在り、その上で作業する。
+
+| 前提(最小契約) | 判定 | 正本の座標 |
+|---|---|---|
+| baseline | confirmed | BomDD `22632a4`(= origin/main)・ViewTube `f7e000e6` |
+| current-work-state | confirmed | 台帳に ECO-127・128 が `implemented`(未 commit)。本ファイルの未 commit の節= 2026-11-10 の 1 節(以前から)と 2026-12 の 2 節 |
+| unresolved-items | confirmed | ECO-127・128 の扱い。ViewTube の ECO-VT-287 の取り下げ(§26・台帳の `superseded`)は staged で未 commit |
+| handoff-state | 再構成で confirmed・一部 unknown | order 2 つと差分から再構成した。その作業の報告の本文は見ていない |
+| acceptance-target | confirmed(語)・読みは別 | user の語=「正しく、還元作業をして」と、直前の「置かれたものは、BomDDに還元されたのか？次回以降反映されるのか？」(2026-12-04)。語は完了の形を定めていない。「正しく= 手順 1〜6 を通して停止点で止まる」は製造者の読みで、条件ではない |
+
+開始判定= PROCEED_WITH_LIMITS。縮小= 本ファイルへの追記だけ。別の作業の成果物には触れず、commit しない。override なし。
+
+**作業中に変わったこと。** この節を書いているあいだに、ViewTube に `6e6cd6b0`(2026-12-04 15:29)が積まれ、ECO-VT-287 の
+取り下げ(台帳の `superseded`・§26・道具と publish skill の削除)は commit 済みになった。別のセッションの commit で、この作業は
+ViewTube に何も書いていない。上の表は開始時の判定のまま残し、以下の本文は `6e6cd6b0` の状態で書く。§26 は commit の前に
+作業ツリーで読んだ。
+
+**出典。** ViewTube `f7e000e6` で読んだ。ECO-VT-283〜286 は `applied`。ECO-VT-287 は `f7e000e6` では `staged`、`6e6cd6b0` で
+`superseded`。読んだ節= 283 §2・§13・§15・§17 と独立レビューの 1 回目/284 §1・§2・§5・§7・§9〜§12・§14/
+285 §1・§2・§12・§15/286 §1・§2・§11・§14/287 §3・§9・§13〜§25 の見出しと該当行、§26/
+`bomdd/51-cheat-log.md` の CHEAT-D10-053〜056(持ち越した既知の欠陥の記録で、教訓の追加は無い)。
+
+**教訓ごとの一般化と機械面。**
+
+1. **依頼者の語と製造者の読みを記録で分けても、作業は読みへ向かって進んだ。2 回とも、止めたのは工程の外の user だった。**
+   - ECO-VT-283。裁定 UI-RUL-0104 は user の発言を逐語で記録し、8 行・273 px には「THE MANUFACTURER'S READINGS, NOT the user's
+     words」の札が付いていた。候補 `8d662370` は表示倍率 1・1.25・1.5・1.75 の 4 つで、選択 8 件から 50 件まで高さが変わらず、
+     依頼(増やすと伸びるのを止める)を満たしていた。R8 の 1 回目は blocking なしで、R283-1-01(倍率 1.25〜1.75 で 8 件のとき
+     2.2〜5.3 px スクロールする)を material とした。製造者はこれに対し、全倍率で 8 行を保つ修理(計測用の枠クラス・
+     項ごとの変異)を始めた。変異のバッチ 1 つは 02:38:43〜03:08:18(29 分 35 秒・実行自身の時計)。user が別のセッションで
+     見て止め、修理は取り下げた(§15)。
+   - ECO-VT-284。user の指示(逐語: 「では、指示内容に対して、完了条件を定め、私と条件を共有する。完了条件を満たしているかを
+     判断するレビュアーを立てるようにして。」)で、ViewTube の工程文書に次を入れた: 完了条件は user の語から書く/製造者の読みは
+     別に並べ、条件にしない/新しい文脈のレビュアーが条件ごとに判定する/最初の合格で、製造者の自発の製品変更を止める/
+     条件に触れない所見は報告し、直すものは user が選ぶ(§9・§11)。機械検査は入れていない(D3・user「検査なしで進めて」・
+     ECO-VT-176 の凍結)。上流への提案(D4)は「製造者の読み」として取り下げ、user の語があるときだけとした(§10)。
+   - 使われた範囲。条件の未達を名指して作業を戻した回が 2 つ: ECO-VT-285 の完了レビュー 1(C2・§12)と、ECO-VT-287 の
+     完了レビュー 3(C2・§17)。
+   - 届かなかった所。ECO-VT-287 の完了条件 C1〜C3 は、user の語「今回のタスクでBomDDに還元可能なものはありましたか？」と、
+     製造者の問い「push と Issue クローズの手順を ECO として起票しますか？」への答え「起票する」から書かれた(§9)。C4 は
+     その後の user の選択から足された(本文 163 行)。条件の中身は製造者の問いの枠(ViewTube の中の手順づくり)で、完了レビュー 1・2・4 は user の語を渡されたうえで C1〜C4 を
+     満たすと判定した(§13・§15・§20)。作業は 16 commit(2026-12-04 02:50〜14:37)・R8 6 回まで進み、user の訂正で取り下げへ。
+   - 一般化: 製品名を落としても成立する(完了は依頼者の語から書いた条件に照らし、製造者の読みは条件にしない)。同じ出典が
+     限界も示す — 条件を書く段で、製造者の問いへの「はい」を依頼者の語として取ると、問いの枠が条件に入る。
+   - 機械面: 止める= なし(ViewTube でも文とレビュアーだけ)/ 測る= なし。キットに完了条件の規則は無い
+     (`method/templates/product-profile/change-management.md` に「R10」「完了条件」は 0 件)。
+   - 近い仕組みはキットに在る。同じファイルの §3.5「周で回す変更」(candidate・BomDD ECO-126)は、図面の行に「裁定」(人の
+     言葉が直接言う)と「仮」(製造側の仮の決定)の印を付け、作る前に別の文脈が「人の言葉に無い足し物」を読み、周の記録を
+     `loop-count.py` が数える。ただし §3.5 は人が名指した変更だけの経路で、3.1〜3.3 の経路には同じ仕組みが無い。
+     ECO-VT-283〜287 はどれも §3.5 を通っていない。
+   - 行き先(本文に入れる場合): product-profile の `change-management.md` と `skills/eco-file.md`・`skills/eco-fix.md`。
+     止めるも測るも名指せないので、案にしない。→ OBS-20261204-04。
+2. **「方法論へ還元できるものはあるか」という問いを、製品リポの中に手順と道具を作る依頼と読んだ。**
+   - ECO-VT-287 §3 と §26。製造者は `bomdd/`(方法論に従って作った製品側のフォルダ)を「BomDD」と読んだ。
+     `bfd32902..f7e000e6` は 16 commit・198 ファイル(うち 190 が `test-results/`)。push はしていない。
+   - 文は在った。キットの `change-management.md` §1 は「手順自体の欠陥・教訓の一般形昇格(送り先は正本リポ — kit は凍結写しに
+     つき直接編集しない)」「手順の改善は方法論へ」と書き、ViewTube の同じ節にも "General lessons are proposed upstream, not
+     silently rewritten here" の行がある。
+   - 入口は無い。還元の候補を上流へ渡す skill や道具は、ViewTube・ViewPrism2・MoviePad・MoviePad-Remake のどの skill 一覧にも
+     無い。`/lesson-promote` は BomDD にだけ在り、BomDD のセッションが製品の記録を読みに行く形である。
+   - 1 と同じ事象(ECO-VT-287)を別の面から見ている。独立の 2 件ではない。
+   - 一般化: 成立する(製品リポが方法論と同じ名前のフォルダを持つかぎり)。
+   - 機械面: 止める= なし / 測る= なし。→ OBS-20261204-05。
+3. **一時的に取った担当の返し方(ECO-VT-285・286)は、一般化検査で落ちる。還元しない。** 対象の設備(`release-workflow-policy.yaml`
+   の担当行と `validate_release_workflow.py`)は ViewTube にだけ在り、キットには無い(`current_exclusive_owner`・
+   `frozen_predecessors` は `method/templates`・`method/tools` に 0 件)。製品側では eco-accept の手順と
+   CP-FIRST-FILING-BOOTSTRAP-001 に入っている。
+4. **外へ送る操作の検査は、道具の判定だけでなく、送る対象の取り方と、止まった後の進み方まで、実行結果と突き合わせて確かめる
+   (ECO-VT-287 §13〜§25)。** 命題の文は、外した記帳から移した(下の OBS-20261204-01)。
+   - R8 と完了レビューが見つけたこと(commit の件名と本文の該当行で確かめた範囲): 道具が合格と返した出力を、手順書の側の
+     決まりが受け付けなかった(R287-3-01)。道具がツリーの種別を自前で読み、git 自身の読みとずれて、新しい出現を既出と
+     扱った(R287-4-01・R287-5-01。種別の読みを 2 回直した)。直した後、独立レビューが git と比べられた 158 件中 158 件で一致
+     (`f7e000e6:bomdd/eco/ECO-VT-287.md:668`)。
+   - 立ち位置: 道具(`scan_push.py`・publish skill)は取り下げで削除された(`6e6cd6b0`)。証拠は ECO の本文と
+     `test-results/eco-vt-287-publish-procedure/` に残る。実際の送信は一度もしていない。
+   - 一般化: 成立する(送る前の検査を持つ製品なら)。
+   - 機械面: 止める= なし / 測る= なし(ViewTube の道具は削除済み。BomDD の push 前の検査は別のものを見ている)。
+
+**適用した改善。** なし。
+
+**思想層の再認証判定。** [ ] operational rule [ ] control / probe [ ] template [ ] terminology [ ] method/concept claim [x] none
+— 記帳のみ。本文・テンプレート・道具・用語を変えていない。
+
+**期待効果の棚卸し。** `worklist.py` の出力から始めた(記帳不整合 0 件。PROMOTION DUE 1 件= OBS-20261018-02 で、この出典の
+ものではない)。open の EXP は一覧の 1 行ずつを全件、watch は語で絞って照合した(全文は読んでいない)。回収・再演 0 件。
+状態を動かした項目 0 件。照合して数えなかった近い項目:
+
+- 照合のみ: OBS-20260929-03(利用者の語を逐語で分離し、適用範囲は語の範囲に限る — 言い換えは独立レビューの blocking になる)。句ごとに
+  見た。「逐語で分離」は 283・287 とも満たされていた(札・§3・§9)。「適用範囲は語の範囲に限る」は破れた。「独立レビューの
+  blocking になる」は起きなかった(283 の R8 は読みの側に立つ所見を material とし、287 の完了レビューは 3 回「満たす」と
+  判定した)。2 例目ではなく、命題の後半の限界を示す事実。数は 1/3 のまま。
+- 照合のみ: OBS-20261110-04(診断を目的として渡されたレビューは修理を見る)。前半は 287 でもう一度見えた(R8 6 回と完了レビュー 4 回が、
+  作業の置き場所を問わなかった)。後半(所見の重みが目的の誤りを継ぐ)は示されていない。退けられたのは診断ではなく依頼の
+  読み。数は 1/3 のまま。
+- 照合のみ: OBS-20261110-03。機械面の注記にある `staged → superseded` の遷移が、287 の取り下げ(`6e6cd6b0`)で 1 つ増えた。計器は
+  無いまま。
+- この作業での発見元と変更先: 最初の書き込みの前に `git rev-parse --show-toplevel` で BomDD のルートを確かめ、ViewTube には
+  書いていない。ViewTube の HEAD は作業のあいだに `f7e000e6` から `6e6cd6b0` へ動いたが、別のセッションの commit である。
+  確かめたのは、外す前の `/lesson-promote` 手順 0 を読んだ後だった。文が無くても確かめたかは、この 1 回からは言えない。
+- 照合のみ: OBS-20260715-05(固定高に収まる前提のダイアログ・2/3)。283 のダイアログは固定高ではなく、中身に従って窓まで伸びた。
+  前提が逆なので 3 例目に数えない。
+- 照合のみ: OBS-20260715-16(描画依存の境界値は実行時に較正する・1/3)。283 の 273 px は検査の値ではなく製品の上限で、端数の倍率での
+  ずれは user が既知の欠陥として受け入れた(KD-283-1)。数えない。
+- 照合のみ: EXP-20261010-01(R8 の文脈の独立・次の 10 件の製品コードの ECO)。283 は製品コードの ECO で R8 を受けた 1 件。記録は
+  「新しい文脈の subagent・fork ではない」と書いている。golden は R8 の範囲内の欠陥を新たに見つけていない。「R8 対象外」の
+  宣言は 283〜287 の本文に見当たらない(語の検索のみ)。1 件の部分観測で、状態は open のまま。
+- 照合のみ: EXP-20260715-07(次の UI レイアウト欠陥の視覚 probe)。283 の診断は UI-CAD で、実装の欠陥ではない — 機会なし。
+- 照合のみ: EXP-20260901-03(/preflight の効果)。この節の preflight= 5 前提・missing 0・stale 0・contradicted 0・unknown 1(別の作業の
+  報告の本文)。部分観測。
+
+- [watch 1/3] OBS-20261204-01 — **外部に送る操作の検査は、送信対象の取り方と、検出後に止まって裁定し再検査する経路も、実行結果との突合で確認する**(1 製品・一連の改善。道具は取り下げで削除済み)
+  - Machine face: なし。
+  - 2 例目の条件: 別の製品の送信前の検査、または止まった後に進めない経路の再現。
+  source: ViewTube ECO-VT-287
+  evidence: ViewTube `f7e000e6` の `bomdd/eco/ECO-VT-287.md` §15・§17・§22・§24、`test-results/eco-vt-287-publish-procedure/`
+- [watch 1/3] OBS-20261204-04 — **完了は依頼者の語から書いた条件に照らして判定し、最初の合格で製造者の自発の変更を止める。製造者の読み(例示した数値・問い直しの枠)は条件にしない**(1 製品。導入 1・使用 3 ECO・条件の未達を名指して戻した回 2・問いの枠ごと条件に入って外した回 1)
+  - Machine face: なし。
+  - 2 例目の条件: 別の製品で、依頼を満たした後の作業が製造者の読みへ向かって続いた事例、または語から書いた条件で作業を打ち切った記録。同じ製品の追加は、条件を書く段で問いの枠が入ったか入らなかったかを示す事例だけを補足として足す。
+  source: ViewTube ECO-VT-283, ECO-VT-284, ECO-VT-285, ECO-VT-287
+  evidence: ViewTube `f7e000e6` の `bomdd/eco/ECO-VT-283.md` §13・§15・§17、`ECO-VT-284.md` §1・§9〜§12、`ECO-VT-285.md` §12、`ECO-VT-287.md` §9・§13・§15・§17・§20
+- [watch 1/3] OBS-20261204-05 — **方法論への還元を問われた製品のセッションが、製品リポの中に手順と道具を起票した。送り先を書いた文はキットにも製品にも在り、製品の側に還元の候補を渡す入口は無い**(1 製品・1 回。OBS-20261204-04 の「外した回」と同じ事象)
+  - Machine face: なし。
+  - 2 例目の条件: 別の製品または別の回で、還元の依頼が製品リポの中の起票になった事例。対照= 製品のセッションが候補と出典を挙げ、BomDD 側の `/lesson-promote` に渡した事例。
+  source: ViewTube ECO-VT-287
+  evidence: ViewTube `bomdd/eco/ECO-VT-287.md` の §3・§9(`f7e000e6`)と §26(`6e6cd6b0`)。BomDD `method/templates/product-profile/change-management.md` §1
