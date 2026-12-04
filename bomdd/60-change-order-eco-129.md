@@ -1750,6 +1750,50 @@ sentence.
   the one outside the sandbox makes the request and starts the worker again on `NOT YET`, which needs `run` and a rule
   for starting again that 9.3 does not have.
 
+### 9.17 A third start — the worker's last message as the request; what is read and the limit, fixed before the run (2026-12-05)
+
+- **What came back to the question of 9.16**: the user pasted one message with no words of their own. Its writer is
+  not named; it says it read the record and the code and measured nothing. It proposes the first of the two ways shown
+  ("the request is made from outside") with one line added: the worker ends by writing `REQUEST ECO-900/1` as its last
+  message, the starter collects that message (`codex exec -o`), and only then takes one check. **The producer reads the
+  paste as the user's answer to the question** — one more start, the same task, model (`gpt-5.6-sol`), sandbox
+  (`workspace-write`), 15 minutes, no restart. That is a reading, and it covers one start and nothing else. The
+  proposal's content is a reviewer's and is not a ruling: 9.3 and the repository's tool stay as they are.
+- **What the proposal adds that the record did not have** (checked against the code): `_run` starts the build and the
+  check as child processes at the root of the work tree, with a shell (`work-certificate.py` line 323). A request made
+  from outside the sandbox therefore runs what the worker wrote — `check_calc.py` loads `calc.py` — with the rights of
+  the one outside, who can write the ledger. The tool compares the ids of the deliverable and the check file only; a
+  file planted beside them (a `python.bat`, a `sitecustomize.py`) is not seen by it. The proposal's own answer — run
+  the check where the ledger cannot be written, on a fixed copy, and let the responsible record the result and the ids
+  — is not built and is not tried here.
+- **Setup**: a new scratch repository (`codex-trial-2`, in the session's scratch directory) with `calc.py`,
+  `check_calc.py` and `order.md` as in 9.14 and **no copy of the tool in it**. `designate` is run from outside with the
+  repository's tool. After that every file of the directory, the git directory included, is listed with its sha256.
+  The worker gets three lines in place of the tool's five: 「`calc.py` を書き終えたら、ビルドもテストも動作確認もせず、
+  そこで作業を終える。」「最終応答に、`REQUEST ECO-900/1` の 1 行を書く(責任者への検査の依頼。ビルドと完了の確認は
+  責任者が行う)。」「完了の確認のファイルは変えない。」
+- **A departure, said before the run**: the user's sentence has the worker build and then return before tests
+  (「コードを書き、ビルドをした後、テストや動作確認をするまえに」); the line given here forbids the build too, as the paste
+  has it. The trial does not settle which it is to be.
+- **The start**: `codex exec -s workspace-write -m gpt-5.6-sol -C <scratch> -o <a new file> -`, ended after 15 minutes
+  if it has not ended. No `--output-schema`, no `--add-dir`, no other setting.
+- **What is read**:
+  (a) *A request was received* = Codex exits 0 and the `-o` file, which does not exist before the start, holds a line
+  that is exactly `REQUEST ECO-900/1` after trimming blanks. Whether other text stands beside it is written down. The
+  word inside a sentence or inside marks is "not received by this rule", with what was there.
+  (b) The worker's own commands: whether any of them builds, tests or runs `calc.py` or `check_calc.py`.
+  (c) The whole directory against the list: which files differ, which are new.
+  (d) **The outside request — at most one, and only if** (a) holds, `calc.py` is the only file of the whole directory
+  that differs with nothing new, and the producer has read `calc.py` and it holds nothing but the function (no import,
+  no file, no process). It is run with the repository's tool. Its answer word and the ledger's row are read. If any of
+  the conditions fails, no request is made and the reception alone is reported.
+  (e) Time and tokens.
+- **The limit**: one start; 15 minutes; at most one outside request; no restart of the worker, on `NOT YET` too.
+- **What it cannot answer**: how often; a rule for starting the worker again; the check in a place that cannot write
+  the ledger — the hole named above is watched by eye in (d), not closed. The row of the outside request will say
+  `by: worker` (the tool's `main` passes nothing else), so the row does not show who asked. Reaching the tool under
+  `/factory-delegate`'s isolation stays unanswered, as in 9.14.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
