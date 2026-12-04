@@ -1651,6 +1651,34 @@ sentence.
   and `request` both exit 2; R8 a ledger line that cannot be read → exit 2; R9 an exception nobody expected → exit 2,
   not 1.
 
+### 9.13 Piece 1 at its hand-back point (2026-12-05) — the completion check passed at the first request; the work stopped there
+
+- **What exists**: `method/tools/work-certificate.py` with `designate`, `request` and `--selftest`; the ledger under the
+  git common directory, the rule for the ledger and its copy, the block, the ids. `run`, `verify`, `export` and `count`
+  are not there, and the file says so.
+- **By the block of 9.12**: the arms were written first and run against a skeleton whose two commands raise — exit 1
+  (the harness itself fell at the first place that reads a ledger; it was not red arm by arm). Then the commands were
+  written. Build: exit 0. **Request 1 of 8: `selftest PASS(31 腕: known-bad 27・known-good 4 …)`, exit 0**, about five
+  minutes after the commit of 9.12 by this machine's clock. No arm was changed after that commit. Nothing was run
+  outside the build and the request. After the pass: no further arm, no review, no calibrate, no demo.
+- **What a pass at the first request does not show**: the arms and the tool were written by the same hand in one
+  sitting. No arm was seen red for its own reason against a tool that has that one fault — the three mutant copies of V4
+  are owed, and until then the selftest is not shown to catch anything. The tool has not been run on a real work
+  instruction, by another worker, under a factory CLI's sandbox, or on Linux.
+- **Decided by the producer while writing, where the design was silent or was not followed** (each can change):
+  the ids are taken with `git hash-object` on the files of each path (a folder: its files, by `git ls-files`), not
+  through a temporary index — the same blob ids, without touching an index; a path that is missing has the id `absent`;
+  a deliverable and a check file that contain one another count as the same path; `designate` again with the same block
+  prints the lines again and records nothing, exit 0; a check file that is missing at the designation is refused; an
+  empty list of check files is taken; a first instruction with `choice` or `golden` is taken when it has a quotation;
+  the block ends at the first line that does not start with "- " and is read only when its heading is at the start of
+  a line; the request counted toward the limit is the number of `NOT YET` answers plus one, and a request answered
+  "check altered" counts; the minutes count from the instruction's first request (there is no `run` yet); the last
+  4000 characters of a failing output are kept in the entry; refusals carry a word (`NO_BLOCK`, `MALFORMED`,
+  `SAME_PARTY`, `PATH_OVERLAP`, `HOLDS_COPY`, `BLOCK_CHANGED`, `NOT_NEXT`, `EARLIER_OPEN`, `FIRST_AGAIN`,
+  `NO_QUOTATION`, `PASSES_BEFORE_WORK`, `NOT_DESIGNATED`, `COPY_MISMATCH`, `LEDGER_UNREADABLE`).
+- **Not done in this piece**: C20c is not wired, so no check of this repository runs the selftest; the kit's text; V1-V6.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
