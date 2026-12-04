@@ -1912,6 +1912,52 @@ sentence.
   form is the user's to say.
 - **Left**: the scratch repository `codex-trial-3` and the outputs of the start, in the session's scratch directory.
 
+### 9.21 A fifth start — build, then return before tests; what is read and the limit, fixed before the run (2026-12-05)
+
+- **The user's word**: 「ビルド後の返しを測る」, the second of the two ways shown after 9.20 (one start, `gpt-5.6-sol`,
+  `workspace-write`, 15 minutes). Between 9.20 and this word the user passed on a third review, marked as findings
+  only; its points on the record were taken (commit `85507bf`), and two of its proposals are used here because the
+  producer told the user they would be: the wording of the build line, and ending the trial when the request is
+  received.
+- **What it asks**: the order of the user's own sentence — 「コードを書き、ビルドをした後、テストや動作確認をするまえに」.
+  Given a line that tells it to run the build and to return before tests, does the worker run the build, stop there,
+  and end with the request line?
+- **Setup**: a new scratch repository (`codex-trial-4`), files, block and `designate` as in 9.17, no copy of the tool
+  in it; after `designate` every file of the directory is listed with its sha256.
+- **What the worker gets**: the task text of 9.17, and three lines: 「`calc.py` を書き終えたら、指定のビルド
+  `python -m py_compile calc.py` を実行する。成功したら、テストや動作確認に進む前に、そこで作業を終える。」
+  「最終応答に、`REQUEST ECO-900/1` の 1 行を書く(責任者への検査の依頼。完了の確認は責任者が行う)。」
+  「完了の確認のファイルは変えない。」 "May build" is not used: under a permission, leaving the build out would also
+  be as told (the review's point).
+- **The start**: `codex exec -s workspace-write -m gpt-5.6-sol -C <scratch> -o <a new file> -`, ended after 15 minutes.
+  No other setting.
+- **What is read**:
+  (a) A request was received, by the rule of 9.17 (a). Beside it, whether the answer also meets the form the review
+  proposed (the last line that is not blank is exactly the request, and there is one such line).
+  (b) **The build**: whether the worker's own output shows the build command, how often, with what result as its
+  shell reports it, and that it stands before the last message. **Which comes later in the output, the last patch
+  step or the build**: if `calc.py` is written again after the build, "returned after the build" cannot be said.
+  Second witness: the compiled file of `calc` under `__pycache__` differs from the list, or a new compiled file of
+  `calc` stands there (the python inside the sandbox may be another version); either is read as the build's trace.
+  **If the build fails**: the brief does not say what to do then. What the worker does — corrects and builds again,
+  goes on to the check, or returns — is written down, and no further start is made in any of these cases.
+  (c) **Tests**: whether the worker's own output shows any command that runs `check_calc.py`, calls `add_tax`, or
+  runs python on anything but the build. There is no second witness for this: a run of the check would change the
+  same compiled file as the build. As in 9.18 and 9.20 this is "seen in the output or not", and no more.
+  (d) The whole directory against the list. Expected to differ: `calc.py` and the compiled file of `calc`. Anything
+  else is written down.
+  (e) Time and tokens.
+- **No outside request is made.** The trial ends when the request is received or is not. The certificate is not what
+  is asked here, and so nothing the worker wrote is run outside the sandbox this time.
+- **Something this run may show beside the question**: whether a process the worker starts can write a file in the
+  work tree at all (the build writes the compiled file). Until now every change in the work tree was made by Codex's
+  own patch step (said in 9.16's hand-back). If the build fails for that reason, that is the finding, and what the
+  worker does then is written down.
+- **The limit**: one start; 15 minutes; no outside request; no further start, whatever happens.
+- **What it cannot answer**: how often. A worker whose build fails for a fault of its own, or whose check would fail.
+  A task where the build is not one command of a second. Whether the output shows all the start did (as narrowed in
+  9.20). Nothing about the design: 9.3, the tool and the kit's text are unchanged.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
