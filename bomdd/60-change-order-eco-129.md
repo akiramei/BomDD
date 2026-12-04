@@ -762,19 +762,30 @@ reaches it is on the B side.
   default of R8** — the same default the kit has. The user withdrew that repair at 05:09 (`c40425e1`,
   「R283-1-02だけ直して、他は案どおりで」). From the manufacture record to the last of the three: 3 h 22 min.
 
-  | ECO | commits after the first pass | a worker going on inside one manufacture (what a watcher or a hook cuts) | the owner issuing a repair on a review finding (what only the rule after COMPLETE stops) | the user's choice / a condition not met |
+  | ECO | what §0 counted after the first pass | a worker going on inside one manufacture (what a watcher or a hook cuts) | a repair issued on a review finding with no word of the user (what only the rule after COMPLETE stops) | the user's choice / a condition not met |
   |---|---|---|---|---|
-  | ECO-VT-283 | 3 | 0 | **3** | — |
+  | ECO-VT-283 | 3 ("no cause") | 0 | **3** | not listed by §0 (see below) |
   | ECO-VT-285 | 0 | — | — | — |
   | ECO-VT-286 | 1 | 0 | 0 | 1 |
   | ECO-VT-287 | 6 | 0 | 0 | 5 / 1 |
 
-  **None of the counted work is of the kind A cuts.** With A alone, ECO-VT-283 would have gone the same way: a first run ending
+  How far each row was read here: for ECO-VT-283 the three commits and the ones around them, one by one; for 286 and 287 the
+  commit subjects in order — after the first pass every further fix names the user's choice, and one names a condition not
+  met — so §0's labels stand. ECO-VT-283 has more commits after its first pass than the three (the user's choice of 05:09
+  and what followed: the withdrawal, the delivery, a retest, the acceptance); §0 listed none of them under a cause and they
+  are not classified here. "Owner" and "worker" are the producer's labels: in the product one session did both.
+
+  **None of what §0 counted is of the kind A cuts.** With A alone, ECO-VT-283 would have gone the same way: a first run ending
   in COMPLETE, the review, a repair by R8's default as a second instruction — and `count` would have shown it. 4.3 said in one
   sentence that the loop began at the owner's decision and "is closed by W4, not by the watcher"; the split was proposed without
   reading §0 again.
   What the count cannot show: work inside one manufacture leaves no commit, so a worker going on inside a run is neither shown
-  nor ruled out by these four ECOs.
+  nor ruled out by these four ECOs. And ECO-VT-287's 10 h 49 min went through the user's choice at every one of six review
+  rounds — a third kind, which neither side of the split stops and which is not in this ECO's conditions.
+- **A correction of 4.3 from the same reading**: step 3 says "nothing a machine ran is red". In the product the finding came
+  with a probe that was red (`c01d1f35`: R283-1-01, "RED in-suite and in the reviewer's scale probe"). W4's reason `inspection`
+  is "the full mechanical acceptance was red"; whether a probe written for a finding after COMPLETE, once added to the suite,
+  makes that reason available is not settled by W4's text.
 - **Who manufactured there**: the product's review record of ECO-VT-283 names its reviewer as "launched from the manufacturing
   session", and the commits carry a Claude trailer — the session manufactured by itself; there was no instructed AI apart from
   it. Whether that session was interactive is not recorded. The stop measured in 5.7 is for the non-interactive mode.
@@ -803,10 +814,11 @@ identifier: on both sides — the runs of A are counted per instruction, and B's
 
 By which loop is cut, not by whether text is added or rewritten:
 
-- **The owner issuing further manufacture after completion.** It reaches the counted case. It needs W1, W2, W3 without the hook
+- **The owner issuing further manufacture after completion.** The counted case falls on this side; whether W4 as written
+  refuses that repair is open (the red probe, 6.1). It needs W1, W2, W3 without the hook
   (the judgment at the end of the run, and the limit), W4, one sentence in R8 and one clause in R4, and `count`. It changes
   R8's default, ruled in ECO-108, and adds a stop to R4; the words it comes from are the user's (the conversation quoted in
-  Revision 1). Open with it: (a), (b), (c).
+  Revision 1). Open with it: (a), (b), (c), and the red probe of a finding.
 - **The worker going on inside one run.** The hook of Revision 5 — the timing the user named (U2). Measured once, for one client
   in one mode. Open with it: whether the judged version is the taken one, a check that outlasts the hook's time-out, Codex (the
   kit's default factory; its measurement waits on the user's step of trusting the hook). Until it exists, a run is bounded by
