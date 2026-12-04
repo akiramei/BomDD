@@ -2056,7 +2056,12 @@ minutes, and makes one request itself when the worker ended by itself. Five thin
 
 **What it leaves as it was**: the block (P1); `designate`, `request` and the ledger with its place under the git
 directory — which is what keeps it out of a sandboxed worker's reach (9.16) — and so the 31 arms of 9.12; `verify`,
-`export`, `count`; P4 and P5. `run` is to call the existing request with `by: run`.
+`export`, `count`; P4 and P5. `run` is to call the existing request with `by: run` — **which holds only as long as
+the check runs where it runs now** (added after the first writing): the existing request starts the build and the
+check itself, with its own rights (`_run`, line 323). If the answer to question B moves the check to a place that
+cannot write the ledger, the point where the tool starts the check changes, and that is a change of piece 1's arms
+(9.12), counted as one. The pass at the end of this section looked only at `by` being a parameter and did not look at
+this.
 
 **The rows of 9.1, for a started worker under Codex's sandbox — each seen once at most.** Row 1: the worker's builds
 are its own again and are not reports; what bounds the time before it returns is `run`'s minutes. Row 5 (「テストや動作確認を
