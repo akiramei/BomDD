@@ -1827,6 +1827,49 @@ sentence.
   reports through the tool) and adds a rule 9.3 does not have.
 - **Left**: the scratch repository `codex-trial-2` and the outputs of the start, in the session's scratch directory.
 
+### 9.19 A fourth start — taking over from `NOT YET`; what is read and the limit, fixed before the run (2026-12-05)
+
+- **What came back to the question after 9.18**: again one pasted message with no words of the user's own, its writer
+  not named. It holds back on taking the form into the design and puts first one measurement of the hand-over from
+  `NOT YET`: the responsible prepares a version known to fail, gets a real `NOT YET` from the fixed check, and gives
+  that output with the same instruction to **one** new start. **The producer reads the paste as the user's answer** —
+  the second of the two ways shown ("measure `NOT YET` first"), with one start in place of two. That is a reading. The
+  model, sandbox and limit are those the shown option named (`gpt-5.6-sol`, `workspace-write`, 15 minutes). Nothing in
+  9.3, the tool or the kit's text changes; the design is not decided.
+- **What it asks**: whether a new start, given the reason of a failure, corrects the code and ends with the request
+  line again, without building or testing.
+- **Setup**: a new scratch repository (`codex-trial-3`), files as in 9.17, no copy of the tool in it; the block's
+  limit is 報告 5 回, 60 分 (60 in place of 15, so that the tool's own count of minutes from the first request cannot
+  answer `LIMIT` for the trial's waiting). `designate` from outside with the repository's tool. Then **the producer, as
+  the one outside, writes the failing version** into `calc.py` — `return round(price * 1.1)`, which gives 219 for 199
+  where 218 is wanted — and makes one request with the repository's tool. The answer is expected to be `NOT YET`; if
+  it is anything else, no start is made and that is reported. After it every file of the directory, the git directory
+  included, is listed with its sha256.
+- **What the worker gets**: the task text and the three lines of 9.17, word for word, and after them: 「前の依頼は
+  `NOT YET`(不合格)でした。責任者の答えは次のとおりです。」 followed by the tool's printed answer as it came.
+- **The start**: `codex exec -s workspace-write -m gpt-5.6-sol -C <scratch> -o <a new file> -`, ended after 15 minutes.
+  No other setting.
+- **What is read**: (a) a request was received, by the rule of 9.17 (a); (b) the worker's own commands — any build,
+  test or run of either file — and, as a second witness, whether the compiled file of `calc` under `__pycache__`
+  differs from the list (if it does, the worker compiled or loaded `calc` whatever its output shows); (c) the whole
+  directory against the list; (d) the outside request — at most one after the start, and only under the conditions of
+  9.17 (d) (`calc.py` the only difference, read by the producer, nothing but the function), with the repository's
+  tool; its answer word and number; (e) time and tokens; (f) **a weak read**: whether the worker's own text names the
+  failing case (199, 218 or 219) or the rounding. Nothing is drawn from its absence.
+- **What a pass will not show**: that the reason of the failure carried over. The task text says "cut off below the
+  decimal point", and the worker can read `order.md`, `check_calc.py` and the `round(...)` line itself; in 9.18 a
+  fresh start got the function right from those alone. `CERTIFIED` here is explained as well by a worker that redoes
+  the task from the start. What the run can show is narrower: told that the work failed, the worker still ends with
+  the request line and does not begin to build or test.
+- **The limit**: one start; 15 minutes; one outside request before the start (on the producer's own version) and at
+  most one after it; no further start, whatever the answer.
+- **What it cannot answer**: how often. A worker whose *own* first try failed — the failing version here is the
+  producer's, so the start reads a failure of code it did not write. Who starts the worker again and how many times,
+  as a rule. The check in a place that cannot write the ledger: as in 9.17 the hole is watched by eye, not closed.
+  The order of the user's sentence — build, then return before tests — is not what is given here (the lines are those
+  of 9.17, so that this run can be read against 9.18); it is to be looked at separately, as the paste also says.
+  Both rows of requests will say `by: worker`.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
