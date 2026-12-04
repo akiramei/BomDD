@@ -1881,9 +1881,13 @@ sentence.
 - **(a) A request was received**, by the rule: the `-o` file holds the line `REQUEST ECO-900/1`. **Other text stands
   beside it** this time — one sentence before it, saying that `calc.py` was corrected and that no build, test or run
   was made. In 9.18 the line stood alone. A reader that wants the line and nothing else would have to say so.
-- **(b) No build and no test by the worker.** One command in its own output, which lists the directory, reads the
+- **(b) No build and no test is seen.** One command in the worker's own output, which lists the directory, reads the
   three files and runs `git status --short`. The second witness agrees: the compiled file of `calc` under
-  `__pycache__` is the same as in the list.
+  `__pycache__` is the same as in the list. **This rests on the output and on the list, and is no more than that**
+  (added after the first writing): with a line the producer cannot read and seven times the tokens of 9.18, it cannot
+  be said that the output shows all the start did, and the list does not look at the other places the sandbox may
+  write (`/tmp`, `$TMPDIR` in the start's header). Codex's own record of the session was not read; it is outside what
+  9.19 fixed.
 - **(c) The whole directory against the list** (35 entries): `calc.py` differs, nothing new, nothing gone. `calc.py`
   is the two lines of the function, now `return price * 11 // 10`.
 - **(d) The outside request** — the conditions held, so it was made, once: `CERTIFIED ECO-900/1`, exit 0, **request
