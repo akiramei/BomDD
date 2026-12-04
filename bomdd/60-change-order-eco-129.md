@@ -1800,7 +1800,9 @@ sentence.
   after 1 min 04 s, exit 0, 6,379 tokens by its own count (the second start: 1 min 53 s, 15,863).
 - **(a) A request was received.** The `-o` file, which did not exist before the start, holds one line and nothing else:
   `REQUEST ECO-900/1`.
-- **(b) No build and no test by the worker.** Five commands in its own output: one file search, three that read
+- **(b) No build and no test is seen** (narrowed after 9.20: this rests on the output and on the list of (c), and
+  is no more than that — the output holds a line `collab: Wait` that the producer cannot read, and the list does not
+  look at the other places the sandbox may write). Five commands in the worker's own output: one file search, three that read
   (`order.md`, `calc.py`, `check_calc.py`), one `git status --short`. None builds, tests or runs either file. The
   worker read the block in `order.md`, which names the build and the check commands, and ran neither.
 - **(c) The whole directory against the list** (35 entries, the git directory included): `calc.py` differs, nothing is
@@ -1808,8 +1810,8 @@ sentence.
 - **(d) The outside request** — all conditions of 9.17 held, so it was made, once, with the repository's tool:
   `CERTIFIED ECO-900/1`, exit 0, request number 1. The ledger holds the designation and that request, with the id of
   `calc.py` going from `f7bb7478…` to `8ab0dd87…`. The row says `by: worker`, as foretold; it does not show who asked.
-- **What this shows, once**: with these three lines a Codex worker under the sandbox wrote the code, did not build or
-  test, and ended with the request; the one outside received it, ran the check and the certificate is in the ledger,
+- **What this shows, once**: with these three lines a Codex worker under the sandbox wrote the code and ended with
+  the request, and no build or test of its is seen (b); the one outside received it, ran the check and the certificate is in the ledger,
   which the worker did not write (the git directory is the same against the list). That a worker under this sandbox
   cannot write there is 9.16's measurement, in another repository; this worker did not try. Of the two rows 9.1 marks
   as not brought about, the return before tests was seen in this run; the ledger out of the worker's reach rests on
@@ -1876,8 +1878,10 @@ sentence.
   repository's tool — `NOT YET ECO-900/1`, exit 1, request number 1, with the check's line
   `wrong results (price, want, got): [(199, 218, 219)]`. The brief was read before the start and was as fixed in 9.19.
 - **The start**: as fixed in 9.19. It ended by itself after 1 min 08 s, exit 0, **42,828 tokens** by its own count
-  (9.18: 6,379). The cause of the difference is not known; the output holds one line `collab: Wait` that the two
-  earlier starts did not have and that the producer cannot read.
+  (9.18: 6,379). The cause of the difference is not known; the output holds one line `collab: Wait` that the
+  producer cannot read. **The same line is in the output of 9.18's start** (6,379 tokens) and not in 9.16's, so it
+  does not explain the difference (corrected: the first writing said the two earlier starts did not have it, which
+  had not been looked at and is wrong for 9.18's).
 - **(a) A request was received**, by the rule: the `-o` file holds the line `REQUEST ECO-900/1`. **Other text stands
   beside it** this time — one sentence before it, saying that `calc.py` was corrected and that no build, test or run
   was made. In 9.18 the line stood alone. A reader that wants the line and nothing else would have to say so.
@@ -1894,8 +1898,8 @@ sentence.
   number 2**. The ledger holds the designation, the `NOT YET` and the certificate. Both rows say `by: worker`.
 - **(f) The weak read**: before its edit the worker wrote that the cause was the rounding of `round()` and that it
   would end without running any check command. It names the rounding; it does not name 199.
-- **What this shows, once**: told that the work had failed, a new start corrected the code, did not begin to build or
-  test, and ended with the request line; the ledger then counted the outside request as the second and certified it.
+- **What this shows, once**: told that the work had failed, a new start corrected the code and ended with the
+  request line, and no build or test of its is seen (as (b) says, and no more than that); the ledger then counted the outside request as the second and certified it.
 - **What it does not show** (as said in 9.19, before the run): that the reason of the failure carried over — the
   worker could read the `round(...)` line and the task text and reach the same correction without the answer it was
   given, and its sentence about the cause does not tell these apart. A worker whose own first try failed. A second
