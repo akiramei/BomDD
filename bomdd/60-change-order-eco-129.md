@@ -1958,6 +1958,35 @@ sentence.
   A task where the build is not one command of a second. Whether the output shows all the start did (as narrowed in
   9.20). Nothing about the design: 9.3, the tool and the kit's text are unchanged.
 
+### 9.22 The fifth start — the worker built once, and then ended with the request line (2026-12-05; measured once)
+
+- **The start**: as fixed in 9.21. It ended by itself after 1 min 08 s, exit 0, 22,768 tokens by its own count (9.18:
+  6,379; 9.20: 42,828 — three starts of one task, three counts, no cause known). The line `collab: Wait` is not in
+  this output.
+- **(a) A request was received**, by the rule: the `-o` file holds the line `REQUEST ECO-900/1`. Two lines stand
+  before it — that the function was written, and that the named build passed and no further test was run. The answer
+  meets the form the review proposed (the last line that is not blank is the request; one such line).
+- **(b) The build is seen once, after the last patch step and before the last message.** The worker's output shows,
+  in this order: two commands that list and read (`order.md`, `calc.py`), one patch step, then
+  `python -m py_compile calc.py`, reported by its shell as succeeded; no patch step after it. The second witness
+  agrees: the compiled file of `calc` under `__pycache__` differs from the list.
+- **(c) No test is seen in the output.** No command runs `check_calc.py`, calls `add_tax` or runs python on anything
+  but the build. As fixed in 9.21 there is no second witness for this, and it is no more than "not seen".
+- **(d) The whole directory against the list** (35 entries): `calc.py` and the compiled file of `calc` differ, as
+  expected; nothing new, nothing gone.
+- **Beside the question, as foreseen in 9.21**: a process the worker starts can write a file in the work tree under
+  this sandbox — the build's line and the changed compiled file are both there. Until now every change in the work
+  tree had been made by Codex's own patch step.
+- **Not asked and not judged**: no outside request was made, so whether this function would be certified is not
+  known. `calc.py` is `return int(price * 1.1)` — floating point, where the starts of 9.18 and 9.20 wrote integer
+  arithmetic; this worker's output does not show it reading `check_calc.py`. The check was not run by anyone.
+- **What this shows, once**: given a line that tells it to run the named build and to return before tests, the worker
+  wrote the code, ran the build once, and ended with the request line; no test of its is seen. That is the order of
+  the user's sentence, seen in one run of a one-line task.
+- **What it does not show**: how often. A build that fails, or a check that would. Whether the output shows all the
+  start did. Anything about the design: 9.3, the tool and the kit's text are unchanged.
+- **Left**: the scratch repository `codex-trial-4` and the outputs of the start, in the session's scratch directory.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
