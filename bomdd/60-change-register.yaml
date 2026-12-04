@@ -4149,3 +4149,33 @@ changes:
       changes product code pays for a factory run; no number until a product takes the kit in. Not converged
       (10 -> 7 -> 1).
     producer: EQ-006
+  - id: ECO-130
+    title: the judgment at the end of the worker's build, by a hook, for the watched run of ECO-129 (filed only; no design of its own; waits for ECO-129 applied and for a measurement on Codex)
+    date: 2026-12-04
+    origin: improvement
+    status: filed   # 2026-12-04 filed on the user's choice of scope for ECO-129 ("1. 「完了の後」の側だけ" - ECO-129 takes only the side after completion and the hook becomes an ECO of its own); filing only and no design - what there is of one is Revision 5 of ECO-129's order, not converged; manufacture waits for ECO-129 applied (the hook is a part of its tool), for a measurement on Codex (the user's step of trusting a hook) and for the user's start instruction
+    receipt_author_role: producer   # ECO-077 observation field
+    source: >
+      The user's expectation for ECO-129 names a timing: at something like a build with no errors an evaluator judges
+      completion, and if complete the work is cut off there. ECO-129's order added a hook for that timing (Revision 5) and
+      measured it once (5.7: Claude Code in non-interactive mode - the worker waited for the hook, and a hook answering
+      continue false ended the worker on the spot); nothing is measured for Codex, the kit's default factory. The split
+      review of that order (Revision 6) found that none of the work counted after a first pass in four product ECOs is of
+      the kind a hook cuts, and the user chose that ECO-129 takes only the side after completion. This entry is the home of
+      the hook's side.
+    order_ref: bomdd/60-change-order-eco-130.md
+    affected_refs: [method/tools/watched-run.py, method/tools/self-conformance.py, method/templates/product-profile/change-management.md, method/templates/product-profile/skills/factory-delegate.md, method/templates/product-profile/skills/eco-fix.md, .claude/skills/factory-delegate/SKILL.md, method/improvements.md]
+    no_impact_prediction: "(before manufacture; not frozen - it cannot be before ECO-129's tool exists) expected inside allowed_paths; nothing under method/templates/process-core/, no CI workflow, no product repository, no file of the user's own harness settings."
+    diff_audit:
+      baseline: "19edf66"  # HEAD before this filing
+      allowed_paths: [method/tools/watched-run.py, method/tools/self-conformance.py, method/templates/product-profile/change-management.md, method/templates/product-profile/skills/factory-delegate.md, method/templates/product-profile/skills/eco-fix.md, .claude/skills/factory-delegate/SKILL.md, method/improvements.md, bomdd/60-change-order-eco-130.md, bomdd/60-change-register.yaml, bomdd/reports/eco-130-hook/]
+    required_gates: [V1, V2, V3]   # the order's machine copy (ECO-112 G1)
+    summary: >
+      H1 (stop): for a run of ECO-129's watched-run.py a hook fires after the worker's build command and runs the completion
+      check itself while the worker waits; not met, the output goes back to the worker; met, the entry is COMPLETE and the
+      watcher stops the process; the run's minutes stay for a build the hook does not see. H2 (measure): the count says
+      whether a run was judged at a build or at its end. Open: whether the version judged is the version taken; a check
+      longer than the hook's time-out; Codex (hooks under codex exec, ending the turn, trust); an interactive session; a
+      sub-agent's tool call. Not decided: watching manufacture inside the owner's session. No design is made in this
+      filing; the text is 5.1 of ECO-129's order.
+    producer: EQ-006
