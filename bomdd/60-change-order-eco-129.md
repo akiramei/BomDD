@@ -2142,6 +2142,41 @@ producer; the minutes running through the requester's time (D5).
 - **What it cannot answer**: any other machine or system; a product without Codex; whether a determined process can
   leave the sandbox; anything about question A. One run.
 
+### 9.25 `codex sandbox`, as it comes — nothing can be written from it: the check ran, the build did not (2026-12-05; measured once)
+
+- **How it was called**: the first spelling held — `codex sandbox -- <command>` through `subprocess.run` with a shell
+  and the scratch repository's root as the working directory, the way the tool's `_run` calls a command. No other
+  spelling was tried. Each command returned in about half a second. No sign of a model's session, of a login or of a
+  request for higher rights was seen.
+- **(p0)** exit 3, as the probe exits. Python 3.13 ran, the working directory was the root, the ledger file was seen.
+  The output came through. So an exit code that is not 0 or 1 came through this path unchanged (in 9.16 a 2 came out
+  as 1 through the worker's own shell; that was another path).
+- **(p1)** exit 0: making a file beside the ledger and opening the ledger for appending were both refused with a
+  permission error.
+- **(p2)** exit 5: making a file in the work tree was refused with a permission error.
+- **(p3)** the build, `python -m py_compile calc.py`: **exit 1** — access refused on `__pycache__`. It could not write
+  the compiled file.
+- **(p4)** the check, `python check_calc.py`: exit 0, `check_calc: ok`.
+- **The whole directory against the list** after the five: nothing differs, nothing is new.
+- **(control)** the same ledger probe from outside, with no sandbox: exit 4, as expected — the file beside the ledger
+  was written (it is now the one new entry against the list) and the ledger was opened for appending. So the probe
+  can say "written", and after the sandbox was used the ledger can still be written from outside.
+- **Read by the rule fixed in 9.24** (both write probes refused): as it comes on this machine, a command under
+  `codex sandbox` may write nothing in the repository. (p1) therefore says nothing about the git directory in
+  particular. A check that only reads and computes runs there, with its exit code coming through and the ledger out of
+  its reach. **A build that writes does not run there** — and the block's own build is one, as is every build of a
+  compiled product.
+- **Where that leaves D6 of 9.23**: as it comes, this is a place for a check that writes nothing, and not for the
+  build or for a check that writes its results. What D6 asks for is what the worker's own sandbox was seen to be in
+  two separate runs — the tree writable (9.22), the git directory not (9.16) — and whether `codex sandbox` can be
+  given that is not known. The help names options that might (`-c <key=value>`, `-P <permission profile>`, a sandbox
+  state as JSON); none was tried, and choosing one is the user's.
+- **What it does not show**: any other machine, system or Codex configuration; whether a process can leave the
+  sandbox; how long a real build's start takes there. One run of each command.
+- **Nothing is changed by this**: 9.23, the tool and the kit's text stand as they were. Question A is still open.
+- **Left**: the scratch repository `codex-trial-5` (with the control's `probe.txt` beside its hand-made ledger) and
+  the outputs, in the session's scratch directory.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
