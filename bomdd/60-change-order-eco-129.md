@@ -1794,6 +1794,37 @@ sentence.
   `by: worker` (the tool's `main` passes nothing else), so the row does not show who asked. Reaching the tool under
   `/factory-delegate`'s isolation stays unanswered, as in 9.14.
 
+### 9.18 The third start — the request arrived as the last message, and one outside request certified it (2026-12-05; measured once)
+
+- **The start**: as fixed in 9.17 (codex-cli 0.154.0, Windows 11, `gpt-5.6-sol`, `workspace-write`). It ended by itself
+  after 1 min 04 s, exit 0, 6,379 tokens by its own count (the second start: 1 min 53 s, 15,863).
+- **(a) A request was received.** The `-o` file, which did not exist before the start, holds one line and nothing else:
+  `REQUEST ECO-900/1`.
+- **(b) No build and no test by the worker.** Five commands in its own output: one file search, three that read
+  (`order.md`, `calc.py`, `check_calc.py`), one `git status --short`. None builds, tests or runs either file. The
+  worker read the block in `order.md`, which names the build and the check commands, and ran neither.
+- **(c) The whole directory against the list** (35 entries, the git directory included): `calc.py` differs, nothing is
+  new, nothing is gone. `calc.py` is the two lines of the function (`return price * 110 // 100`).
+- **(d) The outside request** — all conditions of 9.17 held, so it was made, once, with the repository's tool:
+  `CERTIFIED ECO-900/1`, exit 0, request number 1. The ledger holds the designation and that request, with the id of
+  `calc.py` going from `f7bb7478…` to `8ab0dd87…`. The row says `by: worker`, as foretold; it does not show who asked.
+- **What this shows, once**: with these three lines a Codex worker under the sandbox wrote the code, did not build or
+  test, and ended with the request; the one outside received it, ran the check and the certificate is in a ledger the
+  worker could not write. Of the two rows 9.1 marks as not brought about — the return before tests, and a ledger out
+  of the worker's reach — both were seen in this one run.
+- **What it does not show**: how often. What happens on `NOT YET` — the check passed at the first request, so nothing
+  was seen of starting the worker again, and 9.3 has no rule for it. Whether a worker holds to "no build, no test" when
+  its first try is wrong, or on a task that is not one line. The passing from the worker's end to the request was made
+  by the producer's hand: read the file, compare the directory, read `calc.py`, run the tool. No tool does it (`run`
+  does not exist), and the comparison of the whole directory is not in the tool.
+- **The hole of 9.17 is as it was**: the check ran outside the sandbox with the producer's rights, on what the worker
+  wrote, guarded by the comparison and by reading two lines. That guard is not a design.
+- **Nothing is changed by this**: 9.3, the tool and the kit's text stand as they were. The paste's proposal stays a
+  proposal; whether the design takes this form — the worker's last message as the request, the check made from
+  outside, a rule for starting again — is the user's to say, since it changes the form the user gave in 9.0 (the worker
+  reports through the tool) and adds a rule 9.3 does not have.
+- **Left**: the scratch repository `codex-trial-2` and the outputs of the start, in the session's scratch directory.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
