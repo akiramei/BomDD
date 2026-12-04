@@ -697,3 +697,45 @@ it works, W1 can become a choice per product.
 未収束, for the second time on this ECO: the form; the three open points of 5.5; the hook's behaviour, documented and not
 measured; the Routing owner unwatched (4.5). The producer's readings added here: the hook running the check itself, the
 watcher (not the hook's output) ending the worker, the column in `count`. Manufacture waits for the user's word.
+
+### 5.7 Measurement (2026-12-04, after `2c0d1ba`; the user logged the command-line client in)
+
+One run, on this machine: Claude Code 2.1.207, Windows, `claude -p` with `--settings <file>`, `--allowedTools "Bash"`,
+`--max-turns 12`, the small model; a scratch folder outside the repository. The worker was told to run five commands one at a
+time; a PostToolUse and a PostToolUseFailure hook on the Bash tool logged what they received. The log, in seconds from the
+first line:
+
+| t | what the log shows |
+|---|---|
+| 0.00 | the first command ran and exited 1 |
+| 0.14 | the hook was called with the event **PostToolUseFailure** (an `error` field, no `tool_response`) |
+| 2.22 | the second command ran, exit 0 |
+| 2.34 | the hook was called with **PostToolUse**; `tool_response` has `stdout`, `stderr`, `interrupted`, `isImage`, `noOutputExpected` — no exit code; the hook then slept 20 s |
+| 22.34 | the hook ended |
+| 24.94 | the third command ran — **after the hook had ended** |
+| 27.40 | the fourth command ran, exit 0 |
+| 27.53 | the hook answered `{"continue": false, "stopReason": ...}` |
+| — | **the fifth command never ran**; the client's process exited with code 0 within about a second, with nothing on stdout |
+
+What this shows, for that client and that mode, once: the worker waits for the hook; a command that exits non-zero and one
+that exits zero reach different events, so "the build ended with no error" can be told by the event alone; `continue: false`
+ends a non-interactive worker on the spot; hooks given by `--settings` run. The user's own settings file was unchanged across
+the run (same size and time stamp).
+
+**Not measured**: an interactive session (what the user sees and whether the turn simply ends); a tool call made by a
+sub-agent; a process the worker left running while the hook judged; a check longer than the hook's time-out; whether the
+worker can change the hook during the run; any of it on Codex. The probe's files are in the session's scratch folder and are
+not kept in the repository.
+
+### 5.8 Corrections of 5.0-5.6
+
+- **"Documented for both CLIs" (5.2, and the register's note) said too much for Codex.** For Codex the page does not say that
+  hooks run under `codex exec`, nor that a hook can stop the turn or the session; it was read through a redirect, in part and
+  by summary, so the words in quotation marks may not be the page's; and a third party's note puts the rule for returning a
+  result to the model in a later version (0.166.0) than the one installed here (0.154.0) — hearsay, not checked.
+- **The proposal's author**: the ruling line calls it "another session's". The pasted text names no author.
+- **"The version judged is the version taken" (5.1) is not established.** What is recorded is a hash of the targets. Whether
+  the tree is the same before and after the judgment, or a copy is taken, is open; so is a check that outlasts the hook's
+  time-out.
+- **5.3 after the measurement**: ending a session from inside is now measured once for one client in one mode. W1 is not
+  changed on one run; whether manufacture inside a session can be a choice per product is for the next pass of the design.
