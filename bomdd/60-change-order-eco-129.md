@@ -1131,3 +1131,17 @@ chosen corrections being R8's second and last; every figure in V1-V6. Each can c
 - 未収束事項: the form (no round at zero); D1; how many stops the report adds is not known; nothing of the tool is built or
   measured beyond the process tree on Windows; ECO-079 open on two of the kit files; whether the hours get shorter is a
   prediction.
+
+### 7.10 Found at the closing check, after the receipt (not a round; nothing above is redesigned)
+
+- **The limit is the owner's number and the text did not say the user is told it.** W2 tells the user the completion
+  conditions; `runs` and `minutes` are what bounds the time, and the tool has no ceiling for them. Amended: the owner tells
+  the user the limit together with the conditions (none; the block stands in the order, and `count` prints both figures).
+  A limit set too high is not stopped.
+- **The tool holds the files that are named, and no others.** The kit's probes are added under `test/`, which the worker
+  writes too. The refusal is for a path named both as a target and as a check file; a check file that lies inside a target
+  directory is held all the same (its hash), and how the block says so is open. Any other test the completion check runs
+  can be weakened by the worker, and the verdict is then COMPLETE; what catches that is the review of R8, as today.
+- **A correction of what the user was told before choosing** (6.6): the answer called a stop by permissions "the proposal
+  declined before (ECO-103's proposal 3)". That proposal is for the other direction — the manufacturer writing the
+  specification layer (7.4). A stop of the owner's own writes to the targets is of the same kind and is not proposed.
