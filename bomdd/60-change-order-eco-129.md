@@ -739,3 +739,82 @@ not kept in the repository.
   time-out.
 - **5.3 after the measurement**: ending a session from inside is now measured once for one client in one mode. W1 is not
   changed on one run; whether manufacture inside a session can be a choice per product is for the next pass of the design.
+
+## Revision 6 (2026-12-04, after `6c05c0e`, before manufacture) — the split review: not along "what is added / what is rewritten"
+
+> **Ruling**: the user's 「分けて見直す」 (2026-12-04), on the producer's explanation of it: take out A — what is added (the
+> block, the watcher, the hook) — list A's open points, read whether A stands without changing a rule of the kit, and answer one
+> of two: it can be split (A is ECO-129; B — what rewrites R4 and R8, the reasons, the order of inspection — is another ECO), or
+> it cannot. This section is the record of that review. It changes nothing of the design; what it names as a cut is a candidate.
+> (A and B here are the two sides of that split, not the headings A and B of Revision 1.)
+
+### 6.0 The answer
+
+**It cannot be split along that line.** A can be built; A alone does not reach the case this ECO was filed on. The part that
+reaches it is on the B side.
+
+### 6.1 What was read
+
+- **§0's count, again, by the kind of work** (the product's history, read only; times +09:00, 2026-12-03). ECO-VT-283: the work
+  order was issued at 00:55 (`f96f63b0`) and the manufacture was recorded, everything green, at 01:33 (`116d4d53`) — 38
+  minutes, ended by itself. The three commits §0 counted as "no cause" (`698d41da`, `52084c53`, `76949f18`, 04:31-04:55) are the
+  repair of a finding of R8 round 1 (`c01d1f35`), the re-issue and the inspection run again: **the owner's decision, by the
+  default of R8** — the same default the kit has. The user withdrew that repair at 05:09 (`c40425e1`,
+  「R283-1-02だけ直して、他は案どおりで」). From the manufacture record to the last of the three: 3 h 22 min.
+
+  | ECO | commits after the first pass | a worker going on inside one manufacture (what a watcher or a hook cuts) | the owner issuing a repair on a review finding (what only the rule after COMPLETE stops) | the user's choice / a condition not met |
+  |---|---|---|---|---|
+  | ECO-VT-283 | 3 | 0 | **3** | — |
+  | ECO-VT-285 | 0 | — | — | — |
+  | ECO-VT-286 | 1 | 0 | 0 | 1 |
+  | ECO-VT-287 | 6 | 0 | 0 | 5 / 1 |
+
+  **None of the counted work is of the kind A cuts.** With A alone, ECO-VT-283 would have gone the same way: a first run ending
+  in COMPLETE, the review, a repair by R8's default as a second instruction — and `count` would have shown it. 4.3 said in one
+  sentence that the loop began at the owner's decision and "is closed by W4, not by the watcher"; the split was proposed without
+  reading §0 again.
+  What the count cannot show: work inside one manufacture leaves no commit, so a worker going on inside a run is neither shown
+  nor ruled out by these four ECOs.
+- **Who manufactured there**: the product's review record of ECO-VT-283 names its reviewer as "launched from the manufacturing
+  session", and the commits carry a Claude trailer — the session manufactured by itself; there was no instructed AI apart from
+  it. Whether that session was interactive is not recorded. The stop measured in 5.7 is for the non-interactive mode.
+- **The kit's own delegation skill** (`method/templates/product-profile/skills/factory-delegate.md`): its default factory is
+  Codex (line 3; the direct path at line 82). The hook is measured for Claude Code only, so on the kit's default route A gives
+  the judgment at the end of the run — the form 5.5 said does not meet U2 and U4 as the user said them. Its first path of
+  delegation (lines 74-79) is the Agent tool and a companion job, not a process the watcher starts and can stop.
+
+### 6.2 "Without changing a rule of the kit"
+
+A changes no sentence of R1-R8 and adds one rule. It does change steps of skills, more than the one line assumed before the
+review: `/eco-fix` step 2 (the fix is handed over instead of made in the session); `/factory-delegate` step 1 line 55 (the
+probe is written first by the factory — under A it is given, and its files may not change), step 2 lines 74-79 (delegation
+through the Agent tool — under A through a process the watcher starts), lines 88-91 (the isolation moves `.claude/` and
+`reports/` out during manufacture; how the hook's settings and the run's log sit with that is not read and not measured), step
+3 (the barrier judges the end of manufacture from the tree) and step 4 (the full acceptance right after manufacture).
+
+### 6.3 Where the three open points of 5.5 fall
+
+(a) the transfer omission that must not be carried: wholly on the B side (it collides with W4's reasons). (b) is two things:
+who writes the completion check falls on the A side, and `/eco-fix` step 1 as it stands already has the session write the
+probe and see it fail before the fix — a candidate answer; the order of inspection is on the B side. (c) the block without an
+identifier: on both sides — the runs of A are counted per instruction, and B's "new instruction" needs the same identity.
+
+### 6.4 A cut that does hold (a candidate — not decided, not designed)
+
+By which loop is cut, not by whether text is added or rewritten:
+
+- **The owner issuing further manufacture after completion.** It reaches the counted case. It needs W1, W2, W3 without the hook
+  (the judgment at the end of the run, and the limit), W4, one sentence in R8 and one clause in R4, and `count`. It changes
+  R8's default, ruled in ECO-108, and adds a stop to R4; the words it comes from are the user's (the conversation quoted in
+  Revision 1). Open with it: (a), (b), (c).
+- **The worker going on inside one run.** The hook of Revision 5 — the timing the user named (U2). Measured once, for one client
+  in one mode. Open with it: whether the judged version is the taken one, a check that outlasts the hook's time-out, Codex (the
+  kit's default factory; its measurement waits on the user's step of trusting the hook). Until it exists, a run is bounded by
+  its minutes, and what a worker adds past completion inside that bound is in the judged tree (5.5).
+- The order of inspection (the heavy one once, on the final form — the user's words) stands with either, or by itself.
+
+### 6.5 State
+
+未収束, as in 5.6; this section is a review of the plan after two passes that did not converge, not a third pass. Whether
+ECO-129 keeps both loops or takes the first and leaves the hook to an ECO of its own is the user's to say — both come from the
+user's words. Nothing is filed for the second; if it is split off, it gets a place outside this order.
