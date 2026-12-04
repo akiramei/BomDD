@@ -1598,6 +1598,59 @@ sentence.
   and was not written, and a summary of the session then said that it had been. Found by reading the record before this
   note was written.
 
+### 9.12 The cut-off and the start of manufacture (2026-12-05) — and the first piece, with its completion condition fixed before the work
+
+- **The user's words** (after the three choices were shown in full — manufacture as it stands / one more round / the
+  design sent back — with the producer's pick of the first and the line "manufacture starts with the tool and comes back
+  once when the build passes"): 「このまま製造開始。試してみないと分からないことが多いと思う。」
+- **What they are**: the cut-off of the non-convergence — the design of Revision 9 is taken as it stands, all of it, 未収束
+  as recorded (6 → 11 → 3), no further round — and the start word for manufacture. The register entry stays `filed` until
+  the manufacture is done (the register has no word for "in manufacture").
+- **The order of the pieces is the producer's** (told to the user, not asked). Piece 1 is two of the tool's six commands:
+  `designate` and `request`, with the ledger, the ids and the block. They are what the two open points of 9.9 need before
+  they can be tried (whether a worker under `/factory-delegate`'s isolation reaches the tool; whether a factory CLI's
+  sandbox lets a request write the ledger). Owed after it: `run`, `verify`, `export`, `count`, the three mutant copies of
+  V4, C20c, the kit's text (P6), V1-V6.
+- **Piece 1 in the design's own form** (the producer's; the tool cannot read it — it does not exist yet — so this holds
+  by rule only, and the worker is the session itself, which nothing ends: 9.5):
+
+      ## 責任者と完了条件 — ECO-129/1
+      - 発行の理由: first
+      - 理由の引用:
+      - 作業者: the session that writes this (Claude Code)
+      - 責任者: tool
+      - 成果物: method/tools/work-certificate.py
+      - ビルド: `python -m py_compile method/tools/work-certificate.py`
+      - 完了の確認: `python method/tools/work-certificate.py --selftest`
+      - 完了の確認のファイル: (none — the selftest is inside the deliverable)
+      - 作業の上限: 報告 8 回, 120 分
+
+  **Not as the design has it, said before the work**: the check is inside the deliverable, so the worker can weaken it.
+  In its place the arms are fixed here, by name, before the code: a change of an arm after this commit is counted and
+  reported. Every run of the completion check is counted as a request and the count is reported. At the first pass, or
+  at the limit, the work stops and goes back to the user: no further arm, no review round, no calibrate, no demo before
+  that.
+- **The arms, fixed** (each drives the tool as a process on a scratch repository outside this work tree).
+  Known-good: G1 `designate` on a well-formed block exits 0, prints the lines of P3 and what is told to the user, and
+  records one designation; G2 a request on a tree whose check passes answers `CERTIFIED`, exit 0, and the ids in the
+  entry are those `git hash-object` gives for the tree; G3 after certificate 1, instruction 2 with `choice` and a
+  quotation is designated; G4 a copy in the work tree with no ledger — the ledger is started from the copy, and that is
+  recorded.
+  Known-bad, V3: B1 the check fails → `NOT YET`, exit 1, with its output; B2 the build fails → `NOT YET`; B3 a check file
+  was edited → `NOT YET`, "check altered"; B4 nothing was changed since the designation → `NOT YET`; B5 a deliverable is
+  changed while the check runs → `NOT YET`.
+  Known-bad, `designate` (each exit 2 and nothing recorded): D1 no block with the id; D2 a reason outside the three
+  words; D3 an empty reason; D4 the responsible is the worker; D5 a path that is both a deliverable and a check file;
+  D6 a deliverable that holds the ledger's copy; D7 the id designated already with another block; D8 `<n>` is not the
+  next; D9 the earlier instruction has neither a certificate nor LIMIT; D10 `<n>` > 1 with `first`; D11 `choice` with an
+  empty quotation; D12 `golden` with an empty quotation; D13 the build and the check exit 0 before any work.
+  Known-bad, `request`: R1 not designated → exit 2; R2 the block differs from the designation → exit 2; R3 after the
+  certificate → `ALREADY CERTIFIED`, exit 3, recorded; R4 the n-th request not certified → `LIMIT`, exit 3, with its
+  output; R5 a request after LIMIT → `LIMIT`, recorded, nothing run; R6 a request after the minutes, on a tree that would
+  pass → `LIMIT`, recorded, nothing run; R7 a copy in the work tree that is not a beginning of the ledger → `designate`
+  and `request` both exit 2; R8 a ledger line that cannot be read → exit 2; R9 an exception nobody expected → exit 2,
+  not 1.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
