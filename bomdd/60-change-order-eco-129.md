@@ -611,3 +611,89 @@ touching U1-U5.
 - 未収束事項: the form (no round at zero); U2 is met in a weaker form than the user's example; the Routing owner is unwatched
   (4.5); making manufacture by another process the default for every product has not been seen by the user. Whether the hours
   get shorter is a prediction.
+
+## Revision 5 (2026-12-04, after `5496d3a`, before manufacture) — the judgment at the end of the build, by a hook
+
+> Ruling: user, 2026-12-04, "確かめて入れる". Shown that Revision 4 does not judge "at the build" nor take the work "there",
+> the user passed on a proposal (another session's): fix the build and completion-check commands in the instruction; receive
+> the end of the build by a hook on the watcher's side; with errors, return them to the worker; with none, the watcher runs
+> the completion check on that version — not met, return the result and go on; met, take that version and end the worker.
+> The hook sits where the worker cannot go on to its next change until the judgment is over. This revision changes W3 of
+> Revision 4 and corrects it; the rest of Revision 4 stands. **The design stays 未収束.**
+
+### 5.0 What was checked, and how
+
+Read from the vendors' documentation on 2026-12-04 (two sub-agents fetched the pages; the wording is theirs where not quoted):
+
+| the proposal needs | Claude Code (`code.claude.com/docs/en/hooks.md`, `headless.md`, `cli-reference.md`) | Codex CLI 0.154.0 here (`developers.openai.com/codex/hooks`, redirected; the page was read in part and by summary) |
+|---|---|---|
+| the worker waits until the hook has finished | yes — "Command hooks block by default"; `timeout` in seconds, default 600 | yes — it "waits for a command hook to finish before continuing"; default 600 s |
+| the hook sees the build command | `tool_input.command` | `tool_input.command` |
+| the hook sees whether the build failed | not settled — the exit code is not a documented field; a failed call goes to another event (`PostToolUseFailure`), and where a non-zero exit goes is not stated | it also runs after a non-zero exit; no exit-code field described |
+| the hook can end the worker | `continue: false` — "Claude stops processing entirely after the hook runs", honoured on PostToolUse; that the process ends is not said | `continue: false` stops "normal processing of the original tool result"; **that the turn or session stops is not on the page** |
+| hooks run in a non-interactive run | yes, without `--bare`; a settings file can be given for one run (`--settings`) | not on the page for `codex exec`; a hook must be reviewed and trusted before it runs |
+| the worker cannot change the hook during the run | not documented | not documented |
+
+**Measured: nothing of the above.** A scratch probe was written and started once; the command-line `claude` on this machine
+answered "OAuth session expired" and ran nothing. A Codex probe was not started: it needs either the user's trust of the hook
+or a flag that bypasses that trust, and neither is the producer's to choose. The one measurement of Revision 4 stands (a
+process tree stopped at a limit; Python processes only).
+
+### 5.1 The change to W3
+
+- **The hook.** For a run, the watcher installs a hook that fires after the worker's shell tool call when the command is the
+  instruction's build command. The hook does not trust what it is told about the result: **it runs the completion check itself**
+  (the build has just been run; a tree that does not build fails the check or the build line run with it). While it runs, the
+  worker waits.
+- **Not met**: the hook returns the failing output to the worker and the run goes on.
+- **Met**: the hook records the content hash of the targets — **the version judged is the version taken** — writes the entry
+  with the verdict COMPLETE, and does not return; the watcher, which started the worker as a process, stops it with its
+  children. The stop does not depend on what each harness does with `continue: false`.
+- **The limit stays.** A build the hook does not see (run by another command, inside a script, by a tool the hook does not
+  cover) is judged at the end of the run as in Revision 4, and the entry says which of the two judged it.
+- **`count` gains one column**: judged at a build, or at the end of the run.
+
+### 5.2 The conditions again (replaces the rows of 4.2 for U2 and U4)
+
+| | what starts it | stop / measure / none |
+|---|---|---|
+| U2 a timing like "built, no errors" | the worker's build command, seen by the hook; failing that, the end of the run | stop where the hook fires — **documented for both CLIs, measured for neither**; otherwise the weaker form of Revision 4 |
+| U4 if complete, the work is taken away there | the hook's verdict while the worker waits; the watcher stops the process | stop; the taken version is the judged one |
+
+### 5.3 W1 looked at again — it stays, for now
+
+With a hook, a session that manufactures in its own context could be watched too, and "manufacture is given away" would not
+have to be the default. It is not changed here: the stop that has been measured is the stop of a process the watcher started;
+ending a session from inside rests on `continue: false`, which is documented for one CLI and measured for none. If V2 shows
+it works, W1 can become a choice per product.
+
+### 5.4 Acceptance — what V2 and V3 read now (no gate added)
+
+- **V2** also shows, with each factory CLI the route is claimed for, in a non-interactive run: the hook fires on the build
+  command; the worker's next action begins after the hook has ended (time stamps); on a verdict of COMPLETE the worker and its
+  children are gone and the targets' hash equals the one the hook recorded. For a CLI where any of the three fails, the route
+  claims only the judgment at the end of the run, and the order's closing section says so.
+- **V3** gains two arms: the worker builds through another command → the entry says "judged at the end of the run"; the worker
+  edits a target while the hook is judging (attempted from the scratch worker) → the taken hash is still the judged one.
+- **How a Codex hook becomes trusted for a run is not decided.** It is the user's step or a product's; V2 for Codex waits on it.
+
+### 5.5 Corrections of Revision 4
+
+- **4.2 and D1 said U2 is met "in a weaker form". It was not met as the user said it**, nor was the "there" of U4: after
+  completion the worker could go on up to the limit, and what it added was in the judged tree.
+- **4.5's first item cited the user's remark that too much building cannot always be prevented. That remark was about the
+  work before completion**; going on after completion is what the user wants ended. The citation is taken back.
+- **The trajectory 9 → 4 → 2 was counted in one continuous self-questioning before the text was written**, not on three
+  successive drafts.
+- **Found after Revision 4 was committed, still open — three places where it runs against the kit's own text**: (a) a transfer
+  omission (R7) must be corrected and never carried, and W4's three reasons have no place for it; (b) the completion check's
+  files are under a protected path, W1 says the owner does not edit those, and `/factory-delegate` step 1 has the factory write
+  the probe first, and step 4 runs the full acceptance right after manufacture, against W5's "once, on the final form"; (c)
+  the block has no identifier, and in the ECO route the order itself is the instruction, so "a new instruction" has no form
+  the tool can tell apart (V4 cannot be measured as written).
+
+### 5.6 State
+
+未収束, for the second time on this ECO: the form; the three open points of 5.5; the hook's behaviour, documented and not
+measured; the Routing owner unwatched (4.5). The producer's readings added here: the hook running the check itself, the
+watcher (not the hook's output) ending the worker, the column in `count`. Manufacture waits for the user's word.
