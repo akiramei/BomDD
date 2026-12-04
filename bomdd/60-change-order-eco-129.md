@@ -830,3 +830,11 @@ By which loop is cut, not by whether text is added or rewritten:
 未収束, as in 5.6; this section is a review of the plan after two passes that did not converge, not a third pass. Whether
 ECO-129 keeps both loops or takes the first and leaves the hook to an ECO of its own is the user's to say — both come from the
 user's words. Nothing is filed for the second; if it is split off, it gets a place outside this order.
+
+### 6.6 The user's choice (2026-12-04, after `9f0884a`)
+
+Before choosing, the user asked 「273pxに拘って調整を繰り返すのは止まりますか？」 and was answered: the form of ECO-VT-283 stops
+at the tool once the design is built, with two ways around it open — a finding that comes with a red probe (6.1), and a
+session that edits the targets itself without the tool (4.5; counted, not stopped) — and nothing has been built or seen to
+stop yet. Then, of the two choices shown (ECO-129 takes only the side after completion and the hook becomes an ECO of its
+own / both stay in ECO-129), the user's word: **「1. 「完了の後」の側だけ」**. The design is made again on that scope in Revision 7.
