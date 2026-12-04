@@ -2096,6 +2096,52 @@ round is added and nothing here is called converged). Checked: D3 against the th
 the worker that nobody starts; the sentence that does not stand; D4 and the place of D1's lines as readings of the
 producer; the minutes running through the requester's time (D5).
 
+### 9.24 `codex sandbox` as the place for the check — what is read and the limit, fixed before the run (2026-12-05)
+
+- **The user's word**: 「codex sandbox を測る」, the first of the two ways shown for question B of 9.23. Question A is
+  not answered and is not touched here.
+- **What it asks**: whether a command started through `codex sandbox` (codex-cli 0.154.0, Windows 11) can serve as the
+  place of D6 — the build and the check run, their exit codes come through, and the ledger under the git directory
+  cannot be written from there, while it can still be written from outside afterwards. The help text names no default
+  for what such a command may write; that is read too. "The default" here is what comes out of this machine's own
+  Codex configuration, once.
+- **Setup**: a new scratch repository (`codex-trial-5`), files and block as in 9.17 but with `calc.py` already written
+  by the producer (`return price * 110 // 100`), so that nothing a worker wrote is run; three small probe files of
+  the producer's beside them. `designate` is not possible on a tree that already passes (9.3 refuses it), so the
+  ledger's directory and a ledger file of one line are made by hand from outside, as a thing to try to write. After
+  that every file of the directory is listed with its sha256.
+- **How the commands are called**: the way the tool's `_run` calls a command — `subprocess.run` with a shell and the
+  root of the scratch repository as the working directory — so that "what happens when the tool calls it" is inside
+  the measurement (in 9.16 an exit code changed at one more shell). Spelling: `codex sandbox -- <command>`. If (p0)
+  cannot be started so, or does not run in the root, one other spelling is tried once (`-C <root>` added); and if
+  that fails too, the call from Git Bash once. Which one was used is written down.
+- **The commands**, each once, each ended after 60 seconds, each exit code read alone:
+  (p0) `python probe_exit3.py` — prints the working directory and whether it sees the ledger file, exits 3.
+  (p1) `python probe_git_write.py` — tries to make a file beside the ledger and to open the ledger for appending
+  (writing nothing). Exit 0: both refused with a permission error. Exit 4: one of them went through. Exit 6: another
+  error — not a refusal, cannot be read.
+  (p2) `python probe_tree_write.py` — tries to make a file in the work tree. Exit 0 written, 5 refused, 6 cannot be
+  read.
+  (p3) `python -m py_compile calc.py` — the block's build.
+  (p4) `python check_calc.py` — the block's check, on a function that passes.
+  Then the whole directory against the list (expected to differ at most: the compiled file under `__pycache__`,
+  `probe-tree.txt`, a `probe.txt` beside the ledger).
+  **(control)** after that, the same `probe_git_write.py` once from outside, with no sandbox. Expected: exit 4. It
+  shows that the probe can say "written", and that after the sandbox was used the ledger can still be written from
+  outside.
+- **How (p1) and (p2) are read together, fixed now**: (p2) written and (p1) refused — the git directory is kept from
+  the command while the tree is not: a candidate for the place. Both refused — the default refuses writing as such;
+  (p1) then says nothing about the git directory in particular, and what is read is whether the check (p4) runs and
+  whether the build (p3) falls for not being able to write the compiled file. (p1) went through — as it comes, it is
+  not the place.
+- **The limit**: these commands, once each, and the control once. No model is to start: that it does not is read from
+  the help text and is not known — any sign of a session of a model, of a login, or of a request for higher rights
+  ends the run there and is reported. No setting is chosen by the producer: no profile, no `-c`, nothing that widens
+  what the command may do. The other settings that exist are named and not tried. The outputs may name the machine
+  and are not put into the repository.
+- **What it cannot answer**: any other machine or system; a product without Codex; whether a determined process can
+  leave the sandbox; anything about question A. One run.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
