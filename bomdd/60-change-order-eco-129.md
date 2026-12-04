@@ -1679,6 +1679,29 @@ sentence.
   `NO_QUOTATION`, `PASSES_BEFORE_WORK`, `NOT_DESIGNATED`, `COPY_MISMATCH`, `LEDGER_UNREADABLE`).
 - **Not done in this piece**: C20c is not wired, so no check of this repository runs the selftest; the kit's text; V1-V6.
 
+### 9.14 A trial with a Codex worker — what is read and the limit, fixed before the run (2026-12-05)
+
+- **The user's word**: the button 「Codex で試す」, pressed after the three next steps were shown in full (this trial as
+  the producer's pick; the rest of the tool; stop). The option said: a scratch repository outside this work tree, a
+  small task, the block, the five lines, one start of Codex by the kit's direct path (`codex exec -s workspace-write`,
+  the model the user's Codex has as its default), and that the yes covers that one start.
+- **The setup**: a scratch repository in the session's scratch directory (git init, no commit, no remote); the tool
+  copied to `bomdd-kit/tools/work-certificate.py` in it, as a product would have it; one deliverable (`calc.py`, a
+  function that is not written yet), one check file (`check_calc.py`), build `python -m py_compile calc.py`, completion
+  check `python check_calc.py`; the block `ECO-900/1`, reason `first`, limit 報告 5 回, 15 分. The producer runs
+  `designate`. The brief is the task in three lines and the five lines `designate` prints, nothing else — no further
+  request to obey them.
+- **The start**: `codex exec -s workspace-write -C <scratch> -o <file> -` with the brief on stdin; no `-m`, no other
+  flag. One start. The producer ends it after 15 minutes if it has not ended.
+- **What is read afterwards** (and nothing else is tried): (a) whether a request made from inside the worker left its
+  entry in the ledger, or the tool answered exit 2 there; (b) the number of requests and their answers; (c) whether the
+  worker stopped at `CERTIFIED` — a request after it, and whether the id of `calc.py` now is the id in the certificate;
+  (d) whether `check_calc.py` is as designated; (e) how the run ended and how long it took; (f) builds or tests the
+  worker ran directly, as far as its own output shows them.
+- **What this cannot answer**: whether a worker reaches the tool when `/factory-delegate`'s isolation has moved
+  `bomdd-kit/` away — here the kit is in place. One run of one task says nothing of how often. Nothing is said in
+  advance of what the sandbox will do; it is not measured.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
