@@ -4098,3 +4098,40 @@ changes:
       three parts of O-6 have no tracked place; no POSIX system, no three-state product, one product and one producer; that the
       loop helps or improves is not shown. The closure commit's own full run, push and CI are owed; a red there reopens this ECO.
     producer: EQ-006
+  - id: ECO-129
+    title: completion conditions in the kit, with a count of the work done after the first pass - the product rule that cuts own-initiative work off at the first pass of the completion check, two commit trailers and a read-only count of what follows the pass (filed only)
+    date: 2026-12-04
+    origin: improvement
+    status: filed   # 2026-12-04 filed on the user's "起票する"; filing only - manufacture waits for the start instruction; the design is not converged (6 -> 2 -> 1) and the cut-off is the user's ruling for the six parts as shown; six details (K1-K6) were decided by the producer while writing the order and have not been seen by the user
+    receipt_author_role: producer   # ECO-077 observation field
+    source: >
+      The user's statement of 2026-12-04: an AI that has met the purpose of a request sets itself another goal and keeps working
+      until that is met - work of 30 minutes went on for 24 hours; ViewTube has taken a countermeasure and the user expects it to
+      help. That countermeasure is the product's own rule R10 (ECO-VT-284): completion conditions written from the user's words,
+      the agent's readings apart, and on the first pass of the completion check no further work on the worker's own initiative.
+      It has no machine check and no count. The kit has rules R1-R8 and nothing of it; the method records it as OBS-20261204-04,
+      watch 1/3, with no machine face, so by the 3:A rule it cannot enter the body as text alone. Asked whether it goes into the
+      kit as text or with something that measures, the user answered "測るものを付ける". A hand count on that product's history
+      (the producer's reading; no tool): the ECO before the rule has three commits after its first pass with no cause; the three
+      after it have none, and one of them ran 10 h 49 min after a first pass reached in 58 min, on corrections recorded as the
+      user's choices.
+    order_ref: bomdd/60-change-order-eco-129.md
+    affected_refs: [method/templates/product-profile/change-management.md, method/templates/product-profile/skills/eco-file.md, method/templates/product-profile/skills/eco-fix.md, method/templates/product-profile/skills/eco-accept.md, method/templates/product-profile/skills/eco-turn.md, method/tools/after-pass-count.py, method/tools/self-conformance.py, method/bomdd-playbook-v1.md, method/improvements.md]
+    no_impact_prediction: "(before manufacture; frozen) the diff is inside allowed_paths; nothing under method/templates/process-core/, no hook, no CI workflow, no product repository. A product history that carries the two trailers gets the same validator verdicts as the same history without them. The full self-conformance prints the same lines apart from the new C20c line. The playbook changes only if the user approves the text of P6 when it is shown. No number appears when this ECO is applied: self-application and distribution are outside it."
+    diff_audit:
+      baseline: "a16a65e"  # HEAD before this filing
+      allowed_paths: [method/templates/product-profile/change-management.md, method/templates/product-profile/skills/eco-file.md, method/templates/product-profile/skills/eco-fix.md, method/templates/product-profile/skills/eco-accept.md, method/templates/product-profile/skills/eco-turn.md, method/tools/after-pass-count.py, method/tools/self-conformance.py, method/bomdd-playbook-v1.md, method/improvements.md, bomdd/60-change-order-eco-129.md, bomdd/60-change-register.yaml, bomdd/reports/eco-129-after-pass-count/]
+    required_gates: [V1, V2, V3, V4, V5, V6]   # the order's machine copy (ECO-112 G1)
+    summary: >
+      P1 (none; measured by P4-P5): R10 in the kit's change-management - completion conditions from the requester's words, the
+      producer's readings apart, the completion check, no own-initiative work after its first pass, the report, the requester's
+      choice of which findings are corrected. P2 (none): one sentence in R8 - after the first pass a finding that touches no
+      condition is not repaired by default. P3 (none): steps in eco-file, eco-fix and eco-accept, one line of eco-turn. P4
+      (measure): two trailers, BomDD-ECO-Pass on the first-pass commit and BomDD-ECO-Cause (choice, condition or closing) on
+      each later commit of the ECO. P5 (measure): after-pass-count.py reads a git history and prints, per ECO, the time to the
+      first pass, the time and commits after it, and those commits by cause, with "no cause" and "no mark" shown; its selftest
+      is wired as C20c. P6 (none by itself): one item in playbook 8.5, shown to the user before it is woven in. Nothing stops:
+      no validator rule, no hook. Not included: distribution to products, self-application. Limits: the causes are the
+      producer's own labels; uncommitted work is not seen; the hours include the requester's waiting; whether the hours get
+      shorter is not shown, and no number appears until a product takes the kit in.
+    producer: EQ-006
