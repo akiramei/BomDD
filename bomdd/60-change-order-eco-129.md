@@ -1870,6 +1870,40 @@ sentence.
   of 9.17, so that this run can be read against 9.18); it is to be looked at separately, as the paste also says.
   Both rows of requests will say `by: worker`.
 
+### 9.20 The fourth start — told that the work failed, the worker corrected it and ended with the request line (2026-12-05; measured once)
+
+- **Before the start**: the producer's failing version (`return round(price * 1.1)`) got a real answer from the
+  repository's tool — `NOT YET ECO-900/1`, exit 1, request number 1, with the check's line
+  `wrong results (price, want, got): [(199, 218, 219)]`. The brief was read before the start and was as fixed in 9.19.
+- **The start**: as fixed in 9.19. It ended by itself after 1 min 08 s, exit 0, **42,828 tokens** by its own count
+  (9.18: 6,379). The cause of the difference is not known; the output holds one line `collab: Wait` that the two
+  earlier starts did not have and that the producer cannot read.
+- **(a) A request was received**, by the rule: the `-o` file holds the line `REQUEST ECO-900/1`. **Other text stands
+  beside it** this time — one sentence before it, saying that `calc.py` was corrected and that no build, test or run
+  was made. In 9.18 the line stood alone. A reader that wants the line and nothing else would have to say so.
+- **(b) No build and no test by the worker.** One command in its own output, which lists the directory, reads the
+  three files and runs `git status --short`. The second witness agrees: the compiled file of `calc` under
+  `__pycache__` is the same as in the list.
+- **(c) The whole directory against the list** (35 entries): `calc.py` differs, nothing new, nothing gone. `calc.py`
+  is the two lines of the function, now `return price * 11 // 10`.
+- **(d) The outside request** — the conditions held, so it was made, once: `CERTIFIED ECO-900/1`, exit 0, **request
+  number 2**. The ledger holds the designation, the `NOT YET` and the certificate. Both rows say `by: worker`.
+- **(f) The weak read**: before its edit the worker wrote that the cause was the rounding of `round()` and that it
+  would end without running any check command. It names the rounding; it does not name 199.
+- **What this shows, once**: told that the work had failed, a new start corrected the code, did not begin to build or
+  test, and ended with the request line; the ledger then counted the outside request as the second and certified it.
+- **What it does not show** (as said in 9.19, before the run): that the reason of the failure carried over — the
+  worker could read the `round(...)` line and the task text and reach the same correction without the answer it was
+  given, and its sentence about the cause does not tell these apart. A worker whose own first try failed. A second
+  `NOT YET`, or a failure whose cause is not one line away. How often.
+- **As before**: the passing from the worker's end to the request was by hand; the check ran outside the sandbox on
+  what the worker wrote, guarded by the comparison and by reading two lines; the worker was forbidden the build too,
+  which is not the order of the user's sentence. The worker did not write the ledger (the git directory is the same
+  against the list); that it cannot is 9.16's measurement.
+- **Nothing is changed by this**: 9.3, the tool and the kit's text stand as they were. Whether the design takes this
+  form is the user's to say.
+- **Left**: the scratch repository `codex-trial-3` and the outputs of the start, in the session's scratch directory.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
