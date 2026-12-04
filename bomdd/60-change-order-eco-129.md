@@ -404,3 +404,210 @@ conditions and the requester's choice among them (P1, A3) are not touched by the
 
 **State.** Unchanged: the design is to be made again, now on this frame — work instruction, completion conditions decided by
 the Routing owner and told to the user, a watcher who judges at an event and takes the work away. No design is written here.
+
+## Revision 4 (2026-12-04, after `e0924ee`, before manufacture) — the design made again on the ruled frame
+
+> Ruling: user, 2026-12-04, "この枠で作り直す". **This section replaces the request of sections 1-3 and of Revision 1** (P1-P6,
+> K1-K6, A1-A3, N1-N2, V1-V6); they stay above as history. The completion conditions are U1-U5 (Revision 2); the frame is
+> Revision 3. **判定: 未収束** (the converge receipt below) — the design is shown, and manufacture waits for the user's word.
+
+### 4.0 What was read (basis)
+
+- **The seat exists.** Playbook §4.6 and §9: the orchestrating AI derives M-BOM, Control Plan and Routing and issues the work
+  instruction; the manufacturing equipment (a clean AI) receives it. `method/templates/40-work-order.md` already has a line
+  for a limit (`- 前進の判定の上限: holds <n>, decisions <m>`); the advance rules read only the lines they name (playbook
+  §4.4, I1-I2), so other lines in the instruction do not reach them.
+- **The kit's ECO route manufactures inside the session that talks to the user** (`/eco-fix` steps 1-3) or hands it to a
+  factory (`/factory-delegate`, step 2). The case the user describes happened in the first form: the worker was the session.
+- **Playbook §13 already says** a completion condition is written as an exit code of an instrument, not as an impression.
+- **A worker run as a process can be stopped with its children at a wall-clock limit on this machine** (one scratch
+  measurement: Windows, a child and a grandchild both alive at 3 s, both gone after the stop). Whether a factory CLI's own
+  children go the same way is not measured (V2). A sub-agent started inside the session cannot be stopped by a script.
+- **Declined before and not reopened**: denying the worker's writes by the harness's permissions (EXP-20261010-02). Its
+  reopening condition 2 — a product separates manufacture into another agent — is what this design makes the default.
+
+### 4.1 The change
+
+**W1 — manufacture is given away, through a watched run (none by itself; W3 is its stop and its measure).** In the kit's ECO
+route, a change of the protected paths is made by an AI that received a work instruction and runs as its own process (a
+factory CLI). The session that derives the Routing and talks to the user — the Routing owner — does not edit the targets
+itself. A document-only or one-line mechanical change may be declared outside this, as R8 already allows; the declaration is
+the owner's and is recorded.
+
+**W2 — the block in the work instruction (none; read by W3).** The Routing owner writes it before the first run and tells the
+user what the completion conditions are — a report, with no stop and no ruling asked:
+
+    ## 完了条件と監視
+    - 発行の理由: first | choice | golden | inspection
+    - 製造の対象: <path>, ...
+    - ビルド: `<command>`
+    - 完了の確認: `<command>`            (one or more lines)
+    - 完了の確認のファイル: <path>, ...
+    - 作業の上限: runs <n>, minutes <m>
+
+The completion conditions are the commands of 完了の確認: they exit 0 when the request of this instruction is met. A condition
+that cannot be written as a command is not a completion condition of the instruction; it stays with the juxtaposition (R7)
+and the golden. A value the owner added on its own (an example, a number, a drawn dimension) is not put into them. The check
+exists, and fails, before the first run (R5).
+
+**W3 — the watcher (stop and measure).** `method/tools/watched-run.py`, wired as C20c.
+- `run <instruction> -- <worker command>`: refuses to start (exit 2) when the block is missing or malformed, when the
+  instruction's runs are used up, when its log already ends in COMPLETE, or when an instruction issued after a COMPLETE of the
+  same ECO has no reason other than `first`. Otherwise it records the hashes of the check files, starts the worker, and
+  **stops it with its children when the minutes are up**. When the worker has ended — by itself or by the limit — the tool
+  runs the build and the completion check itself, confirms the check files are unchanged, records the content hash of the
+  targets, appends one entry to the log, and prints the verdict: `COMPLETE`, or `NOT COMPLETE` with the failing output for the
+  next run.
+- `count <log>`: per instruction — runs, minutes, how each run ended (return or limit), verdicts; per ECO — instructions and
+  their reasons, the time from the first run to the first COMPLETE and from there to the last entry; and whether the targets
+  in a given commit differ from what the last run left (**changed outside a watched run**).
+- No hook and no validator rule calls it. A session that does not use it is not stopped; a commit whose targets no run
+  produced shows in the count.
+
+**W4 — one instruction ends at COMPLETE; anything further is a new instruction with a reason (none; refused by W3 without
+one).** The reasons: `choice` — the user named the finding to be corrected, and the instruction quotes the words; `golden` —
+the user failed the golden; `inspection` — the full mechanical acceptance was red. A finding of the review is not a reason.
+When the runs are used up without COMPLETE, R4's default applies: no extension, what is confirmed is reported at the next
+stop. A completion condition that turns out to be wrong is not changed during the work (Revision 3).
+
+**W5 — after COMPLETE (none).** The owner does the juxtaposition (R7) and has the review made (R8). R8 lists and sorts every
+finding as today, but after COMPLETE it repairs none by default: all go to a report — what was achieved, condition by
+condition, and each finding with its weight and a proposed treatment. The user chooses which are corrected; each chosen one
+is a new instruction (W4). The full mechanical acceptance runs once, on the final form, then the golden. R4 gains one clause
+for the report stop, counted under the ruling kind; the kinds stay two.
+
+**W6 — where the text goes (none).** Kit `change-management.md`: a rule R9 for W1, W2, W4 and W5, one sentence in R8, one
+clause in R4, the log's place in §4. `40-work-order.md`: the block. Skills: `/eco-file` (the block, and telling the user),
+`/eco-fix` (manufacture through W3; the order of W5), `/factory-delegate` (step 2 starts the factory through W3; this repository's own copy of the skill follows it), `/eco-accept`
+(the count's output in the closing section), `/eco-turn` (its line that says the rules end at R8). Playbook: one sentence in
+§9's table or §8.5, **shown to the user before it is woven in**; if it is not approved it is dropped and the rest stands.
+
+### 4.2 Each condition, and what brings it about
+
+| | what starts it | who sees it | stop / measure / none |
+|---|---|---|---|
+| U1 the work does not stay with the worker | the minutes run out (the worker returning earlier is its own choice: none) | W3 stops the process tree | stop; measured as "ended by limit" |
+| U2 a timing like "built, no errors" | the end of every run, at most <m> minutes after its start | W3 runs the build itself | stop — **in a weaker form: not at each build inside a run** |
+| U3 an evaluator who is not the worker judges | the end of every run | W3 runs the completion check; the check files must be unchanged | stop |
+| U4 if complete, the work is taken away | the verdict COMPLETE | the worker's process has ended; W3 refuses another run, and a new instruction without a reason | stop at the tool; around the tool, measure only |
+| U5 something measures it | `count` | the owner at acceptance (a skill's step: none) | measure |
+
+### 4.3 The case the user describes, walked through this design
+
+1. The request: the dialog must not keep growing with the number chosen. The owner writes the completion check from that —
+   choose 50, the height is what it was at 9 — and tells the user. If the owner put its own "273 px" into the check, the user
+   is told it at this point; if nobody notices, it is a wrong condition, which goes to the process (Revision 3).
+2. Run 1, limit <m> minutes. The worker builds a cap. It returns, or the limit stops it. W3 builds and runs the check: COMPLETE.
+   **The work is taken away here**; the worker's process no longer exists.
+3. The owner has the review made. It finds the scroll of a few pixels at 125-175 %. Nothing a machine ran is red, so it is not
+   a reason for a new instruction (W4). It goes to the report with its weight.
+4. The user answers the report in a word; the full acceptance runs once; the golden.
+
+**Where the original loop began — the owner's own decision to repair a review finding — is closed by W4, not by the watcher**:
+an instruction for "exactly 8 rows at every scale" has no reason the tool accepts unless it quotes the user. What is left
+open is written in 4.5.
+
+### 4.4 Not chosen
+
+- **Watching only work that is already delegated**, leaving manufacture inside the session as it is: the case happened there.
+- **An AI as the watcher** (a fresh-context reviewer judging the conditions): it is started by an AI and judges by reading;
+  a command's exit code is neither. Reopened when a product has a completion condition that cannot be a command.
+- **Stopping the worker at its own build** (a build wrapper, or the watcher building the tree while the worker edits it): a
+  second mechanism and a race between a build and an edit. Reopened when the count shows runs often ended by the limit.
+- **A rule in the process-core validator** that refuses a fix commit no run produced: the template's qualification is the
+  slowest check there is; first the count shows whether sessions go around the tool.
+- **Trailers on commits and a count of commits after a pass** (the request as filed): the pass was the worker's to mark.
+- **Text only.**
+
+### 4.5 What this will not do (declared)
+
+- **Inside one run the worker is alone for up to <m> minutes**, and what it built past the point of completion is in the tree
+  W3 judges. Building too much is not prevented (the user's own remark on the product rule).
+- **The Routing owner is an AI and is not watched.** Its own work between COMPLETE and the report — reviews, probes, records —
+  shows only as time in the count. It can write a reason that is not true; the instruction is told to the user, and the count
+  cannot tell.
+- **Nothing stops a session from editing the targets itself**; the count shows it afterwards, and only for an ECO that has a
+  log.
+- **The log is a file the owner can write.** No protection beyond the count recomputing what it can from the tree.
+- **Every ECO that changes product code now pays for a factory run**; how products run their ECOs changes. Products get it
+  only by their own ECO; ViewTube keeps its R10, which is a different rule from this R9.
+- **No number appears when this ECO is applied**, and whether the hours get shorter is not shown here.
+
+### 4.6 No-impact prediction (before manufacture; frozen at this revision)
+
+The diff is inside `allowed_paths`. Nothing under `method/templates/process-core/`, no hook, no CI workflow, no product
+repository. The advance rules read the same lines of a work instruction as before. The full self-conformance prints the same
+lines apart from the new C20c line. The playbook changes only if the user approves the sentence.
+
+### 4.7 Acceptance (conditions; frozen at this revision)
+
+required_gates: [V1, V2, V3, V4, V5, V6]
+
+- **V1 — the text is in the kit and reaches a product.** R9, the R8 sentence, the R4 clause, the block in `40-work-order.md`
+  and the skills' steps are in the files of W6; a product scaffolded by `bomdd-init` carries them; each of W1, W2, W4 and W5
+  can be pointed at by line.
+- **V2 — the stop.** On a scratch repository: a worker that never returns is stopped with a child and a grandchild when the
+  minutes are up, and the entry says "limit". The same with one real factory CLI as the worker; if its children survive, that
+  is a finding and the route is not claimed for that CLI.
+- **V3 — the verdict is the tool's.** Known-good: a worker that makes the check pass and returns gives COMPLETE. Known-bad,
+  each for its own reason: the check fails → NOT COMPLETE with its output; the build fails → NOT COMPLETE; the worker edited
+  a check file → NOT COMPLETE, "check altered"; a worker that prints "done" and changes nothing → NOT COMPLETE.
+- **V4 — the refusals.** Exit 2, and no worker started: no block; a malformed limit line; runs used up; a log that ends in
+  COMPLETE; a second instruction of the ECO with the reason `first` or none. The instrument itself: a copy that trusts the
+  worker's exit code, and a copy that starts a run after COMPLETE, each turn the selftest red.
+- **V5 — the count.** On scratch logs: runs, minutes, endings and reasons as written; a commit whose targets differ from the
+  last run's is reported as changed outside a watched run, and the same commit made from the run's tree is not. C20c shows in
+  the full self-conformance and is FAIL with the tool moved away.
+- **V6 — the stops of this ECO; the gate.** The playbook sentence shown and the user's answer recorded before any change of
+  the playbook; a tracked item registered in `method/improvements.md` (the first three ECOs a product runs under R9: the
+  count's output; the product not decided); one fresh-context review and a calibrate receipt; the diff inside `allowed_paths`;
+  the full self-conformance exits 0 before each push; CI green for each pushed commit (read by the full SHA).
+
+### 4.8 The producer's readings in this design (not the user's conditions)
+
+The watcher being a tool and not an AI; conditions as commands only; the run ending as the timing, in place of each build;
+manufacture given away as the default for every product; the six lines of the block and their names; the three reasons; the
+log and where it lives; the number R9; the report stop and its clause in R4; every figure in V1-V6. Each can change without
+touching U1-U5.
+
+### /preflight receipt (Revision 4; start path: manual — "この枠で作り直す")
+
+- **Classification**: continuation (the design of a filed ECO, made again).
+- **Baseline `e0924ee`**: **confirmed** (HEAD; five commits ahead of `origin/main`, none pushed).
+- **Current state**: **confirmed** — `status: filed`; conditions U1-U5 and the frame are in Revisions 2 and 3.
+- **Unresolved items**: **confirmed** — ECO-079 is open on two of the kit files this ECO changes (the filing's receipt); the
+  DoD of the first design was lost (the filing's converge receipt).
+- **Acceptance target**: **confirmed** — the design written into the order, the quick check exit 0, shown to the user.
+- **Start decision**: **PROCEED_WITH_LIMITS** (design only; no manufacture).
+
+### Converge receipt (Revision 4; 起動経路: 自発 — self-triggered at the design)
+
+- 判定: 未収束 (round 軌跡: 9 → 4 → 2; the limit of three rounds reached, no round at zero). The question for the user is in
+  the report: cut off and build this, another round, or send it back.
+- DoD (fixed before the draft and kept in a file this time; the items are the file's, shortened, and what follows each
+  dash or stands in brackets is the result):
+  - ✘ D1 each of U1-U4 hangs on an event that happens without the worker judging or choosing it — U1, U3 and U4 do; U2 only
+    in the weaker form (4.2);
+  - ✔ D2 each part has a place that exists, read at this design (4.0, W6);
+  - ✔ D3 each check has an arm that turns red for its own reason (V2-V5);
+  - ✔ D4 each state has an owner, and what the next reader sees if it is not updated is said (the block: the owner, and the
+    tool refuses without it; the log: the tool; a missing log shows in the count as no watched run);
+  - ✔ D5 one authority per thing (the conditions are the commands in the block; the watcher reads only the block);
+  - ✔ D6 each part labelled stop, measure or none, and each "none" names what serves it;
+  - ✔ D7 the earlier rulings checked by their text (R4: one clause, kinds stay two; 3:A: W3 is named as stop and measure and
+    is filed here; EXP-20261010-02: no permission-based stop, and its condition 2 is named; ECO-106: the owner decides and
+    reports; Revision 3);
+  - ✔ D8 the producer's readings listed apart (4.8);
+  - ✔ D9 options not chosen listed with the reason, including the cheaper ones (4.4).
+- round 1 (9): the loop of the case began with the owner, not the worker → W4's reasons; a worker can edit its own check →
+  the hashes of the check files; manufacture inside the session is not watched → W1; a sub-agent cannot be stopped by a
+  script → a process is required; a condition that is not a command → not a completion condition of the instruction; the
+  owner reissuing without end → runs in the limit line and R4's default; the report against R4's two kinds → one clause; the
+  heavy inspection before the choice → the order of W5; whether a process tree can be stopped here → measured once.
+- round 2 (4 new): what the worker built past completion is in the judged tree → declared; the owner's own work after
+  COMPLETE is not watched → declared; a session going around the tool → the count's comparison of the targets; the limit
+  line against the advance rules' line → a different line, and the rules read only theirs.
+- round 3 (2 new): the log can be edited by the owner → declared; a factory CLI's children at the stop → not measured, V2.
+- 未収束事項: the form (no round at zero); U2 is met in a weaker form than the user's example; the Routing owner is unwatched
+  (4.5); making manufacture by another process the default for every product has not been seen by the user. Whether the hours
+  get shorter is a prediction.
