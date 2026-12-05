@@ -2633,10 +2633,13 @@ producer; the minutes running through the requester's time (D5).
 - **The start**, as fixed in 9.34: one, from the scratch repository `codex-trial-7`, tool at `c5d1196`. `run` began
   04:16:37Z and returned 04:17:32Z with exit 0 and `CERTIFIED ECO-900/1` (request 1). No second start, no second
   `run`.
-- **(a) Codex worked inside the Job Object**: the worker's output holds the session's head (codex-cli 0.154.0,
+- **(a) Codex, put into the Job Object, ran its session to the end**: the worker's output holds the session's head (codex-cli 0.154.0,
   `gpt-5.6-sol`, `sandbox: workspace-write`, `approval: never`), four commands and one patch; each result line
   says "succeeded" or "completed". One line names a refusal — git's warning that it could not read an ignore file under the user's
-  profile — and it is not of the Job Object.
+  profile — and it is not of the Job Object. **Narrowed after the first writing**: what was seen is that the
+  process `run` started was put into the Job Object and that its session ran to the end. Whether the commands that
+  Codex's own sandbox started were members of the Job Object was not looked at; the user's configuration sets the
+  Windows sandbox to its "elevated" kind, and how that kind starts its commands was not read.
 - **(b), (c) The rows**: the designation (`place: codex-workspace`); the run row (run 1, the hashes of the brief and
   of the command line); the request row — `by: run`, `asked: true`, `worker_started: true`, `worker_exit: 0`,
   `place: codex-workspace`, number 1, `CERTIFIED`, the id of `calc.py` changed from the designation's. Between the
@@ -2655,14 +2658,20 @@ producer; the minutes running through the requester's time (D5).
 - **What this is, once**: the ruled route from end to end on this machine — `run` started the worker with the brief
   on its standard input, the worker made the tree and built, ended with the line, `run` read the line and the check
   ran in the default place with the answer written from outside. It is also the first start with the three lines
-  as the tool words them; the worker did as the lines say.
-- **Of the three points named in 9.34**: Codex's sandbox worked inside the Job Object; the start did not fail; the
-  one path written twice was read.
+  as the tool words them; no line of the worker's output goes against them (the output is Codex's own account of
+  its commands — as in 9.20, the list of the directory cannot tell a run of the check file from none).
+- **Of the three points named in 9.34**: Codex ran to its end inside the Job Object (as narrowed in (a)); the start
+  did not fail; the one path written twice was read.
 - **What it does not show**:
   - That `run` ended anything: the worker ended by itself, and "no process left" is as well explained by nothing
-    having been left. The ending is shown only by the stand-in arms (RN17, RN18).
+    having been left. The ending is shown only by the stand-in arms (RN17, RN18). For a real worker it is unseen
+    in two ways: nothing was left to end, and whether the commands of Codex's sandbox are in the Job Object at all
+    was not looked at.
   - A worker's `NOT YET` under `run`, a second `run`, the minutes with a real worker.
-  - That nothing holds a worker's tests: this worker ran none; a worker that does is not stopped (9.23, row 5).
+  - That nothing holds a worker's tests: no line of this worker's output runs one; a worker that does is not
+    stopped (9.23, row 5).
+  - A worker writing a repository outside the temporary directory: the scratch repository lies under it, as in
+    every start of a worker so far. Outside it only the place of the check was measured (9.31, 9.33).
   - V2's words "under its default sandbox": the start named `-s workspace-write`; what Codex takes with no `-s` was
     not tried.
   - One task, one model, one machine; Linux.
