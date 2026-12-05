@@ -2584,6 +2584,50 @@ producer; the minutes running through the requester's time (D5).
 - **Owed, as before**: `verify`, `export`, `count`, the mutant copies of V4, C20c, the kit's text, the playbook
   sentence, V1-V6; the unreadable error text of 9.25.
 
+### 9.34 A sixth start — a Codex worker under `run`; what is read and the limit, fixed before the run (2026-12-05)
+
+- **The user's word**: 「A: Codex で測る」, the first of three ways shown after 9.33. On the screen with it: a scratch
+  repository, `codex exec -s workspace-write -m gpt-5.6-sol`, a limit of 15 minutes, one start; that choosing it is
+  taken as the yes for this start; three points not seen (below); and that Codex adds an entry for the scratch
+  repository to the user's configuration.
+- **What it asks**: the ruled route from end to end, once — `run` starts the worker, the worker makes the tree and
+  builds, ends with the request line, `run` ends what is left, reads the line, and the check runs in the default
+  place with the answer written from outside.
+- **Setup**: a new scratch repository (`codex-trial-7`), the task, the check file and the block as in 9.17 with the
+  limit `報告 5 回, 15 分` — so that it is `run` that ends the worker at the 15 minutes. `designate` by this
+  repository's tool at `c5d1196`, with the default place. After `designate` every file of the directory is listed
+  with its sha256.
+- **What the worker gets**: the task text of 9.17 and, after it, the three lines exactly as `designate` prints them
+  (the tool's wording, not 9.21's).
+- **The start**: from the scratch repository,
+  `work-certificate.py run order.md ECO-900/1 --brief <brief> --last-message <a new file> -- codex exec -s
+  workspace-write -m gpt-5.6-sol -C <scratch> -o <the same new file> -`. The file of the last message is given as
+  one full path in both places. No other setting. An outer guard ends the tool itself after 20 minutes.
+- **What is read**, each once:
+  - (a) whether Codex worked inside the Job Object: the worker's output holds a session and commands, not an error
+    of the sandbox or of the start;
+  - (b) `run`'s exit code and the answer it prints;
+  - (c) the ledger's rows — the designation, the run row, the request row (`by`, `asked`, the worker's exit code,
+    the place, the number, the answer);
+  - (d) the last message's last line that is not blank;
+  - (e) from the worker's output, by whole command lines: how often the named build ran, and whether the check file
+    or any other test ran;
+  - (f) the directory against the list: what changed beside `calc.py`;
+  - (g) the times and the tokens the output names;
+  - (h) after `run` returned: processes whose command line names the scratch repository (expected none), and the
+    entries of Codex's configuration that name it.
+- **Three points not seen before, any of which can make this start show nothing of the worker**: Codex's own
+  sandbox on Windows has not been seen inside a Job Object that allows no breakaway; a start that fails cannot be
+  told from a worker that ended without asking, and spends one of the five requests (9.32); nothing ties `run`'s
+  `--last-message` to the worker's `-o` but the one path written twice.
+- **The limit**: one start. Whatever the answer, no second start and no second `run` is made without the user's
+  word. If the worker did not start, that is what is reported. Nothing of the tool is changed by this measurement;
+  what is found goes into the record.
+- **What it cannot show, said before**: one task, one model, one machine; whether the wording of the three lines
+  matters (one start against 9.22's one); a second `NOT YET`; Linux.
+- **Kept out of the repository**: Codex's output and the last message (they hold the machine's name) stay under the
+  scratch repository's git directory and in the scratchpad.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
