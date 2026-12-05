@@ -2776,6 +2776,44 @@ producer; the minutes running through the requester's time (D5).
   - **Not in this piece**: the mutant copies of V4; C20c; the kit's text; the hole of 9.33 (a worker that changes
     the block); the unreadable error text of 9.25.
 
+### 9.37 Piece 4 — `verify`, `export`, `count` made; the completion check passed at the first request; the kept ledgers read as expected (2026-12-05)
+
+- **Counted by hand** (block ECO-129/4 of 9.36; limit: 6 requests, 120 minutes): start 04:42:11Z (the commit of
+  9.36, `d8e9e17`); the build exit 0 at 04:45:05Z, once; **request 1** — the completion check exit 0 at 04:46:11Z:
+  `selftest PASS(90 腕: known-bad 74・known-good 16 …)`. **1 of 6 requests, about 4 of 120 minutes.** The work on the
+  deliverable stopped there; the file was not changed after the pass.
+- **The arms against 9.36**: the names, the expectations and the count (90) fixed there stand — **no arm was changed
+  after `d8e9e17`**.
+- **What is now in the tool**: `verify`, `export` and `count` as 9.36 has them, and the four arms for the refusals
+  of `run` that had none. With this the six commands of 9.3 are all there.
+- **Decided in the code, where 9.36 left it open** (told, not asked): `verify` ends with one line, `VERIFIED` or
+  `NOT VERIFIED` — the exit code is the answer, the second word holds the first; `count` given a file and a commit
+  takes the rows from the file and the ids from the commit; `export` on a tree that holds only a copy first starts
+  the ledger from it, by the one rule; the ECO's id for a ledger file is taken from its first row.
+- **The measurement fixed in 9.36, run once; nothing was started; each ledger's bytes were the same before and
+  after**:
+  - `codex-trial-7`: `verify` exit 0, `CERTIFIED MATCH calc.py`; `count` — one instruction, run 1, request 1
+    `CERTIFIED by run asked true`, place `codex-workspace`, 64 seconds from the designation to the request. As
+    expected.
+  - `codex-trial-3` (rows written before piece 2): neither command failed; `count` — request 1 `NOT YET by worker`,
+    request 2 `CERTIFIED by worker`, no `asked`, no place, 101 seconds between the two; `verify` exit 0,
+    `CERTIFIED MATCH calc.py`. As expected.
+  - `codex-trial-4` (designated; the worker of 9.22 wrote; nobody asked): `verify` exit 1, `NO CERTIFICATE calc.py`;
+    `count` — no request, the instruction open. As expected.
+- **Seen in that reading, and not corrected**: `count` without a commit does not look at the tree. For
+  `codex-trial-4` it says "open, no request" and nothing of the file the worker changed; **not asked** is reported
+  only with `--commit`, as 9.3 has it, and that repository has no commit. `verify` does say `NO CERTIFICATE` there.
+- **Where the acceptance stands after this piece** (nothing is claimed as accepted): the arms V4 and V5 name are in
+  the selftest for `designate`, `request`, `run`, `export`, `verify` and `count`, apart from the three mutant copies
+  of V4 and from C20c ("shows in the full self-conformance and is FAIL with the tool moved away"). The selftest is
+  still not run by any check; it takes about 66 seconds here.
+- **What the pass does not show**, as declared in 9.36 and before: a folder as a deliverable under `--commit`; Linux;
+  a mutant for each arm; a real ECO's ledger (the three read are of the toy task).
+- **Said plainly**: made by the session itself, the way A2 rules out for a product.
+- **Owed**: the mutant copies of V4 and C20c; the kit's text (P6) and the playbook sentence, which is shown to the
+  user before it is woven in; the tracked item of V6; one fresh-context review and a calibrate receipt; the full
+  self-conformance, push and CI; the hole of 9.33; the Linux wait of 9.36; the unreadable error text of 9.25.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

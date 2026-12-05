@@ -19,6 +19,9 @@
     python work-certificate.py request   <order> <ECO-id>/<n> [--place <場所>]   責任者の検査(依頼者か run が出す)
     python work-certificate.py run       <order> <ECO-id>/<n> --brief <file> --last-message <file> [--place <場所>] -- <作業者のコマンド>
                                          作業者を起動し、終わったら(または分数の上限で終わらせて)検査を 1 回出す
+    python work-certificate.py verify    <ECO-id> [--commit <rev>]   次の工程のために: 成果物が証明書のままかを見る(確認は走らせない)
+    python work-certificate.py export    <ECO-id>                    台帳を bomdd/certs/<ECO-id>.jsonl に写す(是正の commit に入れる)
+    python work-certificate.py count     <ECO-id | 台帳のファイル> [--commit <rev>]   数える(何も書かない)
     python work-certificate.py --selftest
     python work-certificate.py --place-check <dir>   既定の場所を、この機械で 1 回確かめる(<dir> に試し用リポジトリを作って消す)
 
@@ -48,7 +51,15 @@ run(指示書 9.23・9.32): 作業者は自分でビルドまで行い、最終�
       両方あって写しが台帳の先頭でなければ、どのコマンドも exit 2。
 id:   成果物の各ファイルの git object id(git hash-object)。同じ id が commit からも読める。
 
-まだ無いもの(ECO-129 の製造の続き): verify・export・count。
+verify(指示書 9.3・9.36): 成果物の path ごとに CERTIFIED MATCH / NO CERTIFICATE / CHANGED AFTER CERTIFICATE。
+    その path を名指す最後の指示の証明書と比べる。全部が CERTIFIED MATCH のときだけ exit 0。ほかは exit 1。
+    指定が 1 つも無い・台帳が無い・commit に写しが無い場合は NO LEDGER で exit 1(合格にしない)。
+export: 写しはリポジトリの一部になる。落ちた出力の末尾を持つ行と、order を絶対 path で持つ行の数を出す(commit の前に読む)。
+count:  指示ごとに、理由と引用・作業者と責任者・場所・run・依頼(時刻・答え・by・asked・場所)・閉じた後の依頼・
+    指定から最初の依頼までの時間・依頼の間の最長・結果。ECO ごとに、証明書と次の指定のあいだの変更。
+    --commit では、verify がその commit について言うことと、依頼なしで成果物が変わった指示(NOT ASKED)。
+
+まだ無いもの(ECO-129 の製造の続き): 自己テストの検査への結線(C20c)・キットの文。
 
 限界(指示書 9.5 と同じ): 直接のビルドは見えない。台帳は同じアカウントの作業者から守られていない。
 この道具を呼ぶ hook も validator も無く、使わないセッションは止まらない。場所 here は止めない(行に残るだけ)。
@@ -796,6 +807,207 @@ def cmd_run(order: str, iid: str, brief: str, last_message: str, worker: list, p
     return cmd_request(order, iid, place, by="run", extra=extra)
 
 
+# ---- verify・export・count(指示書 9.3・9.36)----
+
+ECO_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+$")
+
+
+def _parse_eco(eco: str) -> str:
+    if not ECO_RE.match(eco or ""):
+        raise Refusal(f"MALFORMED: ECO の id の形でない: {eco!r}")
+    return eco
+
+
+def _rev(root: Path, rev: str) -> str:
+    p = _git(root, "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}")
+    if p.returncode != 0 or not p.stdout.strip():
+        raise Unmeasurable(f"BAD_REVISION: commit として読めない: {rev!r}")
+    return p.stdout.strip()
+
+
+def _ids_at(root: Path, rev: str, paths: list) -> dict:
+    """その commit の中の、各 path の git object id(_ids と同じ形。無い path は "absent")。"""
+    out = {}
+    for p in paths:
+        ls = _git(root, "ls-tree", "-r", "-z", rev, "--", p)
+        if ls.returncode != 0:
+            raise Unmeasurable(f"GIT_FAILED: ls-tree(exit {ls.returncode})")
+        got = {}
+        for e in ls.stdout.split("\0"):
+            if e:
+                meta, _, path = e.partition("\t")
+                parts = meta.split()
+                if len(parts) == 3 and parts[1] == "blob":
+                    got[path] = parts[2]
+        out.update(got or {p: "absent"})
+    return dict(sorted(out.items()))
+
+
+def _copy_at(root: Path, rev: str, eco: str):
+    """その commit の中の写しの出来事の列。写しが無ければ None。"""
+    p = _git(root, "show", f"{rev}:{_copy_rel(eco)}")
+    if p.returncode != 0:
+        return None
+    return _parse_ledger(p.stdout.encode("utf-8"), "commit の写し")
+
+
+def _designations(recs: list) -> dict:
+    return {r.get("n"): r for r in recs if r.get("event") == "designation" and isinstance(r.get("n"), int)}
+
+
+def _verify(recs: list, ids_of) -> list:
+    """成果物の path(ブロックに書かれた形)ごとの判定。[(判定, path, その path を名指す最後の指示の id)]。
+
+    名指す= 同じ path・名指されたフォルダの中の path・名指された path を含むフォルダ。確認は走らせない。
+    """
+    des = _designations(recs)
+    out = []
+    for p in sorted({q for d in des.values() for q in (d.get("deliverables") or [])}):
+        n = max(k for k, d in des.items() if any(_overlap(p, q) for q in (d.get("deliverables") or [])))
+        cert = [r for r in _of(recs, "request", n) if r.get("answer") == "CERTIFIED"]
+        if not cert:
+            out.append(("NO CERTIFICATE", p, des[n].get("id")))
+            continue
+        want = {k: v for k, v in (cert[-1].get("ids") or {}).items() if k == p or k.startswith(p + "/")}
+        out.append(("CERTIFIED MATCH" if ids_of([p]) == want else "CHANGED AFTER CERTIFICATE", p, des[n].get("id")))
+    return out
+
+
+def cmd_verify(eco: str, rev: str = None) -> int:
+    _parse_eco(eco)
+    root, common = _repo()
+    if rev:
+        full = _rev(root, rev)
+        recs, where = _copy_at(root, full, eco), f"commit {full[:12]}"
+
+        def ids_of(paths):
+            return _ids_at(root, full, paths)
+    else:
+        recs, where = _open_ledger(root, common, eco)[1], "作業ツリー"
+
+        def ids_of(paths):
+            return _ids(root, paths)
+    lines = _verify(recs, ids_of) if recs else []
+    if not lines:   # 「どの path も一致」は、path が 1 つも無いときにも真になる — 合格にしない
+        print(f"NO LEDGER {eco} — {where}: 台帳(commit では写し)が無いか、指定が 1 つも無い")
+        print(f"NOT VERIFIED {eco} — {where}")
+        return 1
+    for verdict, p, iid in lines:
+        print(f"{verdict} {p}({iid})")
+    ok = all(v == "CERTIFIED MATCH" for v, _, _ in lines)
+    print(("VERIFIED" if ok else "NOT VERIFIED") + f" {eco} — {where}")
+    return 0 if ok else 1
+
+
+def _is_full_path(v) -> bool:
+    return isinstance(v, str) and bool(os.path.isabs(v) or re.match(r"^[A-Za-z]:", v) or v.startswith(("/", "\\")))
+
+
+def cmd_export(eco: str) -> int:
+    _parse_eco(eco)
+    root, common = _repo()
+    ledger, _ = _open_ledger(root, common, eco)   # 写しが台帳の先頭でなければ、ここで COPY_MISMATCH
+    if not ledger.is_file():
+        raise Refusal(f"NO_LEDGER: {eco} の台帳が無い")
+    raw = ledger.read_bytes().replace(b"\r\n", b"\n")
+    recs = _parse_ledger(raw, "台帳")
+    copy = root / _copy_rel(eco)
+    try:
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_bytes(raw)
+    except OSError as e:
+        raise Unmeasurable(f"COPY_UNWRITABLE: 写しを書けない({e.__class__.__name__}): {_copy_rel(eco)}")
+    tails = sum(1 for r in recs if str(r.get("output_tail") or "").strip())
+    full = sum(1 for r in recs if _is_full_path(r.get("order")))
+    print(f"EXPORTED {_copy_rel(eco)}({len(recs)} 行)")
+    print(f"commit の前に読むもの(写しはリポジトリの一部になる): 落ちた出力の末尾を持つ行 {tails}・order を絶対 path で持つ行 {full}")
+    return 0
+
+
+def cmd_count(target: str, rev: str = None) -> int:
+    """数える(何も書かない — 写しから台帳を始める決まりも通らない)。"""
+    root = full = None
+    if ECO_RE.match(target or ""):
+        eco = target
+        root, common = _repo()
+        if rev:
+            full = _rev(root, rev)
+            recs, src = _copy_at(root, full, eco), f"commit {full[:12]} の写し"
+        else:
+            ledger, copy = _ledger_path(common, eco), root / _copy_rel(eco)
+            f, src = (ledger, "台帳") if ledger.is_file() else ((copy, "作業ツリーの写し") if copy.is_file() else (None, "台帳"))
+            try:
+                recs = _parse_ledger(f.read_bytes(), src) if f else None
+            except OSError as e:
+                raise Unmeasurable(f"LEDGER_UNREADABLE: {src}が読めない({e.__class__.__name__})")
+    else:
+        try:
+            recs = _parse_ledger(Path(target).read_bytes(), "台帳のファイル")
+        except OSError as e:
+            raise Unmeasurable(f"LEDGER_UNREADABLE: 台帳のファイルが読めない({e.__class__.__name__}): {target}")
+        eco = next((str(r.get("eco")) for r in recs if r.get("eco")), Path(target).stem)
+        src = "ファイル"
+        if rev:
+            root, _ = _repo()
+            full = _rev(root, rev)
+    if recs is None:
+        print(f"NO LEDGER {eco} — {src}が無い")
+        return 0
+    des = _designations(recs)
+    results = {n: _closed(recs, n) for n in des}
+    print(f"COUNT {eco}({src})— 指示 {len(des)}・証明書 {sum(1 for v in results.values() if v == 'CERTIFIED')}"
+          f"・LIMIT {sum(1 for v in results.values() if v == 'LIMIT')}")
+    for n in sorted(des):
+        d = des[n]
+        quote = f"「{d.get('quotation')}」" if d.get("quotation") else ""
+        print(f"{d.get('id')} 理由 {d.get('reason')}{quote}・作業者 {d.get('worker')}・責任者 {d.get('responsible')}")
+        print(f"  指定 {d.get('time')} 場所 {d.get('place', '—')}")
+        live, after, closed = [], 0, False
+        for r in recs:
+            if r.get("n") != n:
+                continue
+            if r.get("event") == "run":
+                print(f"  run {r.get('k')} {r.get('time')} 場所 {r.get('place', '—')}")
+            elif r.get("event") == "request" and closed:
+                after += 1
+                print(f"  (閉じた後の依頼){r.get('time')} {r.get('answer')} by {r.get('by')}")
+            elif r.get("event") == "request":
+                live.append(r)
+                closed = r.get("answer") in ("CERTIFIED", "LIMIT")
+                asked = {True: "true", False: "false"}.get(r.get("asked"), "—")
+                print(f"  依頼 {r.get('number', '—')} {r.get('time')} {r.get('answer')} by {r.get('by')} asked {asked}"
+                      f" 場所 {r.get('place', '—')}")
+        print(f"  証明書か LIMIT の後の依頼: {after}")
+        times = [_parse_time(r.get("time")) for r in live]
+        if times:
+            print(f"  指定から最初の依頼まで: {int((times[0] - _parse_time(d.get('time'))).total_seconds())} 秒")
+        else:
+            print("  指定から最初の依頼まで: 依頼なし")
+        gaps = [int((b - a).total_seconds()) for a, b in zip(times, times[1:])]
+        print(f"  依頼の間の最長: {max(gaps)} 秒" if gaps else "  依頼の間の最長: —")
+        cert = [r for r in live if r.get("answer") == "CERTIFIED"]
+        print("  結果: " + (f"CERTIFIED({cert[-1].get('number')} 回目の依頼)" if cert
+                          else ("LIMIT" if results[n] == "LIMIT" else "開いている")))
+    last_cert = {}
+    for r in recs:
+        if r.get("event") == "request" and r.get("answer") == "CERTIFIED":
+            for k, v in (r.get("ids") or {}).items():
+                last_cert[k] = (v, r.get("id"))
+        elif r.get("event") == "designation":
+            for k, v in (r.get("ids") or {}).items():
+                if k in last_cert and last_cert[k][0] != v:
+                    print(f"CHANGED BETWEEN CERTIFICATE AND DESIGNATION {k}({last_cert[k][1]} の証明書の後・{r.get('id')} の指定の前)")
+    if rev:
+        print(f"commit {full[:12]}:")
+        for verdict, p, iid in _verify(recs, lambda paths: _ids_at(root, full, paths)):
+            print(f"  {verdict} {p}({iid})")
+        for n in sorted(des):
+            d = des[n]
+            if not _of(recs, "request", n) and _ids_at(root, full, d.get("deliverables") or []) != (d.get("ids") or {}):
+                print(f"  NOT ASKED {d.get('id')} — 依頼が 1 つも無いのに、成果物が指定のときと違う")
+    return 0
+
+
 # ---- selftest ----
 
 def _py() -> str:
@@ -925,8 +1137,9 @@ def _selftest() -> int:
         # 自己テストの指定・依頼・run は、場所 here で行う(普通のテスト用フォルダには、書き込みを拒むものが無い)。
         # `--` の後ろは作業者のコマンドなので、--place はその前に入れる
         a = list(args)
-        cut = a.index("--") if "--" in a else len(a)
-        a[cut:cut] = ["--place", place]
+        if a and a[0] in ("designate", "request", "run"):   # verify・export・count は --place を取らない
+            cut = a.index("--") if "--" in a else len(a)
+            a[cut:cut] = ["--place", place]
         return subprocess.run([sys.executable, tool, *a], cwd=str(d), env=env, **_RUN_KW)
 
     def git(d, *args):
@@ -1300,6 +1513,171 @@ def _selftest() -> int:
         arm("RN18 known-bad: 子を残して終わる作業者", False, p, 0, "CERTIFIED", size(d / "hb.log") > 0,
             "残された子が書いていない(生きていなかった)")
 
+        # --- run の拒否のうち、腕が無かったもの(指示書 9.36 の RN19〜RN22)---
+        d = ready("ri", _block("ECO-1/1", check="check.py && echo ok"))
+        not_started.n = len(recs(d))
+        not_started("RN19 known-bad: 場所の外へ出る確認での run", d, wrun(d, "pass", place=writable),
+                    ("[refused]", "COMMAND_ESCAPES_PLACE"))
+        d = ready("rj")
+        not_started.n = len(recs(d))
+        not_started("RN20 known-bad: 3 つの形の外の場所での run", d, wrun(d, "pass", place="nowhere"), ("[refused]", "PLACE_UNKNOWN"))
+        not_started("RN21 known-bad: コマンドが走らない場所での run", d, wrun(d, "pass", place=dead), ("[refused]", "PLACE_UNAVAILABLE"))
+        not_started("RN22 known-bad: 読めないブリーフ", d, wrun(d, "pass", brief=t / "no-such-brief.md"), ("[input]", "BRIEF_UNREADABLE"))
+
+        # --- verify・export・count(指示書 9.36 の VF1〜VF10・EX1〜EX5・CT1〜CT11)---
+        def commit(d):
+            # 試し用リポジトリだけの、使い捨ての名前と署名なし(CI には git の名前が無い — ECO-020)
+            git(d, "add", "-A")
+            p = git(d, "-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid", "-c", "commit.gpgsign=false",
+                    "commit", "-q", "-m", "selftest")
+            if p.returncode != 0:
+                raise RuntimeError("git commit failed: " + (p.stdout + p.stderr)[-200:])
+            return git(d, "rev-parse", "HEAD").stdout.strip()
+
+        def lbytes(d):
+            return ledger(d).read_bytes() if ledger(d).exists() else None
+
+        def copy_of(d):
+            return d / "bomdd" / "certs" / "ECO-1.jsonl"
+
+        two = (_block("ECO-1/1"), _block("ECO-1/2", reason="choice", quote="「2 だけ直して」", check="check2.py", files="check2.py"))
+
+        d = certified(t, "va")
+        arm("VF1 known-good: 証明書の後の verify", True, run(d, "verify", "ECO-1"), 0, ("CERTIFIED MATCH out.txt", "VERIFIED ECO-1"))
+        out(d, "changed")
+        arm("VF2 known-bad: 証明書の後に成果物を変えた", False, run(d, "verify", "ECO-1"), 1,
+            ("CHANGED AFTER CERTIFICATE out.txt", "NOT VERIFIED"))
+
+        d = repo(t, "vb")
+        arm("VF4 known-bad: 指定が 1 つも無い verify", False, run(d, "verify", "ECO-1"), 1, ("NO LEDGER", "NOT VERIFIED"),
+            not ledger(d).exists(), "台帳ができた")
+        run(d, "designate", "order.md", "ECO-1/1")
+        arm("VF3 known-bad: 指定だけで証明書が無い", False, run(d, "verify", "ECO-1"), 1, ("NO CERTIFICATE out.txt", "NOT VERIFIED"))
+
+        a = certified(t, "vc")
+        d = repo(t, "vd")
+        (d / "out.txt").write_text("done\n\n", encoding="utf-8", newline="\n")   # 確認は通る内容で、id は違う
+        ledger(d).parent.mkdir(parents=True)
+        shutil.copyfile(ledger(a), ledger(d))
+        arm("VF5 known-bad: 別の木の台帳を置いた", False, run(d, "verify", "ECO-1"), 1, ("CHANGED AFTER CERTIFICATE out.txt", "NOT VERIFIED"))
+
+        d = certified(t, "ve")
+        p = run(d, "export", "ECO-1")
+        arm("EX1 known-good: 証明書の後の export", True, p, 0, ("EXPORTED bomdd/certs/ECO-1.jsonl", "落ちた出力の末尾を持つ行 0"),
+            copy_of(d).is_file() and copy_of(d).read_bytes() == lbytes(d), "写しが台帳と違う")
+        good = commit(d)
+        before = lbytes(d)
+        p = run(d, "verify", "ECO-1", "--commit", good)
+        arm("VF6 known-good: 証明された木と写しの commit への verify --commit", True, p, 0, ("CERTIFIED MATCH out.txt", "VERIFIED ECO-1"),
+            lbytes(d) == before, "台帳が変わった")
+        p = run(d, "count", "ECO-1", "--commit", good)
+        arm("CT5 known-good: 証明された木の commit を数える", True, p, 0, ("COUNT ECO-1", "CERTIFIED MATCH out.txt"),
+            "CHANGED" not in p.stdout and "NOT ASKED" not in p.stdout, "変わった・依頼なしと報告された")
+        out(d, "changed")
+        other = commit(d)
+        out(d, "done")
+        p = run(d, "verify", "ECO-1", "--commit", other)
+        arm("VF7 known-bad: 成果物が違う commit への verify --commit(作業ツリーは証明のまま)", False, p, 1,
+            ("CHANGED AFTER CERTIFICATE out.txt", "NOT VERIFIED"), run(d, "verify", "ECO-1").returncode == 0,
+            "作業ツリーの verify が通らない")
+        arm("CT4 known-bad: 成果物が違う commit を数える", False, run(d, "count", "ECO-1", "--commit", other), 0,
+            ("COUNT ECO-1", "CHANGED AFTER CERTIFICATE out.txt"))
+        arm("VF10 known-bad: 無い revision", False, run(d, "verify", "ECO-1", "--commit", "no-such-revision"), 2,
+            ("[input]", "BAD_REVISION"))
+        run(d, "request", "order.md", "ECO-1/1")   # 台帳に 1 行増える(ALREADY CERTIFIED)
+        p = run(d, "export", "ECO-1")
+        arm("EX4 known-good: 行が増えた後の、もう一度の export", True, p, 0, "EXPORTED bomdd/certs/ECO-1.jsonl",
+            len(recs(d)) == 3 and copy_of(d).read_bytes() == lbytes(d), "写しが台帳と違う")
+
+        d = certified(t, "vf")
+        arm("VF8 known-bad: 写しの無い commit への verify --commit", False, run(d, "verify", "ECO-1", "--commit", commit(d)), 1,
+            ("NO LEDGER", "NOT VERIFIED"))
+
+        d = certified(t, "vg")
+        order(d, *two)
+        run(d, "designate", "order.md", "ECO-1/2")
+        arm("VF9 known-bad: 同じ path を名指す後の指示が、指定だけで証明書が無い", False, run(d, "verify", "ECO-1"), 1,
+            ("NO CERTIFICATE out.txt(ECO-1/2)", "NOT VERIFIED"))
+
+        d = repo(t, "xa")
+        arm("EX2 known-bad: 台帳の無い export", False, run(d, "export", "ECO-1"), 2, ("[refused]", "NO_LEDGER"),
+            not copy_of(d).exists(), "写しができた")
+
+        d = certified(t, "xb")
+        copy_of(d).parent.mkdir(parents=True)
+        copy_of(d).write_text('{"event": "designation", "id": "ECO-1/1", "other": true}\n', encoding="utf-8", newline="\n")
+        before = copy_of(d).read_bytes()
+        arm("EX3 known-bad: 写しが台帳の先頭でない export", False, run(d, "export", "ECO-1"), 2, "COPY_MISMATCH",
+            copy_of(d).read_bytes() == before, "写しが変わった")
+
+        d = repo(t, "xc")
+        full = str(d / "order.md")
+        run(d, "designate", full, "ECO-1/1")
+        out(d, "wrong")
+        run(d, "request", full, "ECO-1/1")
+        arm("EX5 known-bad: 落ちた出力と、絶対 path の order を持つ台帳の export", False, run(d, "export", "ECO-1"), 0,
+            ("落ちた出力の末尾を持つ行 1", "order を絶対 path で持つ行 1"))
+
+        d = ready("ca")
+        run(d, "request", "order.md", "ECO-1/1")   # NOT YET(何も変えていない)
+        wrun(d, "pass")                            # 証明書(2 回目の依頼・by run)
+        run(d, "request", "order.md", "ECO-1/1")   # ALREADY CERTIFIED
+        order(d, *two)
+        run(d, "designate", "order.md", "ECO-1/2")
+        rows = recs(d)
+        shape = [x.get("event") for x in rows] == ["designation", "request", "run", "request", "request", "designation"]
+        for x, sec in zip(rows, (0, 120, 130, 420, 430, 500)):   # 時刻は試し用の台帳に置く(壁の時計で測らない)
+            x["time"] = (datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=sec)).strftime(TIME_FMT)
+        if shape:
+            rows[3]["place"] = "codex-workspace"
+        ledger(d).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8", newline="\n")
+        before = lbytes(d)
+        p = run(d, "count", "ECO-1")
+        arm("CT1 known-good: 直接の NOT YET・run の証明書・証明書の後の依頼・2 つ目の指示を数える", True, p, 0,
+            ("COUNT ECO-1", "理由 first", "理由 choice「2 だけ直して」", "NOT YET by direct", "CERTIFIED by run asked true 場所 codex-workspace",
+             "場所 here", "run 1 ", "証明書か LIMIT の後の依頼: 1", "指定から最初の依頼まで: 120 秒", "依頼の間の最長: 300 秒",
+             "結果: CERTIFIED(2 回目の依頼)"),
+            shape and lbytes(d) == before, "台帳の形が想定と違うか、台帳が変わった")
+        arms[1] += 1
+        if not ("ECO-1/2 理由 choice" in p.stdout and "結果: 開いている" in p.stdout and "CHANGED BETWEEN" not in p.stdout):
+            bad.append("CT3 known-good: 2 つ目の指示が出ていないか、証明書と指定のあいだの変更が報告された")
+
+        d = certified(t, "cb")
+        out(d, "edited")
+        order(d, *two)
+        run(d, "designate", "order.md", "ECO-1/2")
+        arm("CT2 known-bad: 証明書と次の指定のあいだの編集", False, run(d, "count", "ECO-1"), 0,
+            ("COUNT ECO-1", "CHANGED BETWEEN CERTIFICATE AND DESIGNATION out.txt"))
+
+        d = repo(t, "cc")
+        run(d, "designate", "order.md", "ECO-1/1")
+        run(d, "export", "ECO-1")
+        out(d, "done")
+        arm("CT6 known-bad: 依頼なしで成果物が変わった commit", False, run(d, "count", "ECO-1", "--commit", commit(d)), 0,
+            ("COUNT ECO-1", "NOT ASKED ECO-1/1", "指定から最初の依頼まで: 依頼なし"))
+
+        d = repo(t, "cd")
+        arm("CT7 known-bad: 台帳の無い ECO を数える", False, run(d, "count", "ECO-1"), 0, "NO LEDGER ECO-1",
+            not ledger(d).exists(), "台帳ができた")
+
+        d = repo(t, "ce", _block("ECO-1/1", limit=(1, 60)))
+        run(d, "designate", "order.md", "ECO-1/1")
+        run(d, "request", "order.md", "ECO-1/1")
+        arm("CT8 known-bad: 上限で終わった指示", False, run(d, "count", "ECO-1"), 0, ("COUNT ECO-1", "LIMIT 1", "結果: LIMIT"))
+
+        (t / "garbage.jsonl").write_text("{not json\n", encoding="utf-8", newline="\n")
+        arm("CT9 known-bad: 台帳でないファイル", False, run(d, "count", str(t / "garbage.jsonl")), 2, ("[input]", "LEDGER_UNREADABLE"))
+
+        arm("CT10 known-bad: 依頼の行なしで終わった作業者の run", False, run(t / "rf-noline", "count", "ECO-1"), 0,
+            ("COUNT ECO-1", "by run asked false"))
+
+        d = certified(t, "cf")
+        copy_of(d).parent.mkdir(parents=True)
+        shutil.copyfile(ledger(d), copy_of(d))
+        ledger(d).unlink()
+        arm("CT11 known-good: 作業ツリーの写しだけがある — 写しから数え、台帳を作らない", True, run(d, "count", "ECO-1"), 0,
+            ("COUNT ECO-1(作業ツリーの写し)", "結果: CERTIFIED(1 回目の依頼)"), not ledger(d).exists(), "台帳ができた")
+
     # R9: 想定外の例外は exit 1(NOT YET)にならない
     def boom(*_a, **_k):
         raise RuntimeError("selftest: unexpected")
@@ -1326,8 +1704,8 @@ def _selftest() -> int:
     if bad:
         print("selftest FAIL(計器を先に疑う): " + " / ".join(bad))
         return 1
-    print(f"selftest PASS({sum(arms)} 腕: known-bad {arms[0]}・known-good {arms[1]} — designate・request・run・検査の場所の拒否。"
-          "作業者は代役のスクリプト。台帳に書けない場所の腕は無い(--place-check で測る)。verify・export・count はまだ無い)")
+    print(f"selftest PASS({sum(arms)} 腕: known-bad {arms[0]}・known-good {arms[1]} — designate・request・run・verify・export・count・"
+          "検査の場所の拒否。作業者は代役のスクリプト。台帳に書けない場所の腕は無い(--place-check で測る))")
     return 0
 
 
@@ -1429,17 +1807,31 @@ def main():
     s.add_argument("--brief", required=True, help="作業者に渡すブリーフのファイル(designate が出す 3 行を含む)。作業者の標準入力になる")
     s.add_argument("--last-message", required=True, help="作業者が最終応答を書くファイル(起動の前には無いこと)")
     s.add_argument("--place", default=DEFAULT_PLACE, help="ビルドと完了の確認を起動する場所")
+    s = sub.add_parser("verify")
+    s.add_argument("eco", help="<ECO-id>")
+    s.add_argument("--commit", metavar="REV", help="作業ツリーと台帳の代わりに、その commit の中身と写しを読む(何も書かない)")
+    s = sub.add_parser("export")
+    s.add_argument("eco", help="<ECO-id>")
+    s = sub.add_parser("count")
+    s.add_argument("target", help="<ECO-id> か、台帳(写し)のファイル")
+    s.add_argument("--commit", metavar="REV", help="その commit について verify が言うことと、依頼なしの変更も出す")
     argv = sys.argv[1:]
     cut = argv.index("--") if "--" in argv else len(argv)   # `--` の後ろは作業者のコマンド(run だけが使う)
     argv, worker = argv[:cut], argv[cut + 1:]
     args = ap.parse_args(argv)
     if not args.cmd and not args.place_check:
-        ap.error("designate・request・run・--selftest・--place-check のどれかを指定する")
+        ap.error("designate・request・run・verify・export・count・--selftest・--place-check のどれかを指定する")
     try:
         if args.place_check:
             sys.exit(_place_check(args.place_check))
         if args.cmd == "run":
             sys.exit(cmd_run(args.order, args.iid, args.brief, args.last_message, worker, args.place))
+        if args.cmd == "verify":
+            sys.exit(cmd_verify(args.eco, args.commit))
+        if args.cmd == "export":
+            sys.exit(cmd_export(args.eco))
+        if args.cmd == "count":
+            sys.exit(cmd_count(args.target, args.commit))
         sys.exit(cmd_designate(args.order, args.iid, args.place) if args.cmd == "designate"
                  else cmd_request(args.order, args.iid, args.place))
     except Refusal as e:
