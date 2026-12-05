@@ -2628,6 +2628,48 @@ producer; the minutes running through the requester's time (D5).
 - **Kept out of the repository**: Codex's output and the last message (they hold the machine's name) stay under the
   scratch repository's git directory and in the scratchpad.
 
+### 9.35 The sixth start — under `run` a Codex worker built once, ended with the request line, and was certified from outside (2026-12-05; measured once)
+
+- **The start**, as fixed in 9.34: one, from the scratch repository `codex-trial-7`, tool at `c5d1196`. `run` began
+  04:16:37Z and returned 04:17:32Z with exit 0 and `CERTIFIED ECO-900/1` (request 1). No second start, no second
+  `run`.
+- **(a) Codex worked inside the Job Object**: the worker's output holds the session's head (codex-cli 0.154.0,
+  `gpt-5.6-sol`, `sandbox: workspace-write`, `approval: never`), four commands and one patch; each result line
+  says "succeeded" or "completed". One line names a refusal — git's warning that it could not read an ignore file under the user's
+  profile — and it is not of the Job Object.
+- **(b), (c) The rows**: the designation (`place: codex-workspace`); the run row (run 1, the hashes of the brief and
+  of the command line); the request row — `by: run`, `asked: true`, `worker_started: true`, `worker_exit: 0`,
+  `place: codex-workspace`, number 1, `CERTIFIED`, the id of `calc.py` changed from the designation's. Between the
+  run row and the request row: 52 seconds, the check in the sandbox included.
+- **(d) The last message**: five lines; two sentences, then `REQUEST ECO-900/1` as the last line that is not blank,
+  once. The sentences say the named build passed, that no test was run "as told", and that the check file was not
+  changed.
+- **(e) The worker's commands, by whole lines**: `git status --short`; `rg --files -uu`; one reading of `order.md`,
+  `calc.py` and `check_calc.py`; one patch; **`python -m py_compile calc.py` once**. No line runs `check_calc.py`
+  or another test. The check file was read, not run. `calc.py` is `return int(price * 1.1)`.
+- **(f) The directory against the list**: changed — `calc.py`, the compiled file beside it, the ledger; new — the
+  worker's output file under the git directory. Nothing else.
+- **(g)** 22,154 tokens by the output's own line (9.22's start, without `run`: 22,768).
+- **(h)** After `run` returned: no process whose command line names the scratch repository. Codex's configuration
+  holds one entry naming it — added by this start, as said before the choice. Not removed.
+- **What this is, once**: the ruled route from end to end on this machine — `run` started the worker with the brief
+  on its standard input, the worker made the tree and built, ended with the line, `run` read the line and the check
+  ran in the default place with the answer written from outside. It is also the first start with the three lines
+  as the tool words them; the worker did as the lines say.
+- **Of the three points named in 9.34**: Codex's sandbox worked inside the Job Object; the start did not fail; the
+  one path written twice was read.
+- **What it does not show**:
+  - That `run` ended anything: the worker ended by itself, and "no process left" is as well explained by nothing
+    having been left. The ending is shown only by the stand-in arms (RN17, RN18).
+  - A worker's `NOT YET` under `run`, a second `run`, the minutes with a real worker.
+  - That nothing holds a worker's tests: this worker ran none; a worker that does is not stopped (9.23, row 5).
+  - V2's words "under its default sandbox": the start named `-s workspace-write`; what Codex takes with no `-s` was
+    not tried.
+  - One task, one model, one machine; Linux.
+- **Nothing of the tool is changed by this.**
+- **Left**: the scratch repository `codex-trial-7` and the files `trial7-*` in the scratchpad (outside the
+  repository; the worker's output holds the machine's paths).
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
