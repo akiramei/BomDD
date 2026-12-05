@@ -2278,6 +2278,14 @@ producer; the minutes running through the requester's time (D5).
   was tried; whether a process can leave the sandbox; a real build of a compiled product (how long its start takes
   there, whether its tools run under the lower rights); the unreadable error text of 9.25, which did not come up
   because nothing failed.
+- **A limit in the other direction, not written at first** (added after the first writing): the scratch repository
+  lies under the system's temporary directory, and by Codex's page the profile lets the temporary directories be
+  written as well as the workspace roots. That (p2) and (p3) could write is explained as well by "it lies under the
+  temporary directory" as by "the working directory is a workspace root". **Whether a repository outside the
+  temporary directory gives the same result is not seen** — and a product's repository lies outside it. One thing
+  speaks for the root: under the temporary directory the git directory was refused all the same, which fits the rule
+  that keeps a root's `.git` read-only. That is an inference and not a measurement. The tool's own selftest runs in
+  the temporary directory too; unless the amended acceptance has one arm outside it, this point is never tried.
 - **Nothing is changed by this**: 9.23, the tool and the kit's text stand as they were. Whether this becomes the
   place of D6 is for the user to say after the measurement, as B1 had it.
 - **Left**: the scratch repository `codex-trial-6` (with the build's and the probes' files) and the outputs, in the
