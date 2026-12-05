@@ -12,10 +12,10 @@ description: golden 合格後の ECO クローズ。クローズ 3 点セット(
 
 - fix コミット済みで register が「golden 待ち」であること。
 - 周で回す変更(change-management.md §3.5)は、/eco-turn の受入の条件 A1〜A4 が成り立ち、`loop-count.py --check` が exit 0 であること。その出力をクローズ節に入れる。
-- R9 で製造した ECO(是正の commit に `bomdd/certs/ECO-NNN.jsonl` がある)は、次の 2 つを走らせ、出力をクローズ節に入れる(change-management.md R9。どちらも何も書かない):
-  `python {{METHOD}}/method/tools/work-certificate.py verify ECO-NNN --commit <是正の commit>`(成果物が証明書のときのままか — exit 1 なら、何が変わったかを完了報告に書く)、
+- 是正の commit が保護パス(`src/`・`test/`)を変えた ECO は、その commit に台帳の写し `bomdd/certs/ECO-NNN.jsonl` が在っても無くても、次の 2 つを走らせ、出力をクローズ節に入れる(change-management.md R9。どちらも何も書かない):
+  `python {{METHOD}}/method/tools/work-certificate.py verify ECO-NNN --commit <是正の commit>`(成果物が証明書のときのままか — `CHANGED AFTER CERTIFICATE`・`NO CERTIFICATE` が出たら、どの成果物かを完了報告に書く)、
   `python {{METHOD}}/method/tools/work-certificate.py count ECO-NNN --commit <是正の commit>`(指示ごとの理由と引用・依頼の回数と答え。`NOT ASKED`= 依頼なしで変わった成果物)。
-  保護パスを変えたのに写しが無い ECO は `NO LEDGER` と出る — R9 を使っていない理由(実施記録)を完了報告に再掲する。この 2 つは測るだけで、赤でもこのスキルは止まらない。
+  写しが無い commit では、どちらも `NO LEDGER` と出る(`verify` は exit 1)— その出力と、R9 を使っていない理由(実施記録。書かれていなければ「記録なし」)を完了報告に書く。この 2 つは測るだけで、赤でもこのスキルは止まらない。
 - **golden 不合格(所見あり)の場合はこのスキルを使わない**(既知の欠陥〔R4・R8〕のうち、人が名前を挙げて受け入れたものは所見に数えない。名前を挙げなかったものは受け入れていない — 名前が 1 つも挙がらない、または一部だけ挙がったときは、eco-fix の停止点の問い直しの記録を見る。
   問い直し済みなら名前の挙がらないものは GF-*、未実施なら eco-fix の停止点のとおり一度だけ問い直す): 所見を GF-* として ECO 本文へ
   記録し、/eco-fix(同一欠陥)か /eco-file(別欠陥の分離起票 — R3)へ。

@@ -1,0 +1,6 @@
+HOLDS A1 — the item opens at .claude/skills/eco-accept/SKILL.md:15; 保護パス there, 在っても無くても there
+HOLDS A2 — 2 commands taken from the item and run on a commit with no copy: count exit 0 NO LEDGER, verify exit 1 NO LEDGER; the item names NO LEDGER
+HOLDS B1 — the item 範囲と限界 opens at bomdd/change-management.md:139; the requester's own time after a certificate has no limit: bomdd/change-management.md:144
+HOLDS C1 — step 5: the line that holds `exit 1` is .claude/skills/eco-fix/SKILL.md:99 and says 実施記録に書く; no line tells the session not to commit
+HOLDS C2 — step 5 names `work-certificate.py verify ECO-NNN`: .claude/skills/eco-fix/SKILL.md:98
+v2_kit: A1, A2, B1, C1, C2 hold

@@ -3373,6 +3373,50 @@ tree's `main` is at `3f8faf9`.
   — nobody but the producer will have read it; C11 (the three files are the kit's; `--quick` does not run it); a
   product's hooks; products that exist get the text only by their own ECO.
 
+### 9.45 Piece 8 — the three corrections: asked once, passed; what the pass shows and what it does not (2026-12-05)
+
+**The request — one of three.** After the build (exit 0): `v2_kit.py` exit 0 — A1, A2, B1, C1, C2 hold; `v1_kit.py`,
+unchanged, exit 0 — K1-K6 hold; `self-conformance.py --quick` exit 0 (C11 not run; no witness). About 3 minutes after
+9.44's commit (`216153e`). Both check files are as that commit has them (diff 0). Stopped there; no deliverable was
+changed after it. Kept: `v2-kit-output.txt`.
+
+**The text, by file** (ids of the content; all LF):
+- `/eco-accept` `4936994` — the item opens 「是正の commit が保護パス(`src/`・`test/`)を変えた ECO は、その commit に台帳の写し …
+  が在っても無くても」; `verify`'s line names `CHANGED AFTER CERTIFICATE` and `NO CERTIFICATE` where it said "exit 1";
+  the closing line says that with no copy both print `NO LEDGER` (`verify` exits 1) and that this output goes into the
+  completion report, with the reason R9 was not used — or 「記録なし」 where the record holds none.
+- `change-management.md` `8f7d9ae` — in R9's range and limits, one line: the requester's own time after a certificate
+  (reviews, probes, records) has no limit; nothing stops it and nothing measures it.
+- `/eco-fix` `fbc7bf8` — step 5, after `verify`'s exit 1: the output is written in the record; it only measures and the
+  commit is not stopped. The words "do not commit" and "to the report of step 3.7" are gone.
+
+**What the producer wrote here that the design does not say — said, not hidden.**
+- (a)'s trigger (declared in 9.44), and **「書かれていなければ「記録なし」」** — not declared there. Without it the item
+  asked a session that wrote the code itself to repeat a reason it never recorded.
+- (c)'s 「測るだけで、commit は止まらない」 is row 8 of 9.3 in the kit's words.
+
+**What reads differently in the kit now.**
+- `/eco-accept` runs the two commands for **every** ECO whose fix commit changed the protected paths. In a product
+  that does not use R9 (no factory `run` can start — (d), left as it is) every such acceptance prints `NO LEDGER`
+  and carries the reason in its completion report.
+- After `verify` exits 1 at the fix commit, nothing in the kit holds the commit back; the output is in the record and
+  comes again at the acceptance.
+
+**What the pass does not show.**
+- **That the text is right, or that a session follows it.** Nobody but the producer has read it. A1, B1 and C1 read
+  for words the producer chose; A2 shows that the tool says, on a commit with no copy, what the item says.
+- **That the count reaches the user.** The item puts the output in the closing section and the completion report; no
+  check reads a report.
+- Whether a fix commit "changed the protected paths" is the session's reading of the diff.
+- C11 was not run (five files of the kit are changed since `origin/main`; three of them again here). The full run
+  before a push decides.
+
+**Owed, each on the user's word** — unchanged from 9.43: the playbook sentence; the tracked item of V6 and the
+rewording of EXP-20261204-06; the fresh-context review and the calibrate receipt; V1-V6; the missing arms of 9.37,
+the hole of 9.33, the wait of 9.36, the text of 9.25.
+
+**Not pushed.** The branch `push-3f8faf9` holds five commits beyond `origin/main` with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

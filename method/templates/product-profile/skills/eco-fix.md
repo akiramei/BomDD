@@ -96,7 +96,7 @@ description: 起票済み ECO の是正実施。プローブ先行(是正前不�
    手順 1.5 で指定した是正では、commit の前に次の 2 つを走らせ、出力を実施記録に書く(R9):
    `python {{METHOD}}/method/tools/work-certificate.py export ECO-NNN`(台帳の写し `bomdd/certs/ECO-NNN.jsonl` — この commit に入れる。出た数を読む)、
    `python {{METHOD}}/method/tools/work-certificate.py verify ECO-NNN`(成果物が証明書のときのままか。`CHANGED AFTER CERTIFICATE`・`NO CERTIFICATE` が
-   出たら exit 1 — commit せず、何が変わったかを手順 3.7 の報告に出す)。
+   出たら exit 1 — その出力も実施記録に書く。測るだけで、commit は止まらない)。
 
 ## 停止点(human gate② = golden)
 
