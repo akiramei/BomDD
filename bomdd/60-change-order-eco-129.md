@@ -3115,6 +3115,114 @@ producer; the minutes running through the requester's time (D5).
   tracked item of V6; one fresh-context review and a calibrate receipt; the full self-conformance, push and CI;
   the missing arms of 9.37; the hole of 9.33; the Linux wait of 9.36; the unreadable error text of 9.25.
 
+### 9.42 The push of `3f8faf9` and its CI; and piece 7 — the kit's text (P6), with the completion condition fixed before the text (2026-12-05)
+
+**The full run, the push and CI — as far as each was seen.**
+- The user's words: 「**選択肢1で進めてください。** 片6の完了は維持し、C11を含む全件検査を手元で1回走らせてください。」, then
+  「push する」.
+- **The first full run did not qualify the push.** At `3f8faf9`, in the main work tree: exit 0, 17 min 59 s, no
+  failure. Its witness was of the tree `8da95d0` — the work tree with 436 untracked files under
+  `bomdd/reports/count-survey-20261110/` — and the tree to be pushed is `909b2a0`. The pre-push hook refused the
+  push (ECO-046), as it is made to. The producer had run the 18 minutes without reading `git status` first.
+- **Asked what did not need asking.** A message that held only pasted text said the approval of what becomes public
+  was put on hold; the producer took it as the user's and asked the user to rule on it. The user: 「今までこのようなことを
+  聞かれていません。今回は何故聞かれるのですか？」, and that the hold was another person's proposal — 「私の裁定なしで優れた方を選択可能なら
+  それで構いません」. Counted then: content of the same kinds is already public at `origin/main` (lines with `ECO-VT-`
+  5,230; lines quoting the user about 240; lines naming a Codex model 245); in the lines to be added, no key,
+  password, name, mail address, machine path, SID or machine name. The producer chose to publish as it is.
+- **The second full run, in a clean linked work tree** (`.claude/worktrees/push-3f8faf9`, branch `push-3f8faf9`, no
+  untracked file; the way of ECO-054): exit 0, 18 min 20 s, no failure; its witness `909b2a0` is the tree of
+  `3f8faf9`. Pushed from that work tree under the named branch: `22632a4..3f8faf9`, exit 0.
+- **CI** (run 47502437861, read by the full SHA): `fast (ubuntu-latest)`, `fast (windows-latest)` and `dotnet` —
+  success. `[C20c] PASS … 90 腕` is in the log of both systems, once each: the tool's selftest, the clock-reading
+  arms included, ran on CI's machines for the first time. **CI saw the head `3f8faf9` only**; the 54 commits before
+  it were not run one by one.
+- V5's "C20c shows in the full self-conformance": seen (twice here, twice in CI).
+- **Where the work goes on**: in that linked work tree, on the branch `push-3f8faf9`. The main work tree's `main`
+  stays at `3f8faf9` until it is moved forward. The user was given commands to remove the work tree and the branch;
+  they are told not to use them yet.
+
+**Piece 7 — the kit's text.**
+- **The user's word**: 「1: P6 へ進む」, to the question what comes after the push. On the screen with it: this is the
+  part that brings the route to a product; first whether `bomdd-init` carries the tool is read; the completion
+  condition is recorded before the text.
+- **Read first**: `bomdd-init.py` copies the whole of `method/` into the product's `bomdd-kit/` (`install_kit`), so
+  the tool reaches a product as `bomdd-kit/method/tools/work-certificate.py`; `factory-delegate` is among the skills
+  it installs. No check of `self-conformance.py` compares this repository's copy of that skill with the kit's. The
+  product's validator names no rule for `bomdd/certs/` (read; a fix commit that holds the copy is not measured).
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand.
+
+      ## 責任者と完了条件 — ECO-129/7
+      - 発行の理由: choice
+      - 理由の引用: 「1: P6 へ進む」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/templates/product-profile/change-management.md, method/templates/product-profile/skills/eco-fix.md, method/templates/product-profile/skills/factory-delegate.md, method/templates/product-profile/skills/eco-accept.md, method/templates/product-profile/skills/eco-turn.md, .claude/skills/factory-delegate/SKILL.md, method/tools/work-certificate.py, bomdd/reports/eco-129-work-certificate/v1_kit.py
+      - ビルド: `python -m py_compile bomdd/reports/eco-129-work-certificate/v1_kit.py method/tools/work-certificate.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/v1_kit.py . <new scratch dir>`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル:
+      - 作業の上限: 報告 4 回, 120 分
+
+- **What the text is written from**: the tool as it is built — its header and `--help` — and not 9.3 where the two
+  differ (9.23, 9.26, 9.29 and what the pieces decided in the code). So: the worker gets the three lines `designate`
+  prints, builds, and ends with `REQUEST <id>`; it does not call the tool and is not asked for tests, the oracle or
+  the validator; the session is not the worker (A2); `run` takes `--brief` and `--last-message`; `NOT YET` goes back
+  to the requester and a further `run` is the next request under the same limit; the place of the check is named
+  per call.
+- **Where it goes** (P6 of 9.3, as amended):
+  - `change-management.md`: **R9**, marked candidate, with its range and limits inside the rule — it is a rule with
+    a measure and not a stop (`count --commit`); a product with no factory that `run` can start as a command has no
+    worker this design can start (not designed; no other procedure is made); seen once, with Codex on its direct
+    path, on Windows, on a small task. Each sentence of R9 names the command of the tool that stops or measures it.
+    Telling the user the conditions is a notice, not a gate: the kinds of gate stay two. R8 gains the sentence of
+    P5 and its closing sentence the exception; R4 gains the clause; §4 the place of the ledger's copy.
+  - `/eco-fix`: step 1 appends the block (its form is in the skill), runs `designate`, tells the user; step 2 goes
+    to a started worker; step 3 runs only what the completion check does not hold; after 3.6 the report of P5;
+    step 5 runs `export` and `verify` before the commit.
+  - `/factory-delegate` (the kit's and this repository's copy): the brief carries the three lines; the probe is
+    given and its files are not changed; the factory's own acceptance runs are no longer asked; on the direct path
+    the factory is started by `run`. **The companion path is not a command `run` can start and R9's route is not
+    claimed for it.** What is certified is not judged again.
+  - `/eco-accept`: `verify --commit` and `count` in the closing section. `/eco-turn`: R1〜R9.
+  - `work-certificate.py`: **the one closing line of its header**, which says the wiring and the kit's text are not
+    there yet. No code.
+- **The isolation of `/factory-delegate`** (it moves `bomdd-kit/`, where the tool is, out of the work tree while the
+  factory works): decided — **one arm with a stand-in worker measures that the tool, started from the place the kit
+  was moved to, with the product as the current directory, certifies.** The text then says so. That a check file
+  under a moved path makes the request `NOT YET` ("check altered") is said from reading the code and marked as not
+  measured.
+- **The completion check** (`v1_kit.py <BomDD root> <scratch dir>`, new; no Codex and no sandbox is started — every
+  call of the tool names `--place here`):
+  - **K1** `bomdd-init` scaffolds a scratch product (no GUI, no qualification run) and it holds the tool, the rule
+    file and the four skills.
+  - **K2** by file and line in the product: R9; the block's heading; the worker's lines; the limit; what follows a
+    certificate; R9 named in R8 and in R4; `bomdd/certs/` in §4; `designate`, `export` and `verify` in `/eco-fix`;
+    `run` and `REQUEST` in `/factory-delegate`; `verify` and `count` in `/eco-accept`; `R1〜R9` in `/eco-turn`.
+  - **K3** no `{{…}}` is left in those files.
+  - **K4** every subcommand and option written beside the tool's name in those files is in the tool's `--help`.
+  - **K5** the block as the product's `/eco-fix` shows it, its keys and heading taken as written and filled with
+    scratch values (a check that fails, a check file that is there, the id in the form the text teaches), is taken
+    by `designate` — exit 0 — and what is printed holds three lines for the worker, with the build and
+    `REQUEST <id>`.
+  - **K6** with `bomdd-kit/` moved out of the product, the tool started from where it was moved to runs a stand-in
+    worker and certifies; the kit is moved back whatever happens.
+  - Exit 0 all hold; 1 one does not (named); 2 cannot measure.
+  - **Its own known-bad, before the text is written**: on the kit as it is now — expected exit 1, K2 and K5 named
+    (no R9, no block in `/eco-fix`), K1 and K3 holding.
+- **What follows each result — fixed here**: an arm that does not hold because the text is missing or does not fit
+  the tool → the text is corrected and asked again (counted). **The tool refusing the block as the text teaches it
+  is corrected in the text, not in the tool.** A finding about the tool or about `bomdd-init` (the kit does not
+  carry the tool; the tool does not run from the moved place) → the work stops at that request and comes back;
+  neither is changed in this piece.
+- **Not in this piece**: the playbook sentence (shown to the user with what stops or measures it, at the
+  hand-back; not woven); the tracked item of V6 in `method/improvements.md`; `eco-file.md` and `40-work-order.md`
+  (the no-impact prediction has them outside the diff); the fresh-context review of V6.
+- **Declared before the work — what the pass will not show**: that the text is right — K1-K6 show that it is there,
+  that its block is taken and that its names fit the tool; the default place (`codex sandbox`) in a product; a real
+  factory in a product; a fix commit with the copy of the ledger under a product's hooks; products that exist get
+  this text only by their own ECO (the kit in a product is a frozen copy); ViewTube keeps its R10.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
