@@ -2829,6 +2829,97 @@ producer; the minutes running through the requester's time (D5).
   user before it is woven in; the tracked item of V6; one fresh-context review and a calibrate receipt; the full
   self-conformance, push and CI; the hole of 9.33; the Linux wait of 9.36; the unreadable error text of 9.25.
 
+### 9.38 Piece 5 — the instrument tightened: mutant copies and C20c, with the completion condition fixed before the code (2026-12-05)
+
+- **The user's word**: 「A: 計器を締める」, to the question what comes after piece 4 (9.37). On the screen with it:
+  copies of the tool broken in one place each are run to see whether the selftest turns red, and the selftest is
+  wired into the checks as C20c; before the start V4's mutants are rewritten for today's form, which is an amendment
+  of the acceptance, counted and told; the wiring makes the quick check about 66 seconds longer.
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand.
+
+      ## 責任者と完了条件 — ECO-129/5
+      - 発行の理由: choice
+      - 理由の引用: 「A: 計器を締める」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/tools/self-conformance.py, bomdd/reports/eco-129-work-certificate/mutants.py
+      - ビルド: `python -m py_compile method/tools/self-conformance.py bomdd/reports/eco-129-work-certificate/mutants.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/mutants.py . <scratch dir>`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: method/tools/work-certificate.py
+      - 作業の上限: 報告 6 回, 120 分
+
+  The completion check passes when the first command exits 0 and the second exits 0 with a `[C20c] PASS` line.
+  `work-certificate.py` is not changed in this piece.
+- **The acceptance, amended — one sentence of V4** (the last of its frozen text, "The instrument itself: …"). It
+  becomes: **"The instrument itself: each of the nine copies M1-M9 of 9.38, the tool with one line changed, turns
+  the selftest red at an arm named there for it; the unchanged tool passes."** The count of the change, 3 → 9:
+  - *kept as worded* (2): a second certificate for an instruction (M2); `first` taken for a second instruction (M3).
+  - *rewritten* (1): "a copy that trusts the worker's exit code" was written when the worker called the tool. Today
+    `run` records the worker's exit code and uses it for nothing; the answer comes from the check the tool runs.
+    The copy is now **one that certifies whatever the check's exit code is** (M1).
+  - *for the stops 9.37 named as having no mutant* (3): the probe of the place (M4); the command that leaves the
+    place (M5); the ending before the check (M6).
+  - *added now* (3): the request line read loosely (M7); `verify` that passes with nothing designated (M8); a
+    request taken after `LIMIT` (M9).
+- **The nine, fixed by line and by arm before the code.** Each changed line is found exactly once in the tool at
+  `1cf2a30` (counted, read-only; no copy was made). The list is closed: a tenth is told at the hand-back, not made.
+
+  | | the one line changed | arms, at least one of which must be red |
+  |---|---|---|
+  | M1 | `request`: the check's exit code is not read (`if code != 0` → `if False`, the check's) | B1 |
+  | M2 | `request`: the return of `ALREADY CERTIFIED` is taken out | R3, RN8 |
+  | M3 | `designate`: `FIRST_AGAIN` is taken out | D10 |
+  | M4 | the place: the probe's answer is not read (always "apart") | PL1, PL2, PL4, RN7 |
+  | M5 | the place: `COMMAND_ESCAPES_PLACE` is taken out | PL7, PL9, RN19 |
+  | M6 | `run` (Windows): what the worker left is ended only when the minutes ran out | RN18 |
+  | M7 | `run`: the request line is taken wherever it stands in the last message | RN14, RN15, RN16 |
+  | M8 | `verify`: the `NO LEDGER` return is taken out (no path → every path matches) | VF4, VF8 |
+  | M9 | `request`: the return of `LIMIT` for a closed instruction is taken out | R5, RN9 |
+
+- **How a copy is judged** (`mutants.py <BomDD root> <scratch dir>`; the copies and their raw output go to the
+  scratch folder, outside the repository): **red** — the copy's `--selftest` exits 1, its output has the
+  `selftest FAIL(` line, and that line names at least one of the arms in the table. Other arms that turn red are
+  printed and are not part of the judgment. The unchanged tool is run first as the control. One at a time, not in
+  parallel (RN17 and RN18 read the clock), each with a timeout. M6 is printed as skipped on a system other than
+  Windows.
+- **The three results, and what follows each — fixed here**:
+  - *Every copy red and the control green* → exit 0. With `[C20c] PASS` in the quick check, the piece is done.
+  - **A copy that stays green, or turns red only at arms other than its own → exit 1, and this is a finding, not a
+    fault to work on.** The work stops at that request; the copy is named to the user; **no arm is added and no
+    copy is changed** to make it red. What to do about it is the user's.
+  - *Cannot measure* → exit 2: a line not found exactly once, a copy that does not compile, a control that is red,
+    a timeout, an output that is neither a pass nor a `selftest FAIL(` line. Only this is a reason to correct
+    `mutants.py` and ask again; each such run counts as a request.
+- **C20c**: `work-certificate.py --selftest` is run by `c20_loop_instruments()` beside C20a and C20b, by the same
+  rule (exit 0, the PASS line, both counts above zero; the tool missing is FAIL). The line does not call the tool a
+  kit tool: whether `bomdd-init` carries it into a product is not yet looked at (V1).
+- **First step, before `self-conformance.py` is touched — Linux.** CI runs the full self-conformance on
+  `ubuntu-latest` and `windows-latest` (`.github/workflows/self-conformance.yml`), so C20c puts the tool's Linux
+  branch (`_group_end`, the session of the worker) in front of CI for the first time at the next push; that branch
+  has been written and never run. **The unchanged tool's selftest is run once in WSL** (Ubuntu, Python 3.12.3,
+  git 2.43.0 on this machine; timeout 15 minutes; the tool is read from the work tree, the scratch repositories are
+  in Linux's temporary directory).
+  - Green → the piece goes on. What it shows: once, in WSL — not the CI machine.
+  - **Red, or it does not end → C20c is not wired, and the piece comes back to the user with that as its first
+    line.** The mutant copies are still run (they are of the Windows side). The tool is not corrected in this
+    piece; a check known to be red on one of CI's systems is not wired, and skipping it on Linux is not the
+    producer's to choose ("a missing measurement is FAIL").
+- **A measurement with the piece, after the pass; not part of its completion check**: with the tool moved away,
+  the quick check — expected exit 1 and a `[C20c] FAIL` line that says the tool is missing. The tool is moved back
+  in the same script whatever happens; afterwards `git status` and the blob's id are read.
+- **What is kept in the repository** (`bomdd/reports/eco-129-work-certificate/`): `mutants.py`, and — as a record
+  of the check, not a deliverable — one text file with, per copy, the label, the exit code and the names of the red
+  arms. No raw output: the selftest's FAIL line can hold paths under the user's profile.
+- **Declared before the work — what the pass will not show**:
+  - Nine copies; about twenty of the ninety arms are named. **An arm that no copy names has still not been seen
+    red.** No copy is made for `export` or `count`.
+  - A copy that does not end the worker at the minutes is not made: its selftest would not come back.
+  - Each copy changes one line. Two faults at once, and a fault in the selftest's own helpers, are not tried.
+  - "C20c shows in the full self-conformance" (V5) is not shown by the quick check. The full run, push and CI are
+    not done in this piece.
+  - The arms 9.37 lists as missing stay missing.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
