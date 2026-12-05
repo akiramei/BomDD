@@ -2803,10 +2803,25 @@ producer; the minutes running through the requester's time (D5).
 - **Seen in that reading, and not corrected**: `count` without a commit does not look at the tree. For
   `codex-trial-4` it says "open, no request" and nothing of the file the worker changed; **not asked** is reported
   only with `--commit`, as 9.3 has it, and that repository has no commit. `verify` does say `NO CERTIFICATE` there.
-- **Where the acceptance stands after this piece** (nothing is claimed as accepted): the arms V4 and V5 name are in
-  the selftest for `designate`, `request`, `run`, `export`, `verify` and `count`, apart from the three mutant copies
-  of V4 and from C20c ("shows in the full self-conformance and is FAIL with the tool moved away"). The selftest is
-  still not run by any check; it takes about 66 seconds here.
+- **Where the acceptance stands after this piece** (nothing is claimed as accepted). **Narrowed after the first
+  writing**, which said the arms V4 and V5 name "are in the selftest": no walk had been made. Walked now, each word
+  the tool refuses with against the arms that expect that word (a count by the word; whether each arm fails for its
+  own reason is not shown by it):
+  - Every refusal word has at least one arm. **Not one arm per refusal, as V4 asks**: `MALFORMED` is raised at 17
+    places and two arms expect it (a reason outside the three; an empty reason) — the other forms of a malformed
+    block, a malformed instruction id, and a malformed ECO id in `verify`, `export` and `count` have none;
+    `designate` in a place with an unknown name or where commands do not run has none (`request` and `run` have);
+    `count --commit` on a commit without the copy has none.
+  - Seven words of "cannot measure" have no arm: `COPY_UNWRITABLE`, `GIT_FAILED`, `GIT_UNAVAILABLE`,
+    `LEDGER_UNWRITABLE`, `NOT_A_REPOSITORY`, `ORDER_UNREADABLE`, `WORKER_NOT_STARTED`.
+  - Not there at all: the three mutant copies of V4, and C20c ("shows in the full self-conformance and is FAIL with
+    the tool moved away"). V4's mutants were written when the worker called the tool ("a copy that trusts the
+    worker's exit code"); the stops added since — the probe of the place, the command that leaves it, the ending
+    before the check — have no mutant named. Naming one is an amendment of the acceptance.
+  - **The selftest has not been red once.** The four pieces each passed at the first request (9.13, 9.31, 9.33,
+    here), and each arm was written together with the code it reads. Ninety green arms show that the code and the
+    arms agree; that any of them can fail is not shown.
+  - The selftest is still not run by any check; it takes about 66 seconds here.
 - **What the pass does not show**, as declared in 9.36 and before: a folder as a deliverable under `--commit`; Linux;
   a mutant for each arm; a real ECO's ledger (the three read are of the toy task).
 - **Said plainly**: made by the session itself, the way A2 rules out for a product.
