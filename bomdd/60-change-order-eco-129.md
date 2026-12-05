@@ -3717,6 +3717,37 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 - **Declared before the work — what the pass will not show**: that a session follows the text; that the text is
   right (phrases in named parts); C11.
 
+### 9.51 Piece 10 — F6's second half and F7: asked once, passed; what the pass shows and what it does not (2026-12-06)
+
+- **Asked once, of three.** Request 1, a few minutes after the commit of 9.50 (`7c060f9`): the build exit 0;
+  `v4_kit.py` exit 0 — F6 text, F7 route, F7 text and V3 hold; inside it `v3_kit.py` exit 1 with the last line
+  `v3_kit: DOES NOT HOLD — F7 text`, as fixed in 9.50 (every other arm of it holding, the tool blob `948ff24`);
+  `v2_kit.py` exit 0; `v1_kit.py` exit 0; `--quick` exit 0. Kept as `v4-kit-output.txt` (`346a0cc`). **Nothing was
+  changed after the pass**; no check file was changed after 9.50.
+- **Made by**: the session itself (EQ-006). No worker, no Codex, no sandbox.
+- **What reads differently now** (two files; 14 lines added, 9 taken out):
+  - `change-management.md` (`e76c51b`) — R8's sentence for after a certificate: back to R5 is not taken, so no probe
+    for the finding before the report; the probe is written after the user names it. R9 証明書の後: the weight is
+    what is red already (a red acceptance command and, where there is one, a probe the reviewer wrote); no new probe
+    for the report. A red acceptance command does not go on unnamed — no fix commit, no turn's version; for each red
+    the user says 直す (the next instruction, that command as its check) or 打ち切る (what becomes of the remaining
+    diff is the user's to say, R4's words). The bracket: neither is stopped — none.
+  - `/eco-fix` (`e99cc78`) — step 3.7 says the same, and that step 4 is not reached while a red has neither word.
+- **`v3_kit.py` now exits 1, by this piece.** Its `F7 text` arm reads piece 9's declaration ("not decided"), which is
+  replaced. From here the check that covers both pieces is `v4_kit.py` (it runs v3 and reads that only that arm
+  differs). `v3-kit-output.txt` stays as piece 9's record.
+- **What the pass shows**: the three places name what the user took; after a certificate a red acceptance command
+  can be made the check of the next instruction only with the user's words, and a run certifies it.
+- **What it does not show**: that a session follows the text; that a requester writes no probe before a report, or
+  that a tree with a red is not committed — nothing stops or measures either, as the bracket says; C11.
+- **Still as it was**: F3's form (the requester's choice); the third trace seen after the golden; `/eco-turn`
+  without F3's line; the reading of "the next stop" after `LIMIT`; group D; exit 2 after a start has more causes
+  than the two the text names (a place refused inside the request) — seen at the return of piece 9, not corrected.
+- **Open, each on the user's word**: the playbook sentence (shown at this return, not woven); and what 9.45 lists
+  (V1-V6, the tracked item of V6, the calibrate receipt, the full run and the push).
+
+**Not pushed.** The branch `push-3f8faf9` holds twelve commits beyond `origin/main` with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

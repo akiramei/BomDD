@@ -1,0 +1,5 @@
+HOLDS F6 text — R8, the sentence for after a certificate (bomdd/change-management.md:95): 1 of 1 phrases there; R9 証明書の後 (bomdd/change-management.md:136): 2 of 2 phrases there; step 3.7 (.claude/skills/eco-fix/SKILL.md:96): 2 of 2 phrases there
+HOLDS F7 route — after a certificate (run exit 0) an acceptance command outside the check is red (exit 1); as the check of the next instruction: first exit 2 FIRST_AGAIN, choice with no words exit 2 NO_QUOTATION, choice with the words exit 0; run exit 0 CERTIFIED; the command then exit 0
+HOLDS F7 text — R9 証明書の後 (bomdd/change-management.md:136): 2 of 2 phrases there; step 3.7 (.claude/skills/eco-fix/SKILL.md:96): 2 of 2 phrases there
+HOLDS V3 — v3_kit.py exit 1; its last line: `v3_kit: DOES NOT HOLD — F7 text` (expected: `v3_kit: DOES NOT HOLD — F7 text`)
+v4_kit: all hold (F6 text, F7 route, F7 text, V3)
