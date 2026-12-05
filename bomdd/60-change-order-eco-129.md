@@ -2430,6 +2430,114 @@ producer; the minutes running through the requester's time (D5).
 - **Said plainly, as in 9.30**: this piece was made by the session itself, the way A2 rules out for a product, and
   what was shown to the user as one piece was taken in two. Piece 3 (`run`) is not started.
 
+### 9.32 Piece 3 — `run`, with its completion condition and arms fixed before the code (2026-12-05)
+
+- **The user's word**: 「片 3 へ進む」, to the question whether the manufacture of piece 3 goes on. On the screen with it:
+  that the block and the arms are fixed and recorded first, and that they take in the two corrections of 9.31 and the
+  comparison of the three lines with 9.21.
+- **Said plainly, as before**: this piece too is made by the session itself, under a block of the old self-applied
+  form, counted by hand.
+
+      ## 責任者と完了条件 — ECO-129/3
+      - 発行の理由: choice
+      - 理由の引用: 「片 3 へ進む」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/tools/work-certificate.py
+      - ビルド: `python -m py_compile method/tools/work-certificate.py`
+      - 完了の確認: `python method/tools/work-certificate.py --selftest`
+      - 完了の確認のファイル:
+      - 作業の上限: 報告 6 回, 120 分
+
+- **The form of `run`** (9.3 as amended by 9.23 and 9.29; the details are the producer's and are told, not asked):
+  `run <order> <ECO-id>/<n> --brief <file> --last-message <file> [--place <place>] -- <worker command>`.
+  - **Everything that can refuse or close comes before the worker starts** (a real start costs the user's yes): the
+    place's name; no worker command, or a command that is not found; not designated; the block changed; a brief that
+    cannot be read or does not hold the three lines of D1 as `designate` prints them; a last-message file that is
+    there already; a command that would leave the place (below); the probe of the place. Each: exit 2, nothing
+    recorded, the worker not started. An instruction that is closed, or whose minutes are over: the answer of
+    `request` (`ALREADY CERTIFIED` or `LIMIT`, exit 3) is recorded `by: run`, and the worker is not started.
+  - **The row of the run is written first, then the worker is started.** If the row cannot be written nothing is
+    started. If the start itself fails after the row, the tool answers exit 2 and the row stands: the minutes began
+    at an attempt, and no request is spent.
+  - **The worker** is started through the shell, in the work tree's root, with the brief on its standard input — so
+    the brief the tool read is the brief the worker gets. One way of starting for every worker, the one
+    `bomdd-run.py` uses, so that the stand-in of the selftest and a command file such as Codex's go the same way.
+    What the worker prints goes to a file beside the ledger, under the git directory, not into the work tree and not
+    into a row.
+  - **The end.** On Windows the worker is started suspended and put into a Job Object that ends everything in it
+    when its handle is closed (as `bomdd-run.py`); on Linux it is started in a session of its own and ended by the
+    process group. When the minutes are up — counted from the first `run` or the first request of the instruction,
+    whichever is earlier, in `request` too — all of it is ended and a request row `by: run` with `LIMIT` is written;
+    the tree is not looked at. When the worker ends by itself, **whatever it left running is ended first**, then
+    the last message is read, then one request is made `by: run`.
+  - **The request line (D3)**: the file of the last message, read as UTF-8 with or without a byte order mark and with
+    either line end; the last line that is not blank is exactly `REQUEST <id>` (blanks around it are not counted),
+    and there is one such line. The row says `asked: true` or `false`. No file is `false`.
+  - **A worker that never really started** (9.15: the CLI answered with an error and ended) cannot be told from one
+    that ended without asking. By D4 it gets the one request and **spends one of the n**. That is the producer's
+    reading; the row holds the worker's exit code so that it can be seen.
+  - **On `NOT YET` `run` ends** with exit 1. A further `run` is the next request under the same count and minutes.
+  - **What a row holds, since `export` will copy the ledger into the repository**: hashes of the brief, of the worker
+    command and of the last message; the worker's exit code; `asked`; the place. Not the command's words, not a path
+    outside the repository, not the worker's output, not the last message's text. (The output of a failing build or
+    check stays in the row as piece 1 has it.)
+- **The two corrections of 9.31, and one place the first advice was too narrow**:
+  - **A command that would leave the place**: where the place is not `here`, a build or check that holds `&`, `|`,
+    `;`, `<`, `>`, a backquote, `$(` or a line break is refused — `COMMAND_ESCAPES_PLACE`, exit 2, nothing recorded,
+    nothing started. In `designate`, in `request` and in `run`, because the place is a setting of each call: a block
+    designated with `here` and asked for in another place would leave it all the same. A command that needs such a
+    sign goes into a script file. This refuses more than it must (a sign inside quotes).
+  - **A refused call leaves nothing**: the probe removes the ledger's folder again when it made it.
+    `--place-check` removes the folder `<dir>` when it made it.
+- **The three lines against 9.21 — kept as the tool has them.** 9.21's first line named one file (`calc.py`); a block
+  may name several, so the tool says 「成果物を書き終えたら」. 9.21's second line said 「最終応答に」; the tool says
+  「最終応答の最後の行に」, which is what D3 reads. The third line is the same. With this wording no worker has been
+  started; the first start under `run` is its measurement, and it is not in this piece.
+- **The arms, fixed by name before the code.** A change after this commit is counted and reported. The worker in
+  every arm is a stand-in script; no Codex is started. The selftest names the place `here` in its calls of `run`.
+  - *Changed arm of piece 2, counted now*: **PL4** also expects that the ledger's folder does not stand after the
+    refusal.
+  - *New, the place*: **PL7** known-bad — `designate` in a place other than `here` with a check that holds `&&` →
+    exit 2, `COMMAND_ESCAPES_PLACE`, nothing recorded. **PL8** known-good — the same block with `here` is designated.
+    **PL9** known-bad — that block, designated with `here`, asked for in a place other than `here` → exit 2,
+    `COMMAND_ESCAPES_PLACE`, nothing recorded, the build not run.
+  - *New, `run`'s refusals, known-bad, each exit 2, nothing recorded, the worker not started*: **RN1** a brief
+    without the lines (`BRIEF_WITHOUT_LINES`); **RN2** a last-message file that is there before the start
+    (`LAST_MESSAGE_EXISTS`); **RN3** not designated (`NOT_DESIGNATED`); **RN4** the block changed (`BLOCK_CHANGED`);
+    **RN5** no worker command (`NO_WORKER`); **RN6** a worker command that is not found (`WORKER_NOT_FOUND`);
+    **RN7** a place that can write the ledger (`PLACE_NOT_APART`).
+  - *New, `run` on a closed instruction, known-bad, each exit 3, recorded `by: run`, the worker not started*:
+    **RN8** after a certificate (`ALREADY CERTIFIED`); **RN9** after `LIMIT`; **RN10** the minutes over before the
+    start, on a tree that would pass (`LIMIT`).
+  - *New, the answer, known-bad*: **RN11** a worker that leaves a failing tree and asks → `NOT YET`, exit 1, and the
+    worker was started once (not again). **RN12** the n-th `run` not certified → `LIMIT`, exit 3.
+  - *New, the request line, known-bad for the worker — each is certified on a passing tree and the row says
+    `asked: false`*: **RN13** no last message; **RN14** the line inside a sentence; **RN15** the line twice;
+    **RN16** the line not last.
+  - *New, the end, known-bad*: **RN17** a worker that never returns, with a child and a grandchild → at the minutes
+    `LIMIT`, exit 3; the child and the grandchild had each written (they were alive) and neither writes after `run`
+    returned. The minutes are whole, so an earlier row's time is set back, as arm R6 does. **RN18** a worker that
+    leaves a child running and ends with a passing tree and the line → certified, by a check that fails if the
+    child's file still grows while the check runs.
+  - *New, known-good*: **RG1** a worker that makes the tree pass and ends with a sentence and then the line →
+    `CERTIFIED`, exit 0; the request row says `by: run`, `asked: true`, `place: here`; the run row's hash of the
+    brief is the hash of what the worker read on its standard input. **RG2** after RN11's `NOT YET`, a second `run`
+    with a worker that corrects → `CERTIFIED` as request 2.
+  - **The count this gives**: 37 + 3 + 18 + 2 = 60 (known-bad 52, known-good 8).
+- **Measurements with the piece, not part of its completion check** (fixed now; no worker is started in either):
+  - **`--place-check` again, in the same two places as 9.31**: the piece changes the code the measurement of 9.31
+    ran on (the probe), so that measurement is older than the code.
+  - **The reader of the request line on the four last messages kept from the starts**: 9.18, 9.20 and 9.22 (id
+    `ECO-900/1`) — expected `asked` three times; 9.16's, which holds no such line — expected not.
+- **Declared before the work — what the pass will not show**: the Linux branch is written and not run (the selftest
+  is not wired into the checks and nothing is pushed), so V2 is not claimed for Linux; no Codex worker runs under
+  `run`, and a command file is not among the stand-ins — it goes through the same shell start, which is as far as
+  that is shown; a worker that leaves the Job Object or its session on purpose; a worker command whose arguments
+  hold signs the shell reads; a mutant for each arm.
+- **Owed after this piece, as before**: `verify`, `export`, `count`, the mutant copies of V4, C20c, the kit's text,
+  the playbook sentence, V1-V6; the unreadable error text of 9.25.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
