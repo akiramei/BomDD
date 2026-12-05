@@ -3748,6 +3748,72 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 
 **Not pushed.** The branch `push-3f8faf9` holds twelve commits beyond `origin/main` with this one.
 
+### 9.52 Piece 11 — the playbook sentence: what was shown, the user's answer and the completion condition, recorded before the playbook is touched (2026-12-06)
+
+- **V6's first half**: "the playbook sentence shown and the user's answer recorded before any change of the
+  playbook". This section is that record; the playbook is not changed in its commit.
+- **The sentence, as on the screen.** Its third showing: first at the return of piece 7, again at the return of piece
+  8 (both with "weave it in as a candidate" recommended), withdrawn by the producer at the return of the reading
+  (9.47) — a session that writes the deliverable itself and calls `request` was in neither its measure nor its
+  list of what is not stopped — and shown again at the return of piece 10 with that route in both. The three
+  sentences of the body are as they were at the first showing. **Taken out of the session's record by a script, not
+  typed again:**
+
+      > 製造を渡した作業者の仕事は、ビルドが通ったところで依頼者へ戻す。完了を言うのは作業者ではなく、作業の前に指定した責任者で、責任者は完了条件のコマンドを自分で走らせて証明書を出す。証明書の後に機械や依頼者が見つけたものは、次の製造の理由にしない — 人が名指したものだけを、新しい指示で直す。
+      >
+      > 強制: 止める= なし(`work-certificate.py` は、証明書・上限の後の起動と、人の言葉の引用が無い次の指示を拒むが、道具を呼ぶ hook も validator も無く、道具を使うセッションにしか効かない)/ 測る= `work-certificate.py` の `count`・`verify`(自己テストは C20c)— 写しの無い fix・依頼なしの変更・作業者を起動せずに出た依頼(`by direct`)・証明書の後の変更 / 止めないもの= 道具を使わないセッション・自分で書いて `request` を呼ぶセッション(証明書が出る。跡が見えるのは受入のとき)・先にテストを走らせる作業者・証明書の前後の依頼者自身の時間・報告の前に依頼者が書くプローブ・赤が残る木の commit
+
+- **The question and its options, as on the screen**: 「1. candidate と明記して、§8.5 に織り込む(私のおすすめ)。
+  「止める= なし」と書いたまま入れることになります。」「2. 落とす。キットの文と道具はそのまま残ります。」
+  「3. 文を直してから。直す所を書いてください。」 Said with it: the producer's readings (the stop after `LIMIT`,
+  F3's form) are not in the sentence; the route of F2 is in the measure and in what is not stopped, and is not
+  stopped; the `--commit` forms on a commit with a copy were not run; the place is §8.5, the design having said
+  "§8.5 or §9's table".
+- **The user's answer**: 「織り込む」.
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand. The check was written by the session before the text, and is not a deliverable.
+
+      ## 責任者と完了条件 — ECO-129/11
+      - 発行の理由: choice
+      - 理由の引用: 「織り込む」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/bomdd-playbook-v1.md
+      - ビルド: `python -m py_compile bomdd/reports/eco-129-work-certificate/v5_playbook.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/v5_playbook.py .`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-129-work-certificate/v5_playbook.py
+      - 作業の上限: 報告 3 回, 30 分
+
+- **What is added to what was shown — this and no more**: the mark `(candidate・BomDD ECO-129)`, after the last
+  word of the first sentence. **Form only**: one item at the end of §8.5's list; the first sentence bold, as the
+  other items open; the three labels of the line 強制 bold, as that line is written at the playbook's lines 545 and
+  627; line breaks. **Not added**: a pointer to R9, "the effect is not measured", an EXP number, anything of the
+  producer's readings.
+- **Read before the wording**: nothing in `method/tools/` or `.github/` reads a line 強制 or counts `candidate` in
+  the playbook (searched). So the line's form is held by nothing but this check.
+- **The completion check** (`v5_playbook.py <BomDD root>`, `9f6e2ae`; it reads, writes nothing, and calls the tool
+  with `--help` only). **The sentence is not in the script**: it is read from this section and compared with the
+  playbook.
+  - **P1** §8.5 has exactly one item that names `BomDD ECO-129`, marked `candidate`.
+  - **P2** that item, with the bold marks, the mark and all white space taken out, is the recorded sentence followed
+    by the recorded line 強制, character for character — what was shown and nothing more.
+  - **P3** what the line 強制 names is there: the tool, its `count`, `verify`, `request`, the mark `direct` on a
+    request, C20c. **P4** the playbook with that item taken out is the file of commit `3f8faf9`, byte for byte (a
+    commit, not a branch's name, so that a push does not move it). **P5** no CR; the tool is blob `948ff24`.
+  - **P3, P4 and P5 hold before the weaving and are not arms it turns.**
+  - With it: `--quick`. **`v1_kit.py`-`v4_kit.py` are not run**: they read the kit's five files and the tool, and
+    none of them reads the playbook.
+  - **Its known-bad, on the playbook as it is — seen with this section in the work tree, before its commit**:
+    exit 1; P1 and P2 named; P3, P4 and P5 holding. One run; not a request.
+- **What follows each result — fixed here**: P1 or P2 red → the item is corrected and asked again (counted); the
+  recorded sentence is not changed to fit. P3, P4 or P5 red, or a red of `--quick` that only a change outside the
+  playbook would turn → the work stops at that request and comes back. The check file is not changed after this
+  commit.
+- **Not in this piece**: the tracked item in `method/improvements.md` (V6's second half) and the rewording of
+  EXP-20261204-06; `docs/`; the kit; the tool; the full run and the push. After the pass nothing is added.
+- **Declared before the work — what the pass will not show**: that the sentence is right, that anyone follows it
+  or that it has an effect — it enters as a candidate whose own line says nothing stops it; C11.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
