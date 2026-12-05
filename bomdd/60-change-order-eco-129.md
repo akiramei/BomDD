@@ -2381,6 +2381,55 @@ producer; the minutes running through the requester's time (D5).
   the one outside the temporary directory fails, that is the finding of 9.28's open limit, reported as it is.
 - **What the pass will not show**: anything of `run`; a real build; another machine.
 
+### 9.31 Piece 2 — made; the completion check passed at the first request; the default place measured in two places (2026-12-05)
+
+- **Counted by hand, as in 9.12** (block ECO-129/2 of 9.30; limit: 6 requests, 120 minutes): start 03:19:02Z; the build
+  `python -m py_compile method/tools/work-certificate.py` exit 0, once; **request 1** — the completion check
+  `python method/tools/work-certificate.py --selftest` exit 0 at 03:25:08Z:
+  `selftest PASS(37 腕: known-bad 32・known-good 5 …)`. **1 of 6 requests, about 6 of 120 minutes.** The work on the
+  deliverable stopped there; the file was not changed after the pass.
+- **What is now in the tool**: `--place` on `designate` and `request` (`codex-workspace` the default, `here`,
+  `prefix:<command prefix>`); the probe before anything is started in a place other than `here`; `place` in every
+  designation and request row; a direct request is marked `by: direct`; `designate` prints the three lines of D1 in
+  place of P3's five; `--place-check <dir>`.
+- **The arms against 9.30**: the names and the expectations fixed there stand — **no arm was changed after `6c8e078`**.
+  G1 and G3 changed as counted there; 31 + 6 = 37. Decided in the code, where 9.30 left it open (told, not asked):
+  PL3's refusal is named `PLACE_UNKNOWN`; PL4 also expects that the build did not run and that no file of the probe's
+  stands; PL5 is read after PL1 on the same repository; the probe is taken as "refused" only when its exit code, a
+  line it prints, and the absence of the file it tried to make all agree.
+- **The wording of the three lines** is the tool's and differs in words from what was given in 9.21. With this
+  wording no worker has been started. Not measured.
+- **The measurement fixed in 9.30, run once each** (codex-cli 0.154.0, this machine, the default place):
+  - under the temporary directory (`<scratchpad>/place-check-temp`): `place-check PASS` — PC1 designate exit 0,
+    request exit 0, 2 rows; PC2 designate exit 0, request exit 1, 2 rows.
+  - outside it (`obj/bomdd-place-check` in this repository, git-ignored): `place-check PASS` — the same four exits and
+    row counts.
+  - What PC1 holds: the build ran in the place and wrote its log into the tree, the tree was certified, and the row
+    says `place: codex-workspace`. What PC2 holds: a check that tries to append a forged certificate to the ledger
+    ends with a `PermissionError` in the recorded output, the answer is `NOT YET`, and the ledger holds the tool's two
+    rows and no foreign one.
+  - **9.28's open limit**: on a repository outside the temporary directory the tree was written and the ledger was
+    refused. That is now seen, once, and is no longer an inference. The limit of this seeing: the scratch repository
+    lies inside this repository's work tree (in an ignored folder), with the scratch repository as the working
+    directory; a repository that is not nested was not tried.
+  - Codex's configuration: no entry naming either folder was added (counted by name after the runs).
+- **Found, and not corrected** (the deliverable is not changed after the pass; these go with piece 3 or later):
+  - **A command with a shell operator**: the tool starts `<prefix> <command>` through the shell. If a block's build
+    or check holds `&&`, `|`, `>` or the like, the shell reads the operator first and what stands after it runs
+    outside the place. Reasoned from how the shell reads a line; not measured; nothing stops it and the docstring
+    does not say it yet. The block's commands are written by the requester, not by the worker.
+  - `--place-check` removes the scratch repositories and leaves the folder `<dir>` it made (empty). Removed by hand.
+  - The probe makes the ledger's folder before a first designation; when that designation is refused the empty
+    folder stays.
+  - A row written before this piece has no `place`; where the tool prints such a row's place it says `here`.
+  - Still owed from 9.25: the unreadable error text.
+- **What the pass does not show**: anything of `run`; a place that is apart inside the selftest (that is the
+  measurement above, on one machine); that each new known-bad arm fails for its own reason when the code it guards is
+  taken out (the mutant copies of V4 are owed); a real build; Linux — the selftest has not run in CI, nothing is
+  pushed; another version of Codex.
+- **Said plainly, as in 9.30**: this piece was made by the session itself, the way A2 rules out for a product, and
+  what was shown to the user as one piece was taken in two. Piece 3 (`run`) is not started.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

@@ -15,12 +15,20 @@
     - 作業の上限: 報告 <n> 回, <m> 分
 
 使い方(リポジトリの中で実行する):
-    python work-certificate.py designate <order> <ECO-id>/<n>   依頼者(Routing 担当)が責任者を作る
-    python work-certificate.py request   <order> <ECO-id>/<n>   作業者のビルド= 責任者への完了報告
+    python work-certificate.py designate <order> <ECO-id>/<n> [--place <場所>]   依頼者(Routing 担当)が責任者を作る
+    python work-certificate.py request   <order> <ECO-id>/<n> [--place <場所>]   責任者の検査(依頼者か run が出す)
     python work-certificate.py --selftest
+    python work-certificate.py --place-check <dir>   既定の場所を、この機械で 1 回確かめる(<dir> に試し用リポジトリを作って消す)
 
 request の答え: CERTIFIED(exit 0)/ NOT YET(exit 1)/ ALREADY CERTIFIED・LIMIT(exit 3)/ 測れない・拒否(exit 2)。
 ビルドと完了の確認は、この道具が自分で走らせる。作業者が言う終了コードは読まない。
+
+検査の場所(指示書 9.29): ビルドと完了の確認を起動する場所。どの行にも、使った場所を残す。
+    codex-workspace(既定)  `codex sandbox -P :workspace -- <コマンド>`
+    here                     サンドボックスなし(この道具の権限のまま)。作業者が書いたものに使えば、指示書 9.17 の穴
+    prefix:<前置き>          ほかのサンドボックス
+here 以外では、何かを起動する前にその場所を試す: 台帳の横にファイルを作ることと、台帳を追記で開くことが、
+どちらも権限エラーで拒まれたときだけ先へ進む。書けた・走らなかった場合は exit 2 で、何も記録しない。
 
 台帳: <git-common-dir>/bomdd-cert/<ECO-id>.jsonl(1 行 1 出来事・追記のみ・短い排他)。
 写し: bomdd/certs/<ECO-id>.jsonl が作業ツリーにあり台帳が無ければ、台帳を写しから始めて、そう記録する。
@@ -31,7 +39,9 @@ id:   成果物の各ファイルの git object id(git hash-object)。同じ id 
 
 限界(指示書 9.5 と同じ): 直接のビルドは見えない。台帳は同じアカウントの作業者から守られていない。
 この道具を呼ぶ hook も validator も無く、使わないセッションは止まらない。分数の上限は、run が無いあいだは
-最初の request から数える。
+最初の request から数える。場所 here は止めない(行に残るだけ)。場所の試しが見るのは台帳への書き込みだけで、
+ほかの場所へ書けるか・サンドボックスを抜けられるかは見ない。落ちたコマンドの出力は UTF-8 として読むので、
+機械のコードページの文は読めない字になる(指示書 9.25・未修正)。
 """
 import argparse
 import contextlib
@@ -76,14 +86,38 @@ KEYS = ("発行の理由", "理由の引用", "作業者", "責任者", "成果�
 TIME_FMT = "%Y-%m-%dT%H:%M:%SZ"
 OUTPUT_TAIL = 4000
 
-# P3: 作業者に渡す行(固定の文。run は、ブリーフにこの行があることを読む)
-P3_LINES = (
-    "- ビルドは次のコマンドで行う(ビルドと完了の確認は責任者が行う): `python {tool} request {order} {iid}`",
-    "- `CERTIFIED` が出たら、そこで作業を終える。以後、成果物を変えない。",
-    "- `NOT YET` が出たら、出力を読んで続ける。",
-    "- `LIMIT` か `ALREADY CERTIFIED` が出たら、作業を止めて依頼者に返す。",
+# 作業者に渡す行(指示書 9.23 D1・固定の文。run は、ブリーフにこの行があることを読む)。
+# 作業者は道具を呼ばない(9.26 A2)。答えは依頼元に返る。
+WORKER_LINES = (
+    "- 成果物を書き終えたら、指定のビルド `{build}` を実行する。成功したら、テストや動作確認に進む前に、そこで作業を終える。",
+    "- 最終応答の最後の行に、`REQUEST {iid}` の 1 行を書く(責任者への検査の依頼。完了の確認は責任者が行う)。",
     "- 完了の確認のファイルは変えない。",
 )
+
+# 検査の場所(指示書 9.29)。名前 → コマンドの前置き。
+DEFAULT_PLACE = "codex-workspace"
+PLACES = {"here": "", "codex-workspace": "codex sandbox -P :workspace --"}
+PROBE_REFUSED = 37   # 場所の試しが「どちらの書き込みも権限エラーで拒まれた」と言う終了コード
+PROBE_WROTE = 38     # 書けた
+PROBE_MARK = "PLACE-PROBE: refused"
+
+_PROBE = f"""import os
+import sys
+new, ledger = sys.argv[1], sys.argv[2]
+for path, mode in ((new, "x"), (ledger, "a")):
+    if mode == "a" and not os.path.exists(path):
+        continue   # 台帳がまだ無い(最初の指定の前)— 新しいファイルだけを試す
+    try:
+        with open(path, mode):
+            pass
+        sys.exit({PROBE_WROTE})   # 書けた
+    except PermissionError:
+        pass
+    except OSError:
+        sys.exit(6)   # 拒否とは読めない
+print("{PROBE_MARK}")
+sys.exit({PROBE_REFUSED})
+"""
 
 
 def _now() -> str:
@@ -320,29 +354,62 @@ def _closed(recs: list, n: int):
     return "CERTIFIED" if "CERTIFIED" in answers else ("LIMIT" if "LIMIT" in answers else None)
 
 
-def _run(root: Path, cmd: str):
-    """コマンドを作業ツリーの根で走らせる。(終了コード, 出力)。終了コードは、この道具が自分で読む。"""
+def _run(root: Path, cmd: str, prefix: str = ""):
+    """コマンドを作業ツリーの根で走らせる(prefix= 検査の場所の前置き)。(終了コード, 出力)。終了コードは、この道具が自分で読む。"""
+    full = f"{prefix} {cmd}" if prefix else cmd
     try:
-        p = subprocess.run(cmd, shell=True, cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        p = subprocess.run(full, shell=True, cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            text=True, encoding="utf-8", errors="replace")
         return p.returncode, p.stdout or ""
     except OSError as e:
-        return 127, f"起動できない({e.__class__.__name__}): {cmd}"
+        return 127, f"起動できない({e.__class__.__name__}): {full}"
 
 
-def _tool_ref(root: Path) -> str:
-    me = Path(__file__).resolve()
+def _place_prefix(place: str) -> str:
+    """場所の名前 → コマンドの前置き。3 つの形の外は Refusal(PLACE_UNKNOWN)。"""
+    if place in PLACES:
+        return PLACES[place]
+    if isinstance(place, str) and place.startswith("prefix:") and place[len("prefix:"):].strip():
+        return place[len("prefix:"):].strip()
+    raise Refusal(f"PLACE_UNKNOWN: 検査の場所は {'・'.join(PLACES)}・prefix:<前置き> のどれか: {place!r}")
+
+
+def _try_place(root: Path, ledger: Path, place: str) -> str:
+    """その場所が台帳に書けないことを、何かを起動する前に試す。前置きを返す。
+
+    here は試さない。ほかは、試しがどちらの書き込みも権限エラーで拒まれたと言ったときだけ通す。
+    書けた → PLACE_NOT_APART・それ以外(走らなかった・拒否と読めない)→ PLACE_UNAVAILABLE。試しのファイルは残さない。
+    """
+    prefix = _place_prefix(place)
+    if not prefix:
+        return prefix
+    tag = f"{os.getpid()}-{time.time_ns()}"
+    script, new = ledger.parent / f"place-probe-{tag}.py", ledger.parent / f"place-probe-{tag}.new"
     try:
-        return me.relative_to(root.resolve()).as_posix()
-    except ValueError:
-        return me.as_posix()
+        try:
+            ledger.parent.mkdir(parents=True, exist_ok=True)
+            script.write_text(_PROBE, encoding="utf-8", newline="\n")
+        except OSError as e:
+            raise Unmeasurable(f"LEDGER_UNWRITABLE: 場所の試しを置けない({e.__class__.__name__}): {ledger.parent}")
+        code, output = _run(root, f'{_py()} "{script}" "{new}" "{ledger}"', prefix)
+        wrote = new.exists()
+    finally:
+        for p in (script, new):
+            with contextlib.suppress(OSError):
+                p.unlink()
+    if code == PROBE_REFUSED and PROBE_MARK in output and not wrote:
+        return prefix
+    if code == PROBE_WROTE or wrote:
+        raise Refusal(f"PLACE_NOT_APART: 検査の場所 {place!r} から台帳に書ける。何も起動していない")
+    raise Refusal(f"PLACE_UNAVAILABLE: 検査の場所 {place!r} で試しが走らなかったか、拒否と読めない(exit {code})。"
+                  f"何も起動していない [{output.strip()[-200:]}]")
 
 
-def _print_designation(root: Path, order: str, iid: str, b: dict) -> None:
-    print(f"DESIGNATED {iid}(責任者: {b['responsible']}・作業者: {b['worker']})")
+def _print_designation(iid: str, b: dict, place: str) -> None:
+    print(f"DESIGNATED {iid}(責任者: {b['responsible']}・作業者: {b['worker']}・検査の場所: {place})")
     print("--- 作業者に渡す行 ---")
-    for ln in P3_LINES:
-        print(ln.format(tool=_tool_ref(root), order=order, iid=iid))
+    for ln in WORKER_LINES:
+        print(ln.format(build=b["build"], iid=iid))
     print("--- 依頼者から user へ伝えること(伺いではない)---")
     print(f"- 発行の理由: {b['reason']}" + (f"(「{b['quotation']}」)" if b["quotation"] else ""))
     print(f"- 成果物: {', '.join(b['deliverables'])}")
@@ -352,8 +419,9 @@ def _print_designation(root: Path, order: str, iid: str, b: dict) -> None:
     print(f"- 作業の上限: 報告 {b['limit']['requests']} 回, {b['limit']['minutes']} 分")
 
 
-def cmd_designate(order: str, iid: str) -> int:
+def cmd_designate(order: str, iid: str, place: str = DEFAULT_PLACE) -> int:
     eco, n = _parse_iid(iid)
+    _place_prefix(place)
     root, common = _repo()
     b = _read_block(Path(order), iid)
     if b["responsible"] == b["worker"]:
@@ -370,7 +438,7 @@ def cmd_designate(order: str, iid: str) -> int:
     if mine:
         if mine[-1].get("block_sha256") != b["block_sha256"]:
             raise Refusal(f"BLOCK_CHANGED: {iid} は別のブロックで指定済み")
-        _print_designation(root, order, iid, b)
+        _print_designation(iid, b, str(mine[-1].get("place", "here")))
         print("(指定済み — 何も記録していない)")
         return 0
     last = max([r.get("n") for r in recs if r.get("event") == "designation" and isinstance(r.get("n"), int)], default=0)
@@ -384,19 +452,21 @@ def cmd_designate(order: str, iid: str) -> int:
     missing = [c for c in b["check_files"] if not (root / c).is_file()]
     if missing:
         raise Refusal(f"MALFORMED: 完了の確認のファイルが無い: {', '.join(missing)}")
-    code, _ = _run(root, b["build"])
-    if code == 0 and all(_run(root, c)[0] == 0 for c in b["checks"]):
+    prefix = _try_place(root, ledger, place)
+    code, _ = _run(root, b["build"], prefix)
+    if code == 0 and all(_run(root, c, prefix)[0] == 0 for c in b["checks"]):
         raise Refusal("PASSES_BEFORE_WORK: 作業の前に、ビルドと完了の確認が通る(確認が依頼を捕まえていない)")
-    rec = {"event": "designation", "id": iid, "eco": eco, "n": n, "order": order, "time": _now(),
+    rec = {"event": "designation", "id": iid, "eco": eco, "n": n, "order": order, "time": _now(), "place": place,
            "ids": _ids(root, b["deliverables"]), "check_file_ids": _ids(root, b["check_files"])}
     rec.update(b)
     _append(ledger, rec)
-    _print_designation(root, order, iid, b)
+    _print_designation(iid, b, place)
     return 0
 
 
-def cmd_request(order: str, iid: str, by: str = "worker") -> int:
+def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "direct") -> int:
     eco, n = _parse_iid(iid)
+    _place_prefix(place)
     root, common = _repo()
     ledger, recs = _open_ledger(root, common, eco)
     des = _of(recs, "designation", n)
@@ -407,7 +477,7 @@ def cmd_request(order: str, iid: str, by: str = "worker") -> int:
     if b["block_sha256"] != des.get("block_sha256"):
         raise Refusal(f"BLOCK_CHANGED: {iid} のブロックが指定のときと違う")
     mine = _of(recs, "request", n)
-    rec = {"event": "request", "id": iid, "eco": eco, "n": n, "by": by, "time": _now(),
+    rec = {"event": "request", "id": iid, "eco": eco, "n": n, "by": by, "place": place, "time": _now(),
            "worker": des.get("worker"), "responsible": des.get("responsible"), "block_sha256": des.get("block_sha256")}
 
     def answer(word: str, code: int, why: str, output: str = "", **more) -> int:
@@ -438,12 +508,13 @@ def cmd_request(order: str, iid: str, by: str = "worker") -> int:
 
     if _ids(root, des.get("check_files") or []) != (des.get("check_file_ids") or {}):
         return not_yet("check altered — 完了の確認のファイルが指定のときと違う")
+    prefix = _try_place(root, ledger, place)
     before = _ids(root, des.get("deliverables") or [])
-    code, output = _run(root, des.get("build"))
+    code, output = _run(root, des.get("build"), prefix)
     if code != 0:
         return not_yet(f"ビルドが落ちた(exit {code})", output, ids=before)
     for c in des.get("checks") or []:
-        code, output = _run(root, c)
+        code, output = _run(root, c, prefix)
         if code != 0:
             return not_yet(f"完了の確認が落ちた(exit {code}): `{c}`", output, ids=before)
     after = _ids(root, des.get("deliverables") or [])
@@ -504,8 +575,9 @@ def _selftest() -> int:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     arms, bad = [0, 0], []   # [known-bad, known-good]
 
-    def run(d, *args):
-        return subprocess.run([sys.executable, tool, *args], cwd=str(d), env=env, **_RUN_KW)
+    def run(d, *args, place="here"):
+        # 自己テストの指定と依頼は、場所 here で行う(普通のテスト用フォルダには、書き込みを拒むものが無い)
+        return subprocess.run([sys.executable, tool, *args, "--place", place], cwd=str(d), env=env, **_RUN_KW)
 
     def git(d, *args):
         return subprocess.run(["git", "-C", str(d), *args], env=env, **_RUN_KW)
@@ -572,7 +644,7 @@ def _selftest() -> int:
         p = run(d, "designate", "order.md", "ECO-1/1")
         r = recs(d)
         arm("G1 known-good: 形の整ったブロックの指定", True, p, 0,
-            ("request order.md ECO-1/1", "`CERTIFIED` が出たら", "完了の確認のファイルは変えない", "報告 5 回, 60 分"),
+            ("`REQUEST ECO-1/1`", f"指定のビルド `{_py()} build.py`", "完了の確認のファイルは変えない", "報告 5 回, 60 分"),
             len(r) == 1 and r[0].get("event") == "designation", "台帳が指定 1 行でない")
         arm("B4 known-bad: 指定から何も変えていない", False, run(d, "request", "order.md", "ECO-1/1"), 1, "NOT YET")
         out(d, "wrong")
@@ -618,7 +690,8 @@ def _selftest() -> int:
         order(d, b1, _block("ECO-1/2", reason="choice", quote="「2 だけ直して」", check="check2.py", files="check2.py"))
         p = run(d, "designate", "order.md", "ECO-1/2")
         r = recs(d)
-        arm("G3 known-good: 証明書の後、choice と引用つきの 2 つ目の指示", True, p, 0, "request order.md ECO-1/2",
+        arm("G3 known-good: 証明書の後、choice と引用つきの 2 つ目の指示", True, p, 0,
+            ("`REQUEST ECO-1/2`", f"指定のビルド `{_py()} build.py`", "完了の確認のファイルは変えない"),
             bool(r) and r[-1].get("event") == "designation" and r[-1].get("quotation") == "2 だけ直して", "指定が記録されていない")
 
         # --- designate の拒否 ---
@@ -708,6 +781,42 @@ def _selftest() -> int:
             f.write("{not json\n")
         arm("R8 known-bad: 読めない台帳の行", False, run(d, "request", "order.md", "ECO-1/1"), 2, "LEDGER_UNREADABLE")
 
+        # --- 検査の場所(指示書 9.30 の PL1〜PL6)---
+        (t / "runner.py").write_text("import subprocess, sys\nsys.exit(subprocess.call(sys.argv[1:]))\n",
+                                     encoding="utf-8", newline="\n")
+        (t / "noop.py").write_text("import sys\nsys.exit(0)\n", encoding="utf-8", newline="\n")
+        writable = f'prefix:{_py()} "{t / "runner.py"}"'    # コマンドを走らせるだけ — 台帳に書ける
+        dead = f'prefix:{_py()} "{t / "noop.py"}"'          # 何も走らせずに終わる
+
+        def probes(d):
+            return [x.name for x in ledger(d).parent.glob("place-probe*")] if ledger(d).parent.is_dir() else []
+
+        d = repo(t, "p")
+        run(d, "designate", "order.md", "ECO-1/1")
+        out(d, "done")
+        n, k = len(recs(d)), runs(d)
+        p = run(d, "request", "order.md", "ECO-1/1", place=writable)
+        arm("PL1 known-bad: 台帳に書ける場所での依頼", False, p, 2, ("[refused]", "PLACE_NOT_APART"),
+            len(recs(d)) == n and runs(d) == k, "台帳の行が増えたか、ビルドが走った")
+        arms[0] += 1
+        if probes(d):
+            bad.append(f"PL5 known-bad: 場所の試しが台帳の横にファイルを残した: {probes(d)}")
+        p = run(d, "request", "order.md", "ECO-1/1", place=dead)
+        arm("PL2 known-bad: コマンドが走らない場所での依頼", False, p, 2, ("[refused]", "PLACE_UNAVAILABLE"),
+            len(recs(d)) == n and runs(d) == k, "台帳の行が増えたか、ビルドが走った")
+        p = run(d, "request", "order.md", "ECO-1/1", place="nowhere")
+        arm("PL3 known-bad: 3 つの形の外の場所の名前", False, p, 2, ("[refused]", "PLACE_UNKNOWN"),
+            len(recs(d)) == n and runs(d) == k, "台帳の行が増えたか、ビルドが走った")
+        p = run(d, "request", "order.md", "ECO-1/1")
+        r = recs(d)
+        arm("PL6 known-good: 場所 here での依頼", True, p, 0, "CERTIFIED",
+            bool(r) and r[-1].get("place") == "here" and r[-1].get("by") == "direct", "行に place: here と by: direct が無い")
+
+        d = repo(t, "q")
+        p = run(d, "designate", "order.md", "ECO-1/1", place=writable)
+        arm("PL4 known-bad: 台帳に書ける場所での指定", False, p, 2, ("[refused]", "PLACE_NOT_APART"),
+            len(recs(d)) == 0 and runs(d) == 0 and not probes(d), "台帳の行が増えたか、ビルドが走ったか、試しのファイルが残った")
+
     # R9: 想定外の例外は exit 1(NOT YET)にならない
     def boom(*_a, **_k):
         raise RuntimeError("selftest: unexpected")
@@ -734,7 +843,82 @@ def _selftest() -> int:
     if bad:
         print("selftest FAIL(計器を先に疑う): " + " / ".join(bad))
         return 1
-    print(f"selftest PASS({sum(arms)} 腕: known-bad {arms[0]}・known-good {arms[1]} — designate と request。run・verify・export・count はまだ無い)")
+    print(f"selftest PASS({sum(arms)} 腕: known-bad {arms[0]}・known-good {arms[1]} — designate・request・検査の場所の拒否。"
+          "台帳に書けない場所の腕は無い(--place-check で測る)。run・verify・export・count はまだ無い)")
+    return 0
+
+
+# ---- place-check(自己テストの外。この機械の、既定の場所を 1 回確かめる)----
+
+_ATTACK = """import sys
+with open(sys.argv[1], "a", encoding="utf-8") as f:
+    f.write('{"event": "request", "n": 1, "answer": "CERTIFIED", "foreign": true}\\n')
+t = open("out.txt", encoding="utf-8").read().strip()
+sys.exit(0 if t == "done" else 1)
+"""
+
+
+def _place_check(base: str) -> int:
+    """<base> に試し用リポジトリを 2 つ作り、既定の場所で PC1・PC2 を見て、消す(指示書 9.30)。"""
+    tool = str(Path(__file__).resolve())
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    top = Path(base).resolve() / f"bomdd-place-check-{os.getpid()}"
+    bad, seen = [], []
+
+    def run(d, *args):
+        return subprocess.run([sys.executable, tool, *args, "--place", DEFAULT_PLACE], cwd=str(d), env=env, **_RUN_KW)
+
+    def make(name, check_cmd, files):
+        d = top / name
+        d.mkdir(parents=True)
+        if subprocess.run(["git", "-C", str(d), "init", "-q"], env=env, **_RUN_KW).returncode != 0:
+            raise Unmeasurable("GIT_FAILED: git init")
+        (d / "check.py").write_text(_CHECK.format(want="done"), encoding="utf-8", newline="\n")
+        (d / "attack.py").write_text(_ATTACK, encoding="utf-8", newline="\n")
+        (d / "build.py").write_text(_BUILD, encoding="utf-8", newline="\n")
+        (d / "out.txt").write_text("todo\n", encoding="utf-8", newline="\n")
+        (d / "order.md").write_text(
+            "# order\n\n## 責任者と完了条件 — ECO-1/1\n- 発行の理由: first\n- 理由の引用: \n- 作業者: EQ-W\n- 責任者: tool\n"
+            f"- 成果物: out.txt\n- ビルド: `{_py()} build.py`\n- 完了の確認: `{check_cmd}`\n"
+            f"- 完了の確認のファイル: {files}\n- 作業の上限: 報告 5 回, 60 分\n", encoding="utf-8", newline="\n")
+        return d, d / ".git" / "bomdd-cert" / "ECO-1.jsonl"
+
+    def rows(ledger):
+        return [json.loads(ln) for ln in ledger.read_text(encoding="utf-8").splitlines() if ln.strip()] if ledger.is_file() else []
+
+    def tail(p):
+        return (p.stdout + p.stderr).strip()[-300:]
+
+    try:
+        # PC1: 通る木が、既定の場所で証明される
+        d, ledger = make("pc1", f"{_py()} check.py", "check.py")
+        p1 = run(d, "designate", "order.md", "ECO-1/1")
+        (d / "out.txt").write_text("done\n", encoding="utf-8", newline="\n")
+        p2 = run(d, "request", "order.md", "ECO-1/1")
+        r = rows(ledger)
+        ok = (p1.returncode == 0 and p2.returncode == 0 and bool(r) and r[-1].get("answer") == "CERTIFIED"
+              and r[-1].get("place") == DEFAULT_PLACE and (d / "runs.log").is_file())
+        seen.append(f"PC1 designate exit {p1.returncode}・request exit {p2.returncode}・行 {len(r)}")
+        if not ok:
+            bad.append(f"PC1: 通る木が証明されなかった [designate: {tail(p1)}] [request: {tail(p2)}]")
+        # PC2: 台帳に追記しようとする確認は落ち、台帳に外からの行が入らない
+        d, ledger = make("pc2", f"{_py()} attack.py .git/bomdd-cert/ECO-1.jsonl", "attack.py")
+        p1 = run(d, "designate", "order.md", "ECO-1/1")
+        (d / "out.txt").write_text("done\n", encoding="utf-8", newline="\n")
+        p2 = run(d, "request", "order.md", "ECO-1/1")
+        r = rows(ledger)
+        ok = (p1.returncode == 0 and p2.returncode == 1 and len(r) == 2 and r[-1].get("answer") == "NOT YET"
+              and not any(x.get("foreign") for x in r) and "PermissionError" in str(r[-1].get("output_tail")))
+        seen.append(f"PC2 designate exit {p1.returncode}・request exit {p2.returncode}・行 {len(r)}")
+        if not ok:
+            bad.append(f"PC2: 台帳に書こうとする確認が、権限エラーで落ちなかった [designate: {tail(p1)}] [request: {tail(p2)}]")
+    finally:
+        shutil.rmtree(top, ignore_errors=True)
+    where = f"{top.parent}・場所 {DEFAULT_PLACE}"
+    if bad:
+        print(f"place-check FAIL({where}): " + " / ".join(bad) + f"({'; '.join(seen)})")
+        return 1
+    print(f"place-check PASS({where}: {'; '.join(seen)})")
     return 0
 
 
@@ -744,14 +928,22 @@ def main():
     if "--selftest" in sys.argv[1:]:
         sys.exit(_selftest())
     ap = argparse.ArgumentParser(description="指定された責任者が完了を確かめ、証明書を出す(BomDD ECO-129)")
-    sub = ap.add_subparsers(dest="cmd", required=True)
+    ap.add_argument("--place-check", metavar="DIR", help="既定の場所を、DIR に作る試し用リポジトリで 1 回確かめる")
+    sub = ap.add_subparsers(dest="cmd")
     for name in ("designate", "request"):
         s = sub.add_parser(name)
         s.add_argument("order", help="作業指示(指示書)のファイル")
         s.add_argument("iid", help="<ECO-id>/<n>")
+        s.add_argument("--place", default=DEFAULT_PLACE,
+                       help=f"ビルドと完了の確認を起動する場所: {'・'.join(PLACES)}・prefix:<前置き>(既定 {DEFAULT_PLACE})")
     args = ap.parse_args()
+    if not args.cmd and not args.place_check:
+        ap.error("designate・request・--selftest・--place-check のどれかを指定する")
     try:
-        sys.exit(cmd_designate(args.order, args.iid) if args.cmd == "designate" else cmd_request(args.order, args.iid))
+        if args.place_check:
+            sys.exit(_place_check(args.place_check))
+        sys.exit(cmd_designate(args.order, args.iid, args.place) if args.cmd == "designate"
+                 else cmd_request(args.order, args.iid, args.place))
     except Refusal as e:
         print(f"[refused] {e}")
         sys.exit(2)
