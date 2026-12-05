@@ -2995,6 +2995,74 @@ producer; the minutes running through the requester's time (D5).
   tracked item of V6; one fresh-context review and a calibrate receipt; the full self-conformance, push and CI;
   the missing arms of 9.37; the hole of 9.33; the Linux wait of 9.36; the unreadable error text of 9.25.
 
+### 9.40 Piece 6 — the reading of `mutants.py` and the input of RN9, with the completion condition fixed before the code (2026-12-05)
+
+- **The user's words** (to the four options after 9.39; in full):
+
+  > 選択肢3を選びます。 片5の完了は維持し、報告の取りこぼしとRN9の検出漏れを新しい片で直します。
+  >
+  > 1. `mutants.py` は複数行の `FAIL` 出力から失敗した腕をすべて拾う。M1・M3・M4の一覧を自己テストの実出力と突き合わせ、RN7が赤と記録されることを確かめる。
+  > 2. RN9 は有効な木で `LIMIT` に到達させ、その後の依頼が拒否されることを直接確かめる。同じ入力で、未変更の道具ではRN9が緑、M9ではRN9自体が赤になることを完了条件にする。
+  >
+  > 全件検査とpushの判断は、この測定結果と53コミットの公開内容を確認してからにします。
+
+- **Kept as it is**: piece 5 stands. 9.39 and the `mutants-output.txt` of piece 5 are not rewritten; what this piece
+  prints is kept under another name, and 9.41 says which is the current reading.
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand.
+
+      ## 責任者と完了条件 — ECO-129/6
+      - 発行の理由: choice
+      - 理由の引用: 「選択肢3を選びます。 片5の完了は維持し、報告の取りこぼしとRN9の検出漏れを新しい片で直します。」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/tools/work-certificate.py, bomdd/reports/eco-129-work-certificate/mutants.py, bomdd/reports/eco-129-work-certificate/mutants_check.py
+      - ビルド: `python -m py_compile method/tools/work-certificate.py bomdd/reports/eco-129-work-certificate/mutants.py bomdd/reports/eco-129-work-certificate/mutants_check.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/mutants.py . <new scratch dir>`, `python bomdd/reports/eco-129-work-certificate/mutants_check.py <new scratch dir>`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル:
+      - 作業の上限: 報告 4 回, 90 分
+
+  The completion check passes when the three commands exit 0 and the third shows
+  `[C20c] PASS … selftest PASS(90 腕: known-bad 74・known-good 16`. `self-conformance.py` is not changed.
+- **Item 1 — what changes in `mutants.py`**: the red arms are read from the whole of the selftest's output from
+  `selftest FAIL(` on, not from its first line; an arm named twice is counted once. It also writes what it prints to
+  `<scratch dir>/mutants-output.txt` itself (UTF-8, LF). The table of 9.38 and the judgment of a copy are not
+  changed.
+- **Item 1 — the comparison** (`mutants_check.py <scratch dir> [<printed file>]`, new): for the control and each
+  copy of the same run, the arms `mutants.py` printed against the arms named in the copy's kept raw output, read
+  another way (every `<id> known-` in the whole output, the id bounded on its left so that `G1` is not found inside
+  `RG1`). Exit 0 when: the control's raw output holds the PASS line with 90 arms (74 and 16); for every copy the two
+  sets are the same; **RN7 is among M4's own red arms; RN9 is among M9's own red arms** (`mutants.py` alone would
+  pass M9 on R5). Exit 1 otherwise, naming what differs; exit 2 when it cannot read. Whether the lists equal the
+  table of 9.39 is recorded as an observation and is not part of the judgment (RN17, in M1's list, reads the clock).
+- **The comparison's own known-bad, before it is used**: run once on what piece 5 printed and the raw outputs
+  piece 5 left — expected exit 1, naming M1, M3 and M4 as different, RN7 as missing from M4 and RN9 from M9. No
+  copy is run for it. If it comes out green, `mutants_check.py` is corrected before the first request. For this the
+  copies of this piece go to a new scratch folder; piece 5's is left as it is.
+- **Item 2 — the reading of the user's sentence, told and not asked**: after the instruction has reached `LIMIT`
+  (the second `run` that is not certified — RN12, as now), **the tree is made one that passes, and then `run` is
+  asked again**. In the unchanged tool only the return for a closed instruction can then answer `LIMIT`; the copy
+  M9, which has that return taken out, certifies, and RN9 turns red. The other reading — reaching `LIMIT` by the
+  minutes on a tree that passes — does not meet the user's condition: with the minutes over, M9 answers `LIMIT`
+  too. **One arm fixed in 9.32 is changed: RN9's input, by one line.** Its name, what it expects, and the count of
+  arms (90; 74 and 16) stand.
+- **What follows each result — fixed here**:
+  - The three commands exit 0 → done.
+  - **The unchanged tool is red at the new RN9** → a finding about the tool. Nothing outside the selftest is
+    corrected; the work stops at that request and comes back.
+  - **RN9 is not red under M9 with the new input**, or a copy stays green or is red only at other arms → a
+    finding; the work stops at that request and comes back. No further change of an arm or of a copy.
+  - The comparison says the printed arms and the raw output differ → the reading of `mutants.py` is still at
+    fault: it is corrected and asked again; each run counts as a request.
+  - Cannot measure (as 9.38; a control red at an arm other than RN9 belongs here) → asked again; counted.
+- **A measurement after the pass, not part of the completion check**: the changed tool's selftest once in WSL (the
+  green of 9.39 is of the tool before this change). Red there is reported; nothing is corrected in this piece.
+- **What is kept**: `mutants.py`, `mutants_check.py`, and — as a record of the check — what `mutants.py` printed in
+  this piece, as `mutants-output-piece6.txt`. No raw output.
+- **Declared before the work — what the pass will not show**: the 52 arms no copy names; why each "other" arm
+  turns red; a tenth copy; the clock-reading arms on CI's machines; the full run, push and CI — the user decides on
+  them after reading this result and what the unpushed commits would make public.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
