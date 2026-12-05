@@ -3296,6 +3296,18 @@ changed.**
 - No check compares this repository's copy of `/factory-delegate` with the kit's.
 - Products that exist get the text only by their own ECO. ViewTube keeps its R10.
 
+**Added after the commit of this section (`94ad0f2`), from a reading of the committed text — two things the text lacks;
+neither is changed.**
+- **`/eco-accept` does not reach the case R9 says is measured.** Its new item opens with "an ECO manufactured under R9
+  (the fix commit has `bomdd/certs/ECO-NNN.jsonl`)" and tells the session to run `verify --commit` and
+  `count --commit` for such an ECO. The sentence on `NO LEDGER` in the same item is about an ECO with no copy. A
+  session that follows the opening words does not run `count` for an ECO in which it wrote the product code itself —
+  and that is the case R9's range says "shows at `count --commit`". **As written, no step of the kit produces that
+  count for the counted case.** K2 saw that the two commands are named in `/eco-accept`; it does not read for which
+  ECOs.
+- **R9's range and limits do not say that the session's own time after a certificate has no limit** (reviews,
+  probes, records). 9.5 declares it for the design; the kit's rule, which is what a product reads, is silent on it.
+
 **Owed, each on the user's word**: the playbook sentence (shown with this hand-back, not woven); the tracked item of
 V6 in `method/improvements.md` and the rewording of EXP-20261204-06; the fresh-context review and the calibrate
 receipt; V1-V6; the missing arms of 9.37, the hole of 9.33, the wait of 9.36, the text of 9.25.
