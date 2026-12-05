@@ -3446,6 +3446,65 @@ the hole of 9.33, the wait of 9.36, the text of 9.25.
   marked seen / not seen / cannot tell, and whether 9.43 or 9.45 already holds it. **No finding is corrected.** Which
   ones are corrected is the user's to name. The work tree is to be as it was (`b063ea2` plus this commit, clean).
 
+### 9.47 The reading of the kit's text — twenty findings, each checked against the lines it cites; none corrected (2026-12-05)
+
+**The start — one, as fixed in 9.46.** One reviewer in a fresh context, about 13 minutes, 34 tool calls; the report
+came back whole. The work tree after it: clean, HEAD `b50b5c7`, as before. The report itself names the machine's
+path and stays out of the repository; what it found is below.
+
+**What the withholding did not hold.** The reviewer says it opened nothing it was told not to, and that two things
+reached it anyway: the session's context held the titles of five recent commits, one of which names two of the
+producer's findings (`/eco-accept` does not reach the counted case; R9 is silent on the session's own time); and
+9.44, which it was given, names the four places a-d. So the reading is not blind to those.
+
+**What it read**: the five files of the kit whole and the repository's copy of `/factory-delegate` through the
+allowed diff; the tool's lines 1-1033 and its command line (not the selftest); the order's ranges as given; of the
+rest of the kit, eight files whole and the others by search.
+
+**The findings, as the producer saw them in the cited lines.** "Seen" = both lines read by the producer and they say
+what the finding says; the consequence in a product is the reviewer's inference unless marked. "New" = neither 9.43
+nor 9.45 holds it.
+
+| # | the finding | where | seen? | held before? |
+|---|---|---|---|---|
+| F1 | After `LIMIT` nothing in the text ends the session: R4's default says not to stop, and the report-instead-of-repair of R8/3.7 is keyed to a certificate. 9.3 P4 says going on is a new instruction with `choice`; no step asks for it | `eco-fix.md:66`, `change-management.md:49-51, 93, 126`; order 1386-1388 | seen; the walk is inferred | new |
+| F2 | A session that designates, writes the code itself and calls `request` gets `CERTIFIED`; it shows as neither `NO LEDGER` nor `NOT ASKED`, only as `by direct` with no `run` line, which no sentence of the kit tells a reader to look for | `change-management.md:139-140`, `eco-accept.md:17`; tool `cmd_request(... by="direct")`, the command line's `request`, `count`'s `NOT ASKED` needing zero requests | seen | new. 9.26 says `request` is "made by `run`"; the command line still takes it. The ways of 9.4 do not name this one |
+| F3 | That R9 was not used, or that a deliverable changed after the certificate, reaches the user after the golden: the list at the golden stop has no line for `CHANGED AFTER CERTIFICATE`, `NO LEDGER` or 「R9 を使っていない」; whether a product "has no factory" is the session's own call, with no notice | `eco-fix.md:54, 99, 108-109`, `eco-accept.md:18` | seen | in part (9.45: nothing holds the commit back; no check reads a report). The golden list is new |
+| F4 | R4 against itself: "whether manufacture goes on after a certificate is the user's" beside "how to repair what it made is the AI's to decide and report" and a closed list of what goes back to the user, without the R9 report | `change-management.md:40, 44-48` | seen | new |
+| F5 | 9.3 says the completion check holds "no value the owner added on its own"; the kit does not | order 1324-1325; `eco-fix.md:45`, `change-management.md:112-113` | seen | new |
+| F6 | The requester's time before the designation (probe writing, refused designations) is not stopped, measured or declared — the minutes begin at the first `run`. And "a red probe is the weight" beside "a probe is written for what the user names" reads two ways | `change-management.md:131, 144`, `eco-fix.md:49`; tool `_first_time` | seen; the two readings are inferred | new (9.45 holds the time after a certificate only) |
+| F7 | A red acceptance command that the user does not name has no disposition, while the fix commit and a turn's version require all green | `change-management.md:51, 130-133`, `eco-fix.md:67`, `eco-turn.md:17` | seen; the dead end is inferred | new |
+| F8 | The second start after `NOT YET`: 9.23 D5 has the failing output in the brief and the minutes running through the requester's time; the text says neither, `/factory-delegate` still says a delegation is done in one go, and the same `--last-message` path is refused | order 2044-2047; `eco-fix.md:65-66`, `factory-delegate.md:89`; tool `LAST_MESSAGE_EXISTS` | seen | new |
+| F9 | "refused (exit 2 — the worker was not started)" is not always so: the block is read again after the worker ends (`BLOCK_CHANGED`), and `WORKER_NOT_STARTED` leaves the `run` line and the clock | `factory-delegate.md:83`; tool 540, 802, 808 | seen in the code; whether a sandboxed worker can change the block is not checked | new |
+| F10 | 9.5's limit — a test the check runs and that is not a named check file can be weakened by the worker, and the answer is then `CERTIFIED` — is not in R9's limits, while the text says not to judge again | order 1462-1463; `change-management.md:139-147`, `factory-delegate.md:83`, `eco-fix.md:69` | seen | new |
+| F11 | `/eco-fix` sends the session to steps 1-2 of `/factory-delegate`, which has R9 sentences in steps 3-4, its own stop at step 5 and its own commit at step 6, and no `export`/`verify` | `eco-fix.md:64`; `factory-delegate.md:3, 29, 117, 131-132, 136, 163` | seen | new |
+| F12 | `designate` takes any failure of the check as "fails before the work" — a typo, or a check that fails only in the place, is designated and can never be certified | `eco-fix.md:50`; tool 503-505 | seen; the consequence is inferred | new |
+| F13 | The place is named per call and the `run` line of the text carries no `--place`; `COMMAND_ESCAPES_PLACE` (a check that holds `&`, a pipe, `;`, `<` or `>` is refused) is nowhere in the kit | `factory-delegate.md:79`, `eco-fix.md:52-53`; tool 128, 423 | seen for these two. The reviewer's "default is wrong" is not: `codex-workspace` is the name of the `codex sandbox` place | in part (9.43: `--place here` not read by K4) |
+| F14 | `/factory-delegate` still says the brief "must hold the four acceptance points" above a template that tells the worker to run none; and the "two former items" of (d) are no longer in the file | `factory-delegate.md:47, 60, 69, 70` | seen | (d) was left by the user; the missing text is new |
+| F15 | R8's two reviews under later `choice` instructions: which review reads the later code is not said | `change-management.md:77, 88, 94-95` | cannot tell — an inference over lines seen | new |
+| F16 | Who picks the option: the worker (`/eco-fix`), while the brief's template has the session summarise the option; the worker's last message is not asked for the option or its reason | `eco-fix.md:63, 66`; `factory-delegate.md:54` | seen | new |
+| F17 | `/sec-advisory` and §3 still say the designer applies a dependency change itself | `sec-advisory.md:37`, `change-management.md:190` | lines seen; whether it meets R9 depends on where the manifest is — cannot tell | new |
+| F18 | Fixed tables and entry files do not know R9: the operator table and step 4 send a red back to the factory; the lists of `/eco-fix`'s stops lack the R9 report; `CLAUDE.product.md` does not say the session does not write the code. (`README.md`'s 「R1-R6」 was stale before this work.) | `operator-layer.md:48`, `factory-delegate.md:129/132`, `change-management.md:181-182, 291`, `CLAUDE.product.md` | seen | new |
+| F19 | Two small sentences against the tool: "every command of the tool stops with exit 2" (not `count`, not `verify --commit`); "`[refused]` — nothing is recorded" (a `started_from_copy` line can be) | `change-management.md:280`, `eco-fix.md:49`; tool 372, 880-882, 929 | seen | new |
+| F20 | Smaller places: which report at line 116; which commit is 「是正の commit」 when there are several; no action for `export`'s numbers; ECO-001 as the first manufacture beside "forward mode is outside"; the reason word for a turn's reaction; the repository's copy points at `/eco-fix` steps this repository has no skill for | `change-management.md:12-13, 116, 129, 147, 279`, `eco-accept.md:16` | seen | new |
+
+The two copies of `/factory-delegate`: only the header block and the two paths differ — as piece 7 recorded.
+
+**What this says about pieces 7 and 8.** Their checks passed, and the text they passed on has, by this reading, three
+places where the work is not taken away as the user expects — F1 (after `LIMIT`), F2 (the session certifies its own
+writing through `request`), F3 (non-use shows after the golden) — and one where two sentences of R4 point two ways
+(F4). The pass of K1-K6 and of A1-C2 showed that words are there and that names fit the tool; 9.43 and 9.45 said so.
+**F2 is also about the tool**: 9.26 has `request` made by `run`, and the command line takes it from anyone.
+
+**Not done, as fixed in 9.46**: no finding is corrected; no second start; no message to the reviewer. Not checked by
+anyone: `codex sandbox` with ordinary test commands (F12, F13), a worker changing the order's block under the sandbox
+(F9), the selftest's body, the order outside the given ranges.
+
+**Open, each on the user's word**: which findings are corrected; the half-sentence taken out with (c) — F3 is the
+same matter, seen from another side; the playbook sentence; and what 9.45 lists.
+
+**Not pushed.** The branch `push-3f8faf9` holds seven commits beyond `origin/main` with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
