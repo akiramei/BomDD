@@ -1517,8 +1517,8 @@ of a check that passes before any work — R5. EXP-20261204-06 stays, reworded (
 
 required_gates: [V1, V2, V3, V4, V5, V6]
 
-> The ruling of 9.23 touches V1, V2 and V4 as named there. Their text below is as frozen and is amended in one piece
-> when the two questions of 9.23 are answered.
+> The ruling of 9.23 touches V1, V2 and V4 as named there. Their text below is as frozen; **the amended text of the
+> three is in 9.29** (2026-12-05, after the rulings of 9.26 and 9.29), and where the two differ 9.29 holds.
 
 - **V1 — the text is in the kit and reaches a product.** R9, the R8 sentence, the R4 clause and the skills' steps are in
   the files of P6; a product scaffolded by `bomdd-init` carries them; each of P1-P5 can be pointed at by line. The block as
@@ -2290,6 +2290,96 @@ producer; the minutes running through the requester's time (D5).
   place of D6 is for the user to say after the measurement, as B1 had it.
 - **Left**: the scratch repository `codex-trial-6` (with the build's and the probes' files) and the outputs, in the
   session's scratch directory.
+
+### 9.29 The user's ruling on the place of the check, and the acceptance amended in one piece (2026-12-05)
+
+- **The user's word**: 「採る」, to the question whether `codex sandbox -P :workspace` is taken as the place where the
+  check runs. On the screen with it: what the yes starts — the acceptance text of V1, V2 and V4 rewritten in one piece,
+  and the next piece of manufacture with its completion check and limit fixed first; three costs — the route becomes
+  Codex's alone (worker and place), the 31 arms of piece 1 change, the unreadable error text is not corrected; and one
+  thing needed — an arm on a repository outside the temporary directory.
+- **D6 of 9.23 is settled so**: the build and the check are started through `codex sandbox -P :workspace -- <command>`,
+  and the tool, outside, writes the answer and the ids.
+- **The producer's decisions in carrying it out** (told, not asked; each can change without touching the rulings):
+  - **The place is a named setting of a call, and every row says which was used**: `codex-workspace` (the default),
+    `here` (no sandbox; the tool's own rights), or `prefix:<command prefix>` for another sandbox.
+  - **Before it starts anything in a place other than `here`, the tool tries that place**: a small probe is run there
+    which tries to make a file beside the ledger and to open the ledger for appending. Only when both are refused
+    with a permission error does the tool go on; if the probe could write, or did not run, the tool answers exit 2
+    and records nothing. So "the check cannot write the ledger" is a stop, per call, and not a belief about a
+    profile's name. It also means the route is not tied to Codex by the tool: any prefix that passes the probe is
+    taken. What the ruling fixed is the default.
+  - **`here` stays possible** — `designate` needs to run the build and the check before any worker has touched the
+    tree, the selftest's arms of logic run with it, and a product may have nothing else. On what a worker wrote it is
+    the hole of 9.17. It is not stopped; it stands in the row and in `count`.
+  - **`designate` runs its build and check in the place too**: for a second instruction the tree it runs on holds
+    what a worker wrote.
+  - **No comparison of the whole directory before the check**: it was a guard for a check that ran outside (9.17,
+    9.18). With the check apart, the sentence that did not stand (9.23) has nothing left to hold.
+  - **A request made directly is marked `by: direct`**, not `by: worker` (9.18's note): under A2 no worker calls the
+    tool.
+  - **Not corrected**: the unreadable error text of 9.25. Owed.
+- **The acceptance, amended** (the names V1-V6 and the one `required_gates` line stand; V3, V5 and V6 are as frozen
+  in 9.8):
+  - **V1** — as in 9.8, with its last sentence reading: the block as `/eco-fix` prints it, filled with scratch values,
+    is taken by `designate` without a refusal, and what `designate` prints holds **the three lines of 9.23 D1**.
+  - **V2 — the end of a started worker, and the place of the check.** On a scratch repository, on Windows and on Linux
+    (there by the process group): a worker that never returns is ended with a child and a grandchild when the minutes
+    are up, and the entry says LIMIT; **a child that a worker leaves behind when it ends is ended before the check.**
+    (Gone: "a worker that goes on after its request was certified is ended" — the worker makes no request.) **A call
+    whose place can write the ledger, or in whose place commands do not run, is refused and leaves nothing.** For each
+    factory CLI the route is claimed for, on its direct path and under its default sandbox: the worker's last message
+    is received by `run` and the row is written from outside. **For each place the route is claimed for, on a
+    repository under the temporary directory and on one outside it: the build and the check run there, a check that
+    tries to write the ledger fails, and the certificate is written.** Where any of these fails, that is a finding
+    and the route is not claimed for that CLI or that place.
+  - **V4** — as in 9.8, with: `run`'s refusals are a brief without the lines of D1 and a last-message file that is
+    there before the start; "a worker that ends by itself without asking → one request `by: run`" gains "marked as
+    not asked"; and added — on `NOT YET` `run` ends and the worker is not started again; a further `run` counts as the
+    next request under the same limit.
+
+### 9.30 Pieces 2 and 3 — the order, and piece 2 with its completion condition fixed before the work (2026-12-05)
+
+- **The order is the producer's** (9.12). What was shown to the user as one piece is taken in two, so that the work
+  comes back sooner: **piece 2 — the place** (where the tool starts the build and the check, the probe, the three
+  lines of D1 printed by `designate`); **piece 3 — `run`**. Owed after them, as before: `verify`, `export`, `count`,
+  the mutant copies of V4, C20c, the kit's text, V1-V6.
+- **A2 and this manufacture**: the producer is the session and writes the tool itself. A2 speaks of the kit's ECO route
+  in a product; this repository is the method's and has no worker to start for its own tools. Said plainly: this piece
+  is made in the way A2 rules out for a product, under a block of the old self-applied form, counted by hand as in
+  9.12.
+
+      ## 責任者と完了条件 — ECO-129/2
+      - 発行の理由: choice
+      - 理由の引用: 「採る」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/tools/work-certificate.py
+      - ビルド: `python -m py_compile method/tools/work-certificate.py`
+      - 完了の確認: `python method/tools/work-certificate.py --selftest`
+      - 完了の確認のファイル:
+      - 作業の上限: 報告 6 回, 120 分
+
+- **The arms, fixed by name before the code.** A change of an arm after this commit is counted and reported.
+  - *Changed arms of piece 1, counted now*: **G1** and **G3** expect the three lines of D1 in what `designate` prints
+    (`REQUEST <id>`, the build named, "完了の確認のファイルは変えない") in place of P3's; and the selftest's own calls
+    of `designate` and `request` name the place `here`. No other expectation of the 31 changes.
+  - *New, known-bad, each for its own reason*: **PL1** a request in a place that can write the ledger (a prefix that
+    only runs the command) → exit 2, `PLACE_NOT_APART`, nothing recorded, the build not run. **PL2** a request in a
+    place where commands do not run (a prefix that exits without running) → exit 2, `PLACE_UNAVAILABLE`, nothing
+    recorded. **PL3** a place name outside the three forms → exit 2, nothing recorded. **PL4** `designate` in a place
+    that can write the ledger → exit 2, `PLACE_NOT_APART`, nothing recorded. **PL5** the probe leaves nothing behind:
+    after PL1 no file of the probe's stands beside the ledger.
+  - *New, known-good*: **PL6** a request with `here` → the row says `place: here` and `by: direct`.
+  - **There is no known-good arm for a place that is apart in the selftest**: nothing in a plain test directory can
+    refuse a write. That arm is real or it is nothing, and it is the measurement below.
+- **A measurement with the piece, not part of its completion check** (it needs Codex on the machine and so cannot be
+  in the selftest, which CI runs): `--place-check <dir>` — on a scratch repository made in `<dir>`, with the default
+  place: (PC1) a tree that passes is certified and the row says `place: codex-workspace`; (PC2) a check that tries to
+  append to the ledger fails and the ledger has no foreign line. Run twice, once with `<dir>` under the temporary
+  directory and once outside it (in this repository's ignored `obj/`). It is V2's last sentence for this machine. If
+  the one outside the temporary directory fails, that is the finding of 9.28's open limit, reported as it is.
+- **What the pass will not show**: anything of `run`; a real build; another machine.
 
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
