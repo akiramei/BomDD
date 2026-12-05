@@ -2679,6 +2679,103 @@ producer; the minutes running through the requester's time (D5).
 - **Left**: the scratch repository `codex-trial-7` and the files `trial7-*` in the scratchpad (outside the
   repository; the worker's output holds the machine's paths).
 
+### 9.36 Piece 4 — `verify`, `export`, `count`, with the completion condition and arms fixed before the code (2026-12-05)
+
+- **The user's word**: 「片 4 へ進む」, to the question whether piece 4 goes on, after 9.35. On the screen with it: that
+  the block and the arms are fixed and recorded first, that the three refusals of `run` without an arm are taken in,
+  and that no Codex is started.
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand.
+
+      ## 責任者と完了条件 — ECO-129/4
+      - 発行の理由: choice
+      - 理由の引用: 「片 4 へ進む」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/tools/work-certificate.py
+      - ビルド: `python -m py_compile method/tools/work-certificate.py`
+      - 完了の確認: `python method/tools/work-certificate.py --selftest`
+      - 完了の確認のファイル:
+      - 作業の上限: 報告 6 回, 120 分
+
+- **The three commands** (9.3; the details are the producer's and are told, not asked):
+  - **`verify <ECO-id> [--commit <rev>]`** — per deliverable path as the blocks write it: `CERTIFIED MATCH`,
+    `NO CERTIFICATE` or `CHANGED AFTER CERTIFICATE`, by the last instruction that names the path (a path inside a
+    named folder, or a folder that holds a named path, counts as named). Exit 0 only when every path is
+    `CERTIFIED MATCH`; exit 1 otherwise. **Nothing designated, no ledger, or no copy in the commit is exit 1
+    (`NO LEDGER`), not a pass**: as 9.3 words it, "every path" would be true of no path. It runs no check. Without
+    `--commit` it reads the ledger by the one rule of 9.3; with it, the copy and the ids in that commit, and writes
+    nothing.
+  - **`export <ECO-id>`** — writes the ledger to `bomdd/certs/<ECO-id>.jsonl`; refuses with no ledger (`NO_LEDGER`)
+    and where the copy that is there is not a beginning of the ledger (`COPY_MISMATCH`). **Since the copy becomes
+    part of a repository, it counts and prints what a reader should look at before a commit**: the rows that hold
+    the end of a failing output, and the rows whose order file was given as a full path. It does not refuse on
+    them: a ledger cannot be rewritten, so a refusal would hold for good.
+  - **`count <ECO-id | ledger file> [--commit <rev>]`** — a measure; **it writes nothing**, and so does not go
+    through the rule that starts a ledger from a copy. Per instruction: the reason and the quotation, the worker and
+    the responsible, the place of the designation, the runs, each request with its time, answer, `by`, `asked` and
+    place, the requests after a certificate or `LIMIT`, the time from the designation to the first request, the
+    longest time between two requests, the result. Per ECO: **changed between certificate and designation**. With a
+    commit: what `verify` says of it, and **not asked** for an instruction with no request whose paths in the commit
+    differ from the designation's. No ledger is reported as `NO LEDGER`. Exit 0 whenever it could read; exit 2
+    otherwise. A row written before piece 2 (no `place`, `by: worker`) is shown as it is.
+- **The arms, fixed by name before the code.** A change after this commit is counted and reported. No Codex is
+  started. The selftest's scratch commits name a throwaway identity and no signing, on the scratch repository only
+  (CI has no identity — ECO-020). Each arm that expects exit 2 also expects its own word; each arm that expects
+  something to be absent also expects something present in the same output.
+  - *`verify`*: **VF1** known-good — after a certificate → exit 0, `CERTIFIED MATCH`. Known-bad: **VF2** the
+    deliverable edited after the certificate → exit 1, `CHANGED AFTER CERTIFICATE`; **VF3** designated and not
+    certified → exit 1, `NO CERTIFICATE`; **VF4** nothing designated → exit 1, `NO LEDGER`; **VF5** the ledger of
+    another tree put in place → exit 1, `CHANGED AFTER CERTIFICATE`; **VF7** `--commit` on a commit whose
+    deliverable differs, while the work tree is as certified → exit 1, `CHANGED AFTER CERTIFICATE`, and `verify`
+    without `--commit` is exit 0 at the same moment; **VF8** `--commit` on a commit without the copy → exit 1,
+    `NO LEDGER`; **VF9** a later instruction that names the same path, designated and not certified → exit 1,
+    `NO CERTIFICATE`; **VF10** a revision that does not exist → exit 2, `BAD_REVISION`. **VF6** known-good —
+    `--commit` on a commit made from the certified tree with the exported copy → exit 0, `CERTIFIED MATCH`, and the
+    ledger's bytes are as before.
+  - *`export`*: **EX1** known-good — after a certificate the copy's bytes are the ledger's. **EX2** known-bad — no
+    ledger → exit 2, `NO_LEDGER`. **EX3** known-bad — a copy that is not a beginning of the ledger → exit 2,
+    `COPY_MISMATCH`, the copy unchanged. **EX4** known-good — after a further row, again → the copy's bytes are the
+    ledger's. **EX5** known-bad — a ledger with one failing output and an order file given as a full path → the two
+    counts are printed as 1 and 1.
+  - *`count`*: **CT1** known-good — a ledger with a direct `NOT YET`, a run that is certified, a request after the
+    certificate and a second instruction with `choice` and a quotation, its times set in the scratch ledger and one
+    row's place set to `codex-workspace`: the output holds the two reasons, the quotation, both answers, `by run`
+    and `by direct`, `asked true`, both places, "1 request after the certificate", the two durations as set (120
+    and 300 seconds), and the ledger's bytes are as before. **CT3** known-good — in that output the second
+    instruction is listed and nothing is reported as changed between certificate and designation. Known-bad:
+    **CT2** an edit between a certificate and the next designation → reported as such; **CT4** `--commit` on a
+    commit whose deliverable differs → `CHANGED AFTER CERTIFICATE`; **CT6** `--commit`, an instruction with no
+    request whose path changed → `NOT ASKED`; **CT7** no ledger → `NO LEDGER`; **CT8** an instruction that ended at
+    the limit → its result is `LIMIT`; **CT9** a file that is not a ledger → exit 2, `LEDGER_UNREADABLE`; **CT10**
+    a run whose worker ended without the line → `asked false`. **CT5** known-good — `--commit` on the commit made
+    from the certified tree → `CERTIFIED MATCH` and nothing reported as changed. **CT11** known-good — only a copy
+    in the work tree and no ledger → reported from the copy, and no ledger is made.
+  - *`run`'s refusals that had no arm* (9.33), known-bad, each exit 2, nothing recorded, the worker not started:
+    **RN19** a check that would leave the place (`COMMAND_ESCAPES_PLACE`); **RN20** a place name outside the three
+    forms (`PLACE_UNKNOWN`); **RN21** a place where commands do not run (`PLACE_UNAVAILABLE`); **RN22** a brief
+    that cannot be read (`BRIEF_UNREADABLE`).
+  - **The count this gives**: 60 + 10 + 5 + 11 + 4 = 90 (known-bad 74, known-good 16).
+- **A measurement with the piece, not part of its completion check; nothing is started**: `verify` and `count` on
+  three ledgers kept from the starts, read in their scratch repositories. Expected, written before the code:
+  - `codex-trial-7` (9.35; rows of `run`): `verify` exit 0 with `CERTIFIED MATCH calc.py`; `count` one
+    instruction, one run, one request `CERTIFIED`, `by run`, `asked true`, place `codex-workspace`.
+  - `codex-trial-3` (9.18-9.20; rows written before piece 2 — `by: worker`, no place): neither command fails on
+    the old rows; `count` two requests, `NOT YET` then `CERTIFIED`, `by worker`; `verify` exit 0 if the tree is as
+    it was certified.
+  - `codex-trial-4` (9.22; designated, the worker wrote, nobody asked): `verify` exit 1 with `NO CERTIFICATE`;
+    `count` no request.
+- **Declared before the work**:
+  - A folder as a deliverable is not among the arms of `--commit`: the ids of a work tree take in files that are
+    not committed, the ids of a commit do not.
+  - Where one instruction names a folder and a later one a file inside it, `verify` may say `CHANGED` of the folder
+    where a finer reading would not. It errs to the closed side; no arm.
+  - **Found by reading after 9.33 and told to the user, not yet in the record**: on Linux, where the worker is
+    ended at the minutes, the wait for the group to be gone is likely to run its full ten seconds each time (the
+    leader is taken up only after the wait). Not run, not corrected.
+  - **Not in this piece**: the mutant copies of V4; C20c; the kit's text; the hole of 9.33 (a worker that changes
+    the block); the unreadable error text of 9.25.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
