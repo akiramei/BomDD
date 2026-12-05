@@ -1,0 +1,26 @@
+HOLDS F1 route — a limit of one request: run exit 3 LIMIT; run again exit 3, the worker not started, 1 run line(s) in count; verify exit 1 NO CERTIFICATE; the next instruction: first exit 2 FIRST_AGAIN, choice with no words exit 2 NO_QUOTATION, choice with the words exit 0
+DOES NOT HOLD F1 text — step 2 (.claude/skills/eco-fix/SKILL.md:55): 0 of 2 phrases there; missing: `LIMIT` は、手順 3.7 の報告 / 自分で直さず; step 3.7 (.claude/skills/eco-fix/SKILL.md:87): 0 of 1 phrases there; missing: `LIMIT` で閉じた指示; R9 上限 (bomdd/change-management.md:125): 0 of 5 phrases there; missing: R9 の報告 / `choice` / `FIRST_AGAIN` / `NO_QUOTATION` / `NO CERTIFICATE`
+HOLDS F2 route — no worker started; the deliverable written by the script; request exit 0 CERTIFIED; count exit 0: `by direct` there, 0 run line(s), NOT ASKED not there, NO LEDGER not there
+DOES NOT HOLD F2 text — R9 範囲と限界 (bomdd/change-management.md:139): 0 of 3 phrases there; missing: `request` を自分で呼ぶ / `by direct` / `run` の行が無い; the item that runs count (.claude/skills/eco-accept/SKILL.md:15): 0 of 2 phrases there; missing: `by direct` / `run` の行が無い
+HOLDS F3 route — the deliverable changed after its certificate: verify exit 1 CHANGED AFTER CERTIFICATE
+DOES NOT HOLD F3 text — the golden stop (.claude/skills/eco-fix/SKILL.md:101): 0 of 3 phrases there; missing: `CHANGED AFTER CERTIFICATE` / `NO CERTIFICATE` / R9 を使っていない; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 0 of 1 phrases there; missing: 「R9 を使っていない」とその理由
+DOES NOT HOLD F4 text — R4 (bomdd/change-management.md:37): 0 of 2 phrases there; missing: R9 の証明書か `LIMIT` の後は、何を直すかを AI が決めない / R9 の報告に出す場合
+DOES NOT HOLD F5 text — R9 指定 (bomdd/change-management.md:111): 0 of 1 phrases there; missing: 依頼者が自分で足した値; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 0 of 1 phrases there; missing: 依頼者が自分で足した値
+DOES NOT HOLD F7 text — R9 証明書の後 (bomdd/change-management.md:128): 0 of 2 phrases there; missing: 名指されなかった受入コマンドの赤 / この規則は決めていない
+HOLDS F8 route — run exit 1 NOT YET; run with the same last-message file exit 2 LAST_MESSAGE_EXISTS; run with another file and the failing output in the brief exit 0 CERTIFIED; 2 run lines in count
+DOES NOT HOLD F8 text — step 2 (.claude/skills/eco-fix/SKILL.md:55): 0 of 3 phrases there; missing: 落ちた出力をブリーフに足し / `LAST_MESSAGE_EXISTS` / 分数は最初の `run` から数え続け; 工程 2, the R9 item (.claude/skills/factory-delegate/SKILL.md:78): 0 of 2 phrases there; missing: 落ちた出力をブリーフに足し / `LAST_MESSAGE_EXISTS`
+HOLDS F13 route — count writes the place on each line of the ledger it prints: 5 lines (1 designation, 2 runs, 2 requests), all `here`
+DOES NOT HOLD F13 text — step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 0 of 2 phrases there; missing: `run` にも同じ / `COMMAND_ESCAPES_PLACE`; 工程 2, the R9 item (.claude/skills/factory-delegate/SKILL.md:78): 0 of 1 phrases there; missing: この `run` にも同じ
+HOLDS F6 route — count gives the time from the designation to the first request, and no time before the designation
+DOES NOT HOLD F6 text — R9 範囲と限界 (bomdd/change-management.md:139): 0 of 2 phrases there; missing: 指定の前の依頼者の時間 / 測ってもいない
+HOLDS F9 route — a worker that changes the block: run exit 2 BLOCK_CHANGED; the worker was started (it wrote the deliverable); count: 1 run line(s), 0 request(s)
+DOES NOT HOLD F9 text — 工程 2, the R9 item (.claude/skills/factory-delegate/SKILL.md:78): 0 of 2 phrases there; missing: `BLOCK_CHANGED` / `WORKER_NOT_STARTED`; still there: 拒否(exit 2・作業者は起動していない)
+HOLDS F10 route — the worker weakens the test and leaves the deliverable: the test not named as a check file — run exit 0 CERTIFIED; named — run exit 1 check altered
+DOES NOT HOLD F10 text — R9 範囲と限界 (bomdd/change-management.md:139): 0 of 2 phrases there; missing: 作業者が弱めることができ / `CERTIFIED`; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 0 of 1 phrases there; missing: 全部「完了の確認のファイル」に挙げる
+HOLDS F12 route — a check whose file does not exist (a typing error): designate exit 0 DESIGNATED
+DOES NOT HOLD F12 text — step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 0 of 2 phrases there; missing: 確認が落ちた理由を読まない / 打ち間違えたコマンド
+HOLDS F19 route — a copy changed by hand: verify exit 2 COPY_MISMATCH, count exit 0, verify --commit exit 1; a tree with the copy and no ledger: a refused designate (exit 2) leaves a started_from_copy line
+DOES NOT HOLD F19 text — section 4 (bomdd/change-management.md:258): 0 of 2 phrases there; missing: `COPY_MISMATCH` / `count` と `--commit` の形は止まらない; still there: 道具のどのコマンドも exit 2 で止まる; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 0 of 1 phrases there; missing: `started_from_copy`; still there: なら何も記録されていない
+HOLDS COPY — the repository's copy of /factory-delegate against the kit's, `{{METHOD}}/` taken out: 1 line(s) only in the kit's, 5 only in the copy (the header: 1 and 5)
+HOLDS TOOL — the tool is blob 948ff24 (expected 948ff24); the product's copy is the same bytes
+v3_kit: DOES NOT HOLD — F1 text, F10 text, F12 text, F13 text, F19 text, F2 text, F3 text, F4 text, F5 text, F6 text, F7 text, F8 text, F9 text

@@ -3515,6 +3515,88 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 
 **Not pushed.** The branch `push-3f8faf9` holds seven commits beyond `origin/main` with this one.
 
+### 9.48 Piece 9 — thirteen findings of the reading (groups A, B, C) corrected in the kit's text, with the completion condition fixed before the text (2026-12-06)
+
+- **The user's word**: 「A・B・C を直す」, to the question how far the findings of 9.47 are corrected. On the screen
+  with it: A — where the work is not taken away (F1, F2, F3, F4, F6, F7); B — where following the text gets stuck at
+  the tool (F8, F9, F12, F13, F19); C — what the design says and the kit lacks (F5, F10); D (F11, F14-F18, F20) is
+  left recorded; the tool's code is not changed; the completion check walks the routes.
+- **Two questions on the same screen had no answer in the reply.** (1) When the user is shown that R9 was not used or
+  that a deliverable changed after its certificate (F3): F3 is in A, so a form is needed. The requester takes the one
+  it recommended on that screen — one line in the list at the golden stop, no new stop — on the user's earlier word
+  「私の裁定なしで優れた方を選択可能ならそれで構いません」. Told, not asked; it turns to step 3.7 on a word. (2) The
+  playbook sentence: not woven, open.
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand. The check was written by the session before the text, and is not a deliverable.
+
+      ## 責任者と完了条件 — ECO-129/9
+      - 発行の理由: choice
+      - 理由の引用: 「A・B・C を直す」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/templates/product-profile/change-management.md, method/templates/product-profile/skills/eco-fix.md, method/templates/product-profile/skills/eco-accept.md, method/templates/product-profile/skills/factory-delegate.md, .claude/skills/factory-delegate/SKILL.md
+      - ビルド: `python -m py_compile bomdd/reports/eco-129-work-certificate/v3_kit.py bomdd/reports/eco-129-work-certificate/v2_kit.py bomdd/reports/eco-129-work-certificate/v1_kit.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/v3_kit.py . <new scratch dir>`, `python bomdd/reports/eco-129-work-certificate/v2_kit.py . <new scratch dir>`, `python bomdd/reports/eco-129-work-certificate/v1_kit.py . <new scratch dir>`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-129-work-certificate/v3_kit.py, bomdd/reports/eco-129-work-certificate/v2_kit.py, bomdd/reports/eco-129-work-certificate/v1_kit.py
+      - 作業の上限: 報告 3 回, 120 分
+
+- **What is corrected, from what, and what stops or measures it.** Where the design does not say, no rule is made:
+  the text declares, or the finding is returned.
+
+  | | the text | from | stop / measure |
+  |---|---|---|---|
+  | F1 | After `LIMIT` the session does not repair the deliverable and does not start the worker again; it goes to the R9 report and stops; going on is the next instruction with `choice`. `/eco-fix` step 2 and 3.7, R9's item 上限 | 9.3 P4 (going on is a new instruction with `choice`), P5 ("the runs used up" read as LIMIT) | stop: `run` starts no worker, `designate` refuses `first` and a `choice` without words. measure: `verify` says `NO CERTIFICATE` |
+  | F2 | R9's limits name the third trace — a session that designates, writes the deliverable itself and calls `request` is certified; `count` shows `by direct` and no `run` line. `/eco-accept`'s item says to read for it | 9.29 (a direct request is marked `by: direct`), A2 of 9.26 | measure: `count` |
+  | F3 | The list at the golden stop names what step 5's `verify` gave (`CHANGED AFTER CERTIFICATE`, `NO CERTIFICATE`) and 「R9 を使っていない」 with its reason | the requester's choice, above | none — it is shown; the user decides |
+  | F4 | R4: after a certificate or a `LIMIT` the AI does not decide what is repaired; the R9 report is in the list of what goes back to the user | 7.1 W4/W5 ("the owner's own decision to repair a review finding — is closed by W4") | none (text against text) |
+  | F5 | The completion check holds what comes from the request; no value the requester added on its own. R9's item 指定, `/eco-fix` 1.5 | 9.3 P1 ("no value the owner added on its own") | none — the values reach the user at the notice |
+  | F6 | first half: the requester's time before the designation has no limit and is not measured (the minutes begin at the first `run`). R9's limits | the tool (`_first_time`); 9.5's form | none, declared |
+  | F7 | A red acceptance command the user does not name: declared as not decided — the steps ask for all green, so the tree is neither a fix commit nor a turn's version; the report says so, red by red | the design does not say (9.4: "what the user does not name … a known defect, shown at the golden" beside all green) | none, declared |
+  | F8 | A second start after `NOT YET`: the failing output in the brief, the three lines as they are, another last-message file, the minutes go on. `/eco-fix` step 2, `/factory-delegate` step 2 (both copies), and its "one delegation" line | 9.23 D5 | stop: `LAST_MESSAGE_EXISTS`; measure: `count`'s run lines |
+  | F9 | exit 2 is not always "the worker was not started": `BLOCK_CHANGED` after the worker ends; `WORKER_NOT_STARTED` leaves the run line and the clock | the tool (lines 540, 802) | measure: `count`'s run lines |
+  | F10 | A test the check runs that is not a named check file can be weakened and the answer is `CERTIFIED`; name every file the check reads. R9's limits, `/eco-fix` 1.5 | 9.5 | stop for a named file (`check altered`); none for the rest, declared |
+  | F12 | `designate` does not read why a check fails; run the check's command in step 1 and read the reason | the tool (lines 503-505); R5 | none, declared |
+  | F13 | The place is named at each call: with `--place` at `designate`, the same at `run`. `COMMAND_ESCAPES_PLACE` is named | the tool (line 1811, 420-424) | stop: the refusal (not walked here) |
+  | F19 | Which commands stop when the copy no longer heads the ledger (not `count`, not the `--commit` forms); a refused `designate` can leave a `started_from_copy` line | the tool (`_open_ledger`) | — |
+
+- **Returned, not corrected**: F6's second half — "a red probe is the weight" beside "a probe is written for what the
+  user names". 9.4's walk has the reviewer's probe red; whether the requester writes a probe for a finding before the
+  report is not in the design. **F7 gets no disposition** — only the declaration above.
+- **The producer's readings, not the design's words**: P4's "the next stop" is read as the R9 report, with nothing done
+  between `LIMIT` and it (R4 has the same stop word for a tree that is not all green and cannot go to the golden). F3's
+  form. Both are told to the user at the return.
+- **The completion check** (`v3_kit.py <BomDD root> <scratch dir>`, `5ac462c`; a scratch product from `bomdd-init`; a
+  stand-in worker of a few lines; nothing committed in the product). **Every call of `designate`, `request` and `run`
+  names `--place here`; the script does not start one that does not, and exits 2.** Each finding has two halves, and
+  both must hold:
+  - **route** — the route is walked with the kit's tool and the exit code and the tool's words are read. **This half
+    reads the tool and holds before the correction** (as A2 and C2 of 9.44 did).
+  - **text** — in the step or item that sends a session down that route, the text names what the route gave. **This is
+    the half the correction turns.** It reads for phrases in a named part of a file; it does not read meaning.
+  - F4, F5, F7 have a text half only. F6's and F13's route halves are thin: `count` prints no time before the
+    designation; `count` prints the place on each line.
+  - **COPY**: the repository's copy of `/factory-delegate` differs from the kit's by its header and `{{METHOD}}/` only.
+    **TOOL**: the tool is blob `948ff24`.
+  - With it: `v2_kit.py` (`91af849`) and `v1_kit.py` (`3ef1d2e`), unchanged, and `--quick`. What the new text must not
+    break there: in `/eco-accept`'s item exactly two backticked commands of the tool (A2); no "do not commit" in
+    `/eco-fix` step 5 (C1); the sentence of (b) on one line (B1); K3, K4.
+  - **Its known-bad, on the text as it is — seen before this section was written**: exit 1; the thirteen text halves
+    named; the ten route halves, COPY and TOOL holding. Kept as `v3-kit-output-known-bad.txt` (`48efc92`). A first
+    run had the script reading the wrong "2." of `/eco-fix` (the precondition, not the step); the script was corrected
+    and run again. Neither run is a request.
+- **What follows each result — fixed here**: a text half that does not hold → the text is corrected and asked again
+  (counted). A route half that does not hold after the correction, a red of `v1_kit.py`/`v2_kit.py` that only a
+  change of those scripts would turn, COPY or TOOL red for a reason outside the five files → the work stops at that
+  request and comes back. Where text and tool differ, the text follows the tool. No check file is changed after
+  this commit. A request = one run of the four commands of the block.
+- **Not in this piece**: group D; the tool; `/eco-turn` (a looped change hands a version over there instead of the
+  golden stop — F3's line is not added to it); the playbook sentence; a second reading; the full run and the push.
+  Anything else seen on the way is returned, not corrected. After the pass nothing is added.
+- **Declared before the work — what the pass will not show**: that a session follows the text; that the text is
+  right where it only declares (F4-F7); the default place (`codex sandbox`), never started here;
+  `COMMAND_ESCAPES_PLACE` and `WORKER_NOT_STARTED`, not walked (the first is in the selftest, PL7 and PL9); a check
+  that fails only in the place (F12, read in the code); the `--commit` forms on a ledger's copy; C11.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
