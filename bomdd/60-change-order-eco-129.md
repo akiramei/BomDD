@@ -3814,6 +3814,33 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 - **Declared before the work — what the pass will not show**: that the sentence is right, that anyone follows it
   or that it has an effect — it enters as a candidate whose own line says nothing stops it; C11.
 
+### 9.53 Piece 11 — the playbook sentence woven into §8.5: asked once, passed; what the pass shows and what it does not (2026-12-06)
+
+- **Asked once, of three.** Request 1, a few minutes after the commit of 9.52 (`f691669`): the build exit 0;
+  `v5_playbook.py` exit 0 — P1-P5 hold: one item of §8.5 names `BomDD ECO-129` and is marked `candidate` (the
+  playbook's lines 1091-1098); bare, it is the recorded sentence and its line 強制, 479 characters, the same
+  character for character; the playbook with the item taken out is the file of commit `3f8faf9`; the tool is blob
+  `948ff24`. `--quick` exit 0. **Nothing was changed after the pass**; the check file was not changed after 9.52.
+- **Made by**: the session itself (EQ-006). The item was built by a script from the sentence taken out of the
+  session's record; no word of it was typed again. **The script ended with exit 1** — at its last line, a print of
+  the item to a console that could not show a character, after the file was written whole; P2 and P4 read the file
+  that is there.
+- **What reads differently now**: `method/bomdd-playbook-v1.md` (`67d1cef`), eight lines added and none taken out —
+  the eighth item of §8.5.
+- **What the pass shows**: the playbook holds what the user saw and approved, with the mark `candidate` and the
+  ECO's number and nothing more; what its line 強制 names exists.
+- **What it does not show**: that the sentence is right, that anyone follows it, or that it has an effect. It is in
+  the playbook as a candidate that says of itself: stop = none. C11.
+- **V6**: its first half is met by 9.52 (the sentence and the answer, before the playbook). **Its second half is
+  not**: the tracked item in `method/improvements.md` — the first three ECOs a product runs under R9 — is not
+  registered, and EXP-20261204-06 still names the old tool. So the candidate is in the playbook with no item that
+  says when its effect is read. On the user's word.
+- **Open, each on the user's word**: that tracked item; V1-V5 and the calibrate receipt; the missing arms of 9.37,
+  the hole of 9.33, the wait of 9.36, the text of 9.25; what 9.51 lists as still as it was; the full run and the
+  push.
+
+**Not pushed.** The branch `push-3f8faf9` holds fourteen commits beyond `origin/main` with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
