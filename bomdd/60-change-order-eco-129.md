@@ -3496,6 +3496,16 @@ writing through `request`), F3 (non-use shows after the golden) — and one wher
 (F4). The pass of K1-K6 and of A1-C2 showed that words are there and that names fit the tool; 9.43 and 9.45 said so.
 **F2 is also about the tool**: 9.26 has `request` made by `run`, and the command line takes it from anyone.
 
+**Added after the commit of this section (`1ca8fb2`) — a correction of what it says about F2, and what was read only in part.**
+- **F2 is a gap in the kit's text, not a deviation of the tool.** The section above says "F2 is also about the tool"
+  and leans on 9.4, which is older than A2. 9.29 (line 2319), read since, has it: "A request made directly is marked
+  `by: direct`". The design keeps the direct request and marks it; what is missing is in the kit — R9's range names
+  two traces (`NO LEDGER`, `NOT ASKED`) and not this third one, and no step tells a reader of `count` to look for
+  `by direct` or for an instruction with no `run` line. Whether the tool should take a direct request at all is a
+  separate question, not raised by this finding.
+- **Read only in part by the producer**: F12 — line 505 of the tool only; F18 — six lines of `CLAUDE.product.md`,
+  and `AGENTS.product.md` not opened; F19's second half — line 372 only, not the path to a later refusal.
+
 **Not done, as fixed in 9.46**: no finding is corrected; no second start; no message to the reviewer. Not checked by
 anyone: `codex sandbox` with ordinary test commands (F12, F13), a worker changing the order's block under the sandbox
 (F9), the selftest's body, the order outside the given ranges.
