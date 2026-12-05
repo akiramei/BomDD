@@ -2018,7 +2018,7 @@ second way shown (the ledger moved into the work tree, 9.0's form kept) is not t
 - **A worker that nobody starts.** The words on the screen speak of "the one who started it"; they say nothing of a
   worker that is the session itself. 9.5 says the counted case happened there, and 9.6 dropped W1 (manufacture given
   to a started process) because the form of 9.0 "does not ask who the worker is". The form now taken needs a starter.
-  What becomes of the session as its own worker was not shown to the user and is **asked (question A, below)**. Until
+  What becomes of the session as its own worker was not shown to the user and is **asked (question A, below)**. **Answered in 9.26: A2.** Until
   it is answered, P3 and `request` of 9.3 stand for that worker as they are. Whether a sub-agent of the session counts
   as a started worker — its last message does come back to the one that started it — is not measured.
 - **A sentence given to the user does not stand as given.** Before the ruling the producer wrote that `run` would
@@ -2190,6 +2190,65 @@ producer; the minutes running through the requester's time (D5).
 - **Nothing is changed by this**: 9.23, the tool and the kit's text stand as they were. Question A is still open.
 - **Left**: the scratch repository `codex-trial-5` (with the control's `probe.txt` beside its hand-made ledger) and
   the outputs, in the session's scratch directory.
+
+### 9.26 The user's rulings on the two questions of 9.23 — A2 and B1 (2026-12-05)
+
+- **The user's words**: 「A2 / B1」, written under a pasted review that set out both questions with two ways each and
+  recommended these two. The review's text for A2, which the user had before them: manufacture is handed to a worker
+  that is started apart; the case in which the trouble arose then also gets the return to the requester after the
+  build; every ECO that changes product code pays for a start; **and that the worker is kept by a machine from
+  running tests first has not been seen so far.** For B1: one more measurement with a setting under which only the
+  work tree can be written, the setting and the limit written down first, stopped before the run if no setting is
+  found that meets it.
+- **A2 — manufacture always goes to a worker that someone starts.** The session is not its own worker. With it:
+  - P3's five lines, which told a worker to build through the request, are no longer given to any worker; the lines
+    are those of 9.23 D1. `request` stays as the tool's own act, made by `run` (and its 31 arms stay, under the
+    condition written in 9.23).
+  - What 9.6 let fall with W1 is back: every ECO that changes product code pays for a start of a worker.
+  - **A2 is a rule with a measure, not a stop.** Nothing keeps a session from changing the product code itself; what
+    shows it is `count --commit` — a fix with no ledger, or paths changed with no request (9.3). 9.5's line on the
+    session as its own worker, "ended by nothing here", now reads: against the rule, and seen at the count.
+  - **What "a worker that someone starts" is, as designed**: a process that `run` starts as a command. The one such
+    worker seen is Codex on its direct path (9.18-9.22). A sub-agent of the session is not a command `run` can start
+    and is not measured. **A product with no factory CLI has, under A2, no worker this design can start** — said here
+    because it follows from the ruling and was not on the screen.
+  - The frozen acceptance and the kit's text are amended in one piece once question B is settled (9.23).
+- **B1** — the measurement is fixed in 9.27.
+- **Found while reading for B1, outside the design**: each `codex exec` start of the trials left an entry in the
+  user's own Codex configuration that marks its scratch repository as trusted — four entries, for the repositories of
+  9.15-9.22. Codex wrote them; the producer chose no trust setting. They are not removed here; the user is told.
+  `codex sandbox` (9.25) left none.
+
+### 9.27 `codex sandbox` with the built-in profile `:workspace` — what is read and the limit, fixed before the run (2026-12-05)
+
+- **The policy the user chose** (as shown with B1): what the worker was allowed and no wider — the work tree can be
+  written.
+- **How the setting was found** (read, in the order announced; nothing run): the help of `codex sandbox` has
+  `-P, --permission-profile <NAME>`, "Named permissions profile to apply from the active configuration stack". The
+  user's Codex configuration defines no profile of its own and sets no `sandbox_mode`; its `[windows]` table says
+  `sandbox = "elevated"`. Codex's page on permissions (learn.chatgpt.com/docs/permissions, marked beta, read on
+  2026-12-05 through a helper) names three built-in profiles, `:read-only`, `:workspace` and `:danger-full-access`;
+  of `:workspace` it says that it allows writes inside the active workspace roots and the system's temporary
+  directories, and, where a profile extends it, that the root's `.git` stays read-only. The page does not mention
+  `-P` or `codex sandbox`, and does not say that `:workspace` is the same as the older `workspace-write`.
+- **Against the policy**: the worker's starts printed `workspace-write [workdir, /tmp, $TMPDIR]`. `:workspace` as the
+  page describes it — the roots and the temporary directories — is read as the same extent and not a wider one. That
+  is a reading of two texts; the run shows the tree and the git directory and nothing about elsewhere.
+- **The one spelling**: `codex sandbox -P :workspace -- <command>`, called as in 9.24. If Codex refuses it as a
+  spelling (an unknown profile, a usage error), nothing else is tried and that is reported. No `-c`, no other
+  profile, no second setting.
+- **Setup and commands**: as 9.24, on a new scratch repository (`codex-trial-6`): (p0) exit 3, (p1) the ledger probe,
+  (p2) the tree probe, (p3) the block's build, (p4) the block's check, the whole directory against the list, then the
+  control from outside. Each once, each ended after 60 seconds.
+- **What would make it a place for D6**, fixed now: (p2) exit 0 and (p1) exit 0 — the tree is written and both writes
+  at the ledger are refused with a permission error; (p3) exit 0 with the compiled file new against the list; (p4)
+  exit 0; (p0) exit 3; the control exit 4. Any other combination is reported as it is and is not a place as it comes.
+- **The limit**: this is the second measurement for question B. If it does not settle the place, no third is put
+  forward; it goes back to the user as a review of the plan. Any sign of a model's session, of a login or of a request
+  for higher rights ends the run.
+- **What it cannot answer**: any other machine, system or configuration; a product without Codex; whether the
+  extent is wider somewhere that is not probed (the scratch repository itself lies under the system's temporary
+  directory, which the profile lets be written); whether a process can leave the sandbox; a real build. One run.
 
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
