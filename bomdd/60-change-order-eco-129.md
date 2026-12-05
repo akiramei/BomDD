@@ -3223,6 +3223,86 @@ producer; the minutes running through the requester's time (D5).
   factory in a product; a fix commit with the copy of the ledger under a product's hooks; products that exist get
   this text only by their own ECO (the kit in a product is a frozen copy); ViewTube keeps its R10.
 
+### 9.43 Piece 7 — the kit's text: asked once, passed; what the pass shows, and what the producer added that the design does not say (2026-12-05)
+
+**Before the text.**
+- `v1_kit.py` was written and built, and run on the kit as it was: exit 1; K1 and K3 holding; K2 (17 lines), K4, K5 and
+  K6 not. 9.42 named K2 and K5; K4 does not hold where the text names no subcommand, and K6 does not run where nothing
+  is designated — so **K6's own path was run for the first time in the request**.
+- **The instrument was tightened before any text.** As first written, "R8 names R9" and "R4 names R9" looked at the
+  whole rule file, and R9's own lines would have met them. They now look inside the part of the file (R4, R8, R9,
+  section 4). The first run after that change was exit 2 — a helper's name clashed with a loop variable, and the script
+  said so as CANNOT MEASURE; corrected; the known-bad again: exit 1, the same arms, 17 lines of K2. Three runs of the
+  check before the text; none is a request.
+
+**The text, by file** (ids of the content; all LF):
+- `change-management.md` `200b164` — R9 (eight items: the designation, the notice, the lines for the worker, the start
+  and the check, the limit, after a certificate, the next process, range and limits), each item closing with the
+  command that stops or measures it or with 「なし」; in R4 two sentences; in R8 the substitution and the exception in
+  its closing sentence; in §4 the ledger's copy.
+- `/eco-fix` `cec313e` — step 1.5 (the block, how to fill it, `designate`, the notice, the place), in step 2 who the
+  producer is, in step 3 what is run after a certificate, step 3.7 (the report), in step 5 `export` and `verify`.
+- `/factory-delegate` `7377c23`, and this repository's copy `6d3af13` — the brief (the probe is given; the three lines
+  pasted; no acceptance runs by the factory), step 2 (`run` on the direct path), the isolation, steps 3 and 4 under
+  `run`. One script wrote both; they differ in their header lines and in how the tool's path is written.
+- `/eco-accept` `2f4ca52` — `verify --commit` and `count --commit`. `/eco-turn` `8a99834` — R1〜R9.
+- `work-certificate.py` `948ff24` — the header's closing sentence. No code.
+- `v1_kit.py` `3ef1d2e`.
+
+**The request — one of four.** `v1_kit.py`: exit 0, K1-K6 hold. `self-conformance.py --quick`: exit 0, 98 s (C11 not
+run; no witness). About 11 minutes after 9.42's commit. Stopped there; no deliverable was changed after it.
+- K4 read 5 subcommands (`designate`, `run`, `verify`, `export`, `count`) and 3 options (`--brief`, `--last-message`,
+  `--commit`) beside the tool's name. `request` is not written beside it anywhere. **`--place here` stands in the text
+  without the tool's name before it, and K4 did not read it.**
+- K5: the block of `/eco-fix`, nine lines, the id as `ECO-NNN/<n>`; `designate` exit 0, three lines for the worker.
+  The reason it was filled with is `first`; the forms for `choice` and `golden` that the text teaches were not put to
+  the tool here (the tool's own selftest has them).
+- K6: with `bomdd-kit/` out of the product, `run` from the moved place started the stand-in worker and answered
+  `CERTIFIED`; moved back, `verify` exit 0.
+- Kept: `v1-kit-output.txt` and `v1-kit-output-known-bad.txt` — file names inside the scratch product, line numbers,
+  arm names, exit codes.
+
+**What the producer wrote that 9.3, 9.23, 9.26 and 9.42 do not say — seen while recording, after the pass, and not
+changed.**
+- **`/eco-fix` step 5 says that when `verify` exits 1 the fix is not committed and what changed goes to the report.**
+  P6 of 9.3 says only that step 5 runs `export` and `verify` and writes down what `verify` printed, and 9.3 says that
+  nothing refuses a commit without a certificate. This is one more stop, in a sentence, with nothing behind it.
+- **A product with no factory that `run` can start**: R9 and `/eco-fix` say that it does not use R9 and writes so in the
+  ECO, and `/factory-delegate` keeps the two former items of the brief for it. 9.26 says that no other procedure is
+  made; the former items are the procedure that was there, but the sentence that sends such a product to them is the
+  producer's.
+- **`/eco-accept`** says that the two commands only measure and that a red one does not stop the skill. That follows
+  9.26 (a rule with a measure); the sentence is the producer's.
+- **Where it went, against 9.42**: the designation is a step of its own, 1.5, and not inside step 1; the report is
+  step 3.7.
+
+**What follows from the design and reads differently in the kit than before — said so that it is not found later.**
+- For manufacture that changes the protected paths, `/factory-delegate`'s route is now the direct path through `run`.
+  The companion path, which was the kit's default, is left for delegations without a designation.
+- In `/eco-fix` step 2 the one who picks among the order's ways is the started worker; the session writes no
+  deliverable. The session still writes the probe, which is under `test/`.
+- A red result of an acceptance command after a certificate no longer goes back to the factory; it goes on the report.
+- A change of one line in the protected paths pays for a start of a worker. R8's exemption for such a change is not
+  carried to R9.
+
+**What the pass does not show** (as declared in 9.42, and more):
+- **That the text is right.** Nobody but the producer has read it. K1-K6 show that it is there, that the block it
+  teaches is taken and that the names beside the tool's name fit the tool.
+- The default place in a product; a real factory in a product; `run` with Codex under the isolation.
+- **C11 was not run**, and five of the changed files are the kit's; `--quick` says of C11's inputs "not determined".
+  The full run before a push decides.
+- A product's validator and hooks with the block's heading in an order, and with the ledger's copy in a fix commit —
+  not measured. The sentence in `/factory-delegate` on check files that are moved away — from reading the code.
+- No check compares this repository's copy of `/factory-delegate` with the kit's.
+- Products that exist get the text only by their own ECO. ViewTube keeps its R10.
+
+**Owed, each on the user's word**: the playbook sentence (shown with this hand-back, not woven); the tracked item of
+V6 in `method/improvements.md` and the rewording of EXP-20261204-06; the fresh-context review and the calibrate
+receipt; V1-V6; the missing arms of 9.37, the hole of 9.33, the wait of 9.36, the text of 9.25.
+
+**Not pushed.** The branch `push-3f8faf9` holds the commit of 9.42 and this one beyond `origin/main`; the main work
+tree's `main` is at `3f8faf9`.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

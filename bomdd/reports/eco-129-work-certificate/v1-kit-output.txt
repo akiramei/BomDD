@@ -1,0 +1,23 @@
+HOLDS K1 — the product holds the tool, the rule file and the four skills
+HOLDS K2 — R9, the rule: bomdd/change-management.md:107
+HOLDS K2 — P1 the block's heading, in R9: bomdd/change-management.md:111
+HOLDS K2 — P2 the tool is named, in R9: bomdd/change-management.md:110
+HOLDS K2 — P3 the worker's lines (REQUEST), in R9: bomdd/change-management.md:119
+HOLDS K2 — P4 the limit (LIMIT), in R9: bomdd/change-management.md:125
+HOLDS K2 — P5 after a certificate (choice), in R9: bomdd/change-management.md:128
+HOLDS K2 — R8 names R9: bomdd/change-management.md:93
+HOLDS K2 — R4 names R9: bomdd/change-management.md:40
+HOLDS K2 — the ledger's copy, in section 4: bomdd/change-management.md:277
+HOLDS K2 — /eco-fix: designate: .claude/skills/eco-fix/SKILL.md:48
+HOLDS K2 — /eco-fix: export: .claude/skills/eco-fix/SKILL.md:97
+HOLDS K2 — /eco-fix: verify: .claude/skills/eco-fix/SKILL.md:98
+HOLDS K2 — /factory-delegate: run: .claude/skills/factory-delegate/SKILL.md:79
+HOLDS K2 — /factory-delegate: REQUEST: .claude/skills/factory-delegate/SKILL.md:59
+HOLDS K2 — /eco-accept: verify --commit: .claude/skills/eco-accept/SKILL.md:16
+HOLDS K2 — /eco-accept: count: .claude/skills/eco-accept/SKILL.md:17
+HOLDS K2 — /eco-turn: R1〜R9: .claude/skills/eco-turn/SKILL.md:127
+HOLDS K3 — no {{…}} is left in the five files
+HOLDS K4 — the text names 5 subcommands and 3 options of the tool; not in its --help: none
+HOLDS K5 — the block as /eco-fix shows it (9 lines, heading `## 責任者と完了条件 — ECO-NNN/<n>`), filled: designate exit 0, 3 lines for the worker
+HOLDS K6 — the kit moved away (gone from the product): run exit 0 CERTIFIED; moved back: verify exit 0
+v1_kit: K1-K6 hold

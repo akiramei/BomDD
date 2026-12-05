@@ -1,0 +1,23 @@
+HOLDS K1 — the product holds the tool, the rule file and the four skills
+DOES NOT HOLD K2 — R9, the rule: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — P1 the block's heading, in R9: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — P2 the tool is named, in R9: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — P3 the worker's lines (REQUEST), in R9: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — P4 the limit (LIMIT), in R9: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — P5 after a certificate (choice), in R9: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — R8 names R9: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — R4 names R9: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — the ledger's copy, in section 4: bomdd/change-management.md — no such line
+DOES NOT HOLD K2 — /eco-fix: designate: .claude/skills/eco-fix/SKILL.md — no such line
+DOES NOT HOLD K2 — /eco-fix: export: .claude/skills/eco-fix/SKILL.md — no such line
+DOES NOT HOLD K2 — /eco-fix: verify: .claude/skills/eco-fix/SKILL.md — no such line
+DOES NOT HOLD K2 — /factory-delegate: run: .claude/skills/factory-delegate/SKILL.md — no such line
+DOES NOT HOLD K2 — /factory-delegate: REQUEST: .claude/skills/factory-delegate/SKILL.md — no such line
+DOES NOT HOLD K2 — /eco-accept: verify --commit: .claude/skills/eco-accept/SKILL.md — no such line
+DOES NOT HOLD K2 — /eco-accept: count: .claude/skills/eco-accept/SKILL.md — no such line
+DOES NOT HOLD K2 — /eco-turn: R1〜R9: .claude/skills/eco-turn/SKILL.md — no such line
+HOLDS K3 — no {{…}} is left in the five files
+DOES NOT HOLD K4 — the text names 0 subcommands and 0 options of the tool; not in its --help: none — the text names no subcommand
+DOES NOT HOLD K5 — /eco-fix shows no block (no line that starts with the block's heading)
+DOES NOT HOLD K6 — not run: nothing is designated (K5)
+v1_kit: DOES NOT HOLD — K2, K4, K5, K6
