@@ -3315,6 +3315,64 @@ receipt; V1-V6; the missing arms of 9.37, the hole of 9.33, the wait of 9.36, th
 **Not pushed.** The branch `push-3f8faf9` holds the commit of 9.42 and this one beyond `origin/main`; the main work
 tree's `main` is at `3f8faf9`.
 
+### 9.44 Piece 8 — the three corrections of the kit's text the user named (a, b, c), with the completion condition fixed before the text (2026-12-05)
+
+- **The user's word**: 「a・b・c を直す」, to the question which of the four places found after piece 7's pass is
+  corrected. On the screen with it: (a) `/eco-accept`'s count does not reach an ECO with no copy; (b) R9's limits do
+  not say that the requester's own time after a certificate has no limit; (c) `/eco-fix` step 5 says "when `verify`
+  exits 1, do not commit", which the design does not say; (d) the sentences for a product with no factory that `run`
+  can start. **(d) stays as it is.**
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand. The check was written by the session before the text, and is not a deliverable.
+
+      ## 責任者と完了条件 — ECO-129/8
+      - 発行の理由: choice
+      - 理由の引用: 「a・b・c を直す」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/templates/product-profile/skills/eco-accept.md, method/templates/product-profile/change-management.md, method/templates/product-profile/skills/eco-fix.md
+      - ビルド: `python -m py_compile bomdd/reports/eco-129-work-certificate/v2_kit.py bomdd/reports/eco-129-work-certificate/v1_kit.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/v2_kit.py . <new scratch dir>`, `python bomdd/reports/eco-129-work-certificate/v1_kit.py . <new scratch dir>`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-129-work-certificate/v2_kit.py, bomdd/reports/eco-129-work-certificate/v1_kit.py
+      - 作業の上限: 報告 3 回, 60 分
+
+- **What is corrected, and from what.**
+  - **(a) `/eco-accept`**: the item runs `verify --commit` and `count --commit` for every ECO whose fix commit changed
+    the protected paths, with the ledger's copy or without it — R9's own range (a manufacture that changes the
+    protected paths). Read in the tool before the wording: with no copy in the commit, `count --commit` prints
+    `NO LEDGER` and exits 0, and `verify --commit` prints `NO LEDGER` and exits 1 (`_copy_at` gives nothing). So the
+    words on `verify`'s exit 1 name the two verdicts about a deliverable and not "exit 1". **The words of the
+    trigger are the producer's; the design says only that `/eco-accept` runs the two commands.** Whether a fix commit
+    changed the protected paths is read by the session from the diff; the tool does not know the protected paths.
+  - **(b) R9, range and limits**: one sentence from 9.5 — the requester's own time after a certificate (reviews,
+    probes, records) has no limit. Nothing stops it and nothing measures it, and the sentence names neither.
+  - **(c) `/eco-fix` step 5**: back to P6 of 9.3 — `verify`'s output is written in the record; no sentence tells the
+    session not to commit, and none sends it to the report of step 3.7.
+- **The completion check** (`v2_kit.py <BomDD root> <scratch dir>`, `91af849`; a scratch product from `bomdd-init`;
+  no Codex, no sandbox, nothing committed in the product; the tool is called only with `verify --commit` and
+  `count --commit`):
+  - **A1** the item of `/eco-accept` that names `count … --commit` opens with 保護パス and 在っても無くても.
+  - **A2** the two commands as that item writes them, run on the scaffold's commit (which has no copy), say what
+    the item says: `NO LEDGER` from both, exit 1 from `verify`, exit 0 from `count`.
+  - **B1** inside R9's item 範囲と限界, a line that says the requester's own time has no limit.
+  - **C1** in step 5 of `/eco-fix`, the line that holds `exit 1` says 実施記録に書く, and no line of the step says
+    `commit せず` or `commit しない`.
+  - **C2** step 5 still names `work-certificate.py verify ECO-NNN`.
+  - With it, piece 7's `v1_kit.py`, unchanged (`3ef1d2e`), and `--quick`.
+  - **A2 and C2 hold before the correction and are not arms the correction turns** — A2 reads the tool against the
+    item's words, C2 keeps a deleted step from passing C1.
+  - **Its known-bad, on the text as it is — seen before this section was written**: exit 1; A1, B1 and C1 named;
+    A2 and C2 holding. Kept as `v2-kit-output-known-bad.txt`. One run; not a request.
+- **What follows each result — fixed here**: an arm that does not hold because the text is missing or does not fit
+  the tool → the text is corrected and asked again (counted). Where text and tool differ, the text follows the
+  tool. A finding about the tool, about `bomdd-init`, or a red of `v1_kit.py` that only a change of `v1_kit.py`
+  would turn → the work stops at that request and comes back. Neither check file is changed after this commit.
+- **Not in this piece**: (d); both copies of `/factory-delegate`; the playbook sentence; the fresh-context review;
+  the full run and the push. Anything else seen on the way is returned, not corrected.
+- **Declared before the work — what the pass will not show**: that the text is right, or that a session follows it
+  — nobody but the producer will have read it; C11 (the three files are the kit's; `--quick` does not run it); a
+  product's hooks; products that exist get the text only by their own ECO.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
