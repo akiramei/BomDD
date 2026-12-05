@@ -1,0 +1,26 @@
+HOLDS F1 route — a limit of one request: run exit 3 LIMIT; run again exit 3, the worker not started, 1 run line(s) in count; verify exit 1 NO CERTIFICATE; the next instruction: first exit 2 FIRST_AGAIN, choice with no words exit 2 NO_QUOTATION, choice with the words exit 0
+HOLDS F1 text — step 2 (.claude/skills/eco-fix/SKILL.md:61): 2 of 2 phrases there; step 3.7 (.claude/skills/eco-fix/SKILL.md:96): 1 of 1 phrases there; R9 上限 (bomdd/change-management.md:129): 5 of 5 phrases there
+HOLDS F2 route — no worker started; the deliverable written by the script; request exit 0 CERTIFIED; count exit 0: `by direct` there, 0 run line(s), NOT ASKED not there, NO LEDGER not there
+HOLDS F2 text — R9 範囲と限界 (bomdd/change-management.md:149): 3 of 3 phrases there; the item that runs count (.claude/skills/eco-accept/SKILL.md:15): 2 of 2 phrases there
+HOLDS F3 route — the deliverable changed after its certificate: verify exit 1 CHANGED AFTER CERTIFICATE
+HOLDS F3 text — the golden stop (.claude/skills/eco-fix/SKILL.md:112): 3 of 3 phrases there; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 1 of 1 phrases there
+HOLDS F4 text — R4 (bomdd/change-management.md:37): 2 of 2 phrases there
+HOLDS F5 text — R9 指定 (bomdd/change-management.md:113): 1 of 1 phrases there; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 1 of 1 phrases there
+HOLDS F7 text — R9 証明書の後 (bomdd/change-management.md:135): 2 of 2 phrases there
+HOLDS F8 route — run exit 1 NOT YET; run with the same last-message file exit 2 LAST_MESSAGE_EXISTS; run with another file and the failing output in the brief exit 0 CERTIFIED; 2 run lines in count
+HOLDS F8 text — step 2 (.claude/skills/eco-fix/SKILL.md:61): 3 of 3 phrases there; 工程 2, the R9 item (.claude/skills/factory-delegate/SKILL.md:78): 2 of 2 phrases there
+HOLDS F13 route — count writes the place on each line of the ledger it prints: 5 lines (1 designation, 2 runs, 2 requests), all `here`
+HOLDS F13 text — step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 2 of 2 phrases there; 工程 2, the R9 item (.claude/skills/factory-delegate/SKILL.md:78): 1 of 1 phrases there
+HOLDS F6 route — count gives the time from the designation to the first request, and no time before the designation
+HOLDS F6 text — R9 範囲と限界 (bomdd/change-management.md:149): 2 of 2 phrases there
+HOLDS F9 route — a worker that changes the block: run exit 2 BLOCK_CHANGED; the worker was started (it wrote the deliverable); count: 1 run line(s), 0 request(s)
+HOLDS F9 text — 工程 2, the R9 item (.claude/skills/factory-delegate/SKILL.md:78): 2 of 2 phrases there
+HOLDS F10 route — the worker weakens the test and leaves the deliverable: the test not named as a check file — run exit 0 CERTIFIED; named — run exit 1 check altered
+HOLDS F10 text — R9 範囲と限界 (bomdd/change-management.md:149): 2 of 2 phrases there; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 1 of 1 phrases there
+HOLDS F12 route — a check whose file does not exist (a typing error): designate exit 0 DESIGNATED
+HOLDS F12 text — step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 2 of 2 phrases there
+HOLDS F19 route — a copy changed by hand: verify exit 2 COPY_MISMATCH, count exit 0, verify --commit exit 1; a tree with the copy and no ledger: a refused designate (exit 2) leaves a started_from_copy line
+HOLDS F19 text — section 4 (bomdd/change-management.md:272): 2 of 2 phrases there; step 1.5 (.claude/skills/eco-fix/SKILL.md:26): 1 of 1 phrases there
+HOLDS COPY — the repository's copy of /factory-delegate against the kit's, `{{METHOD}}/` taken out: 1 line(s) only in the kit's, 5 only in the copy (the header: 1 and 5)
+HOLDS TOOL — the tool is blob 948ff24 (expected 948ff24); the product's copy is the same bytes
+v3_kit: all hold (13 findings, COPY, TOOL)

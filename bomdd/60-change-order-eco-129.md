@@ -3597,6 +3597,60 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
   `COMMAND_ESCAPES_PLACE` and `WORKER_NOT_STARTED`, not walked (the first is in the selftest, PL7 and PL9); a check
   that fails only in the place (F12, read in the code); the `--commit` forms on a ledger's copy; C11.
 
+### 9.49 Piece 9 — the thirteen corrections: asked once, passed; what the pass shows and what it does not (2026-12-06)
+
+- **Asked once, of three.** Request 1, a few minutes after the commit of 9.48 (`c36fb46`): the build exit 0;
+  `v3_kit.py` exit 0 — "all hold (13 findings, COPY, TOOL)", 25 lines of HOLDS, 33 calls of the kit's tool in the
+  scratch product, each of `designate`, `request` and `run` naming `--place here`; `v2_kit.py` exit 0 (A1, A2, B1, C1,
+  C2); `v1_kit.py` exit 0 (K1-K6); `--quick` exit 0. The output is kept as `v3-kit-output.txt` (`e13f3dd`). **Nothing
+  was changed after the pass**; no check file was changed after 9.48; the tool is blob `948ff24`.
+- **Made by**: the session itself (EQ-006), as said in 9.48. No worker was started, no Codex, no sandbox.
+- **What reads differently now** (five files; 56 lines added, 21 taken out):
+  - `change-management.md` (`83d22f5`) — R4: after a certificate or a `LIMIT` the AI does not decide what is repaired,
+    and the R9 report is in the list of what goes back to the user (F4). R9 指定: no value the requester added on its
+    own (F5). R9 上限: after `LIMIT` the requester does not repair and does not start the worker again; the stop is the
+    R9 report; going on is `choice`; the bracket names `FIRST_AGAIN`, `NO_QUOTATION` and `NO CERTIFICATE` (F1).
+    R9 証明書の後: a red acceptance command the user does not name is declared as not decided (F7). R9 範囲と限界: the
+    third trace, `by direct` and no `run` line (F2); the time before the designation (F6, first half); a test that is
+    not a named check file (F10). Section 4: which commands stop on `COPY_MISMATCH` (F19).
+  - `/eco-fix` (`b30ddc0`) — step 1.5: what goes into the check (F5), every file the check reads is named (F10), a
+    refusal can leave a `started_from_copy` line (F19), `designate` does not read why a check fails (F12), the place
+    is named at each call and `COMMAND_ESCAPES_PLACE` (F13), 「R9 を使っていない」 with its reason and shown at the stop
+    (F3). Step 2: the second start (F8); `LIMIT` goes to the report of step 3.7 (F1). Step 3.7: a `LIMIT` is reported
+    there (F1). The golden stop: one line for what `verify` gave and for non-use (F3).
+  - `/eco-accept` (`6291591`) — the item that runs `count` says to read for `by direct` and for an instruction with no
+    `run` line (F2). Still two backticked commands of the tool.
+  - `/factory-delegate`, both copies (`85fabcb`, `9b8b831`) — the R9 item of step 2: another last-message file and the
+    failing output in the brief (F8); exit 2 before and after the start (F9); the place at `run` (F13); the "one
+    delegation" line says a second `run` of the same instruction is another matter (F8).
+- **Sentences that go beyond the table of 9.48 — said here, not hidden.** (1) `/eco-fix` step 2: "the session does
+  not repair a `NOT YET` tree itself" — from R9's opening sentence, with no arm of its own. (2) R9's limits say the
+  third trace "is seen at acceptance" — true of the text as it stands: `count` is run by `/eco-accept`, after the
+  golden. (3) `/eco-fix` step 1.5 says a check that fails only in the place is designated too — "read in the code,
+  not measured", as written there.
+- **What the pass shows**: on ten routes the kit's tool answers as the corrected text says — after `LIMIT` no start
+  and no instruction without the user's words; a direct request certified and shown as `by direct`; a change after
+  the certificate; the second start; exit 2 after a start; a weakened test, named and not named; a mistyped check
+  designated; the place on each line; the copy and the ledger — and the steps that send a session there name what the
+  tool gives. The route halves held before the correction too: they show the tool, not the correction.
+- **What it does not show** (as declared in 9.48): that a session follows the text — nobody but the producer has
+  read the new sentences; that F4, F5, F7 and F6 are right (phrases in a named part of a file); the default place;
+  `COMMAND_ESCAPES_PLACE` and `WORKER_NOT_STARTED`; the `--commit` forms on a copy; C11.
+- **Returned, not corrected — seen on the way or left by 9.48**:
+  - F6's second half and F7's disposition: the design does not say (9.48).
+  - **The third trace is seen after the golden.** F3's line at the golden stop carries `verify`'s two words and
+    non-use; `by direct` is in `count`, which the design places at acceptance. Putting `count` into step 5 would be a
+    change of P6, not made.
+  - **A looped change** hands a version over in `/eco-turn` instead of the golden stop; F3's line is not there.
+  - **The producer's readings** stand as readings: the stop after `LIMIT` is the R9 report with nothing done before
+    it; F3's form.
+  - Group D (F11, F14-F18, F20) as recorded in 9.47.
+- **Open, each on the user's word**: F3's form (it turns to step 3.7 on a word); F6's second half; F7; the playbook
+  sentence; group D; and what 9.45 lists (V1-V6, the tracked item of V6, the calibrate receipt, the full run and the
+  push).
+
+**Not pushed.** The branch `push-3f8faf9` holds ten commits beyond `origin/main` with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
