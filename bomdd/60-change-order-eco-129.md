@@ -3417,6 +3417,35 @@ the hole of 9.33, the wait of 9.36, the text of 9.25.
 
 **Not pushed.** The branch `push-3f8faf9` holds five commits beyond `origin/main` with this one.
 
+### 9.46 One reading of the kit's text in a fresh context — its scope, what is withheld and its limit, fixed before the start (2026-12-05)
+
+- **The user's word**: 「独立レビュー」, to the question what comes next. On the screen with it: a reading in another
+  context, once; the reason — the text of pieces 7 and 8 has been read by the producer only. **The two other
+  questions on that screen are open, not answered**: whether the half-sentence taken out with (c) comes back, and
+  the playbook sentence. Neither is acted on.
+- **What this is, and is not.** One reviewer in a fresh context of the same equipment (context independence — no
+  other lineage), read-only, reading **the kit's text only**. V6 names "one fresh-context review"; **whether this
+  reading is that review is not claimed here** — it does not read the tool's code as a change, the selftest, C20c or
+  the mutants. The calibrate receipt is separate and is not started.
+- **The brief**: `bomdd/reports/eco-129-work-certificate/review-brief-kit-text.md`, committed with this section
+  before the start; the reviewer is told to read it and follow it.
+  - Given: the five files of the kit and this repository's copy of `/factory-delegate`; the tool (header, `--help`,
+    code); the order's ranges 9.3, 9.5, 9.23, 9.26, 9.29, the part of 9.42 on piece 7, and 9.44; the user's words
+    on what they are in trouble with and what they expect; the rest of the kit.
+  - **Withheld**: 9.43 and 9.45, the register, the commit messages and the files under
+    `bomdd/reports/eco-129-work-certificate/` other than the brief — they hold the producer's own list of weak
+    points. Nothing enforces it; the report is to list what was read.
+  - Asked: text against the tool; text against the design; one ECO walked literally (where the work is taken away,
+    where a session can go on, and what shows a session that wrote the code itself); contradictions, the two copies
+    of `/factory-delegate` included; the unchanged rest of the kit; what a reader in a product cannot follow.
+  - Allowed: reading and searching; the tool's `--help`; `git diff --no-index` on the two copies. Not allowed: any
+    edit, commit or other run of the tool, the two check scripts, `self-conformance.py`, Codex, other agents.
+- **The limit — one start.** The reading is done when the report is back. A start that brings no report, or a cut
+  one, is returned to the user as it is; no second start and no follow-up message to the reviewer.
+- **What follows — fixed here**: each finding is checked by the producer against the lines it cites (read only) and
+  marked seen / not seen / cannot tell, and whether 9.43 or 9.45 already holds it. **No finding is corrected.** Which
+  ones are corrected is the user's to name. The work tree is to be as it was (`b063ea2` plus this commit, clean).
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
