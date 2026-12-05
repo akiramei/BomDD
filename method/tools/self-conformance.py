@@ -65,7 +65,8 @@
                       規則ごとの変異の腕がすべて期待どおり(腕 0 本は合格ではない)。毎 push で
                       走らせないと kit 道具が気づかれずに腐る(ECO-096 と同型)。限界= fixture の上の
                       判定までで、実在の製品 BOM での判定は ECO-118 の V1/V3 の記録
-  C20 loop-tools    : kit 道具 loop-count.py・handover-stamp.py の --selftest(ECO-126)— 既知の良品と
+  C20 loop-tools    : kit 道具 loop-count.py・handover-stamp.py の --selftest(ECO-126)と、C20c= work-certificate.py の
+                      --selftest(ECO-129・壊した写しでの測定とその結果は指示書 9.38・9.39)— 既知の良品と
                       既知の不良の腕がすべて期待どおり。C6c/d/e は ui-cad-gate の GU7(仮の決定の束)の腕。
                       限界= fixture の上の判定まで。実物の台帳・記録での判定は ECO-126 の V1〜V3 の記録
 
@@ -1997,9 +1998,13 @@ def c19_bom_structure() -> None:
 
 
 def c20_loop_instruments() -> None:
-    """C20(ECO-126)— kit 道具 loop-count.py・handover-stamp.py の selftest を毎回走らせる(C19 と同じ理由)。"""
+    """C20(ECO-126)— kit 道具 loop-count.py・handover-stamp.py の selftest を毎回走らせる(C19 と同じ理由)。
+
+    C20c(ECO-129・指示書 9.38)= work-certificate.py の selftest。同じ決まりで読む。製品へ運ばれる道具かどうかは、
+    まだ確かめていない(ここでは kit 道具と呼ばない)。
+    """
     pat = r"selftest PASS.(\d+) 腕: known-bad (\d+)・known-good (\d+)"   # 道具の出力の括弧は全角
-    for cid, name in (("C20a", "loop-count.py"), ("C20b", "handover-stamp.py")):
+    for cid, name in (("C20a", "loop-count.py"), ("C20b", "handover-stamp.py"), ("C20c", "work-certificate.py")):
         tool = ROOT / "method" / "tools" / name
         if not tool.is_file():
             check(cid, False, f"道具がない: {tool.relative_to(ROOT)}(欠測は FAIL)")

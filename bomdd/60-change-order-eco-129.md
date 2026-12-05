@@ -2920,6 +2920,74 @@ producer; the minutes running through the requester's time (D5).
     not done in this piece.
   - The arms 9.37 lists as missing stay missing.
 
+### 9.39 Piece 5 — the nine copies each turned the selftest red at an arm named for it; C20c is wired; passed at the second request (2026-12-05)
+
+- **Counted by hand** (block ECO-129/5 of 9.38; limit: 6 requests, 120 minutes): start 05:04:32Z (the commit of
+  9.38, `ff469ef`).
+  - **The first step, Linux** (before `self-conformance.py` was touched): the unchanged tool's selftest in WSL,
+    05:04:50Z-05:05:30Z — exit 0, `selftest PASS(90 腕: known-bad 74・known-good 16 …)`, 40 seconds. **Once, in WSL
+    on this machine; not the CI machine.** The Linux branch (`_group_end`, the worker's session) had not run before.
+  - The build exit 0 at 05:05:52Z.
+  - **Request 1 — cannot measure.** `mutants.py` itself fell, right after the control came back green: it printed a
+    dash to a console whose code page (cp932) has none. Its exit 1 came from the traceback — the same number 9.38
+    gives to a finding. Corrected in `mutants.py` only, as 9.38 allows for this result: its output is UTF-8, and any
+    failure of the script itself is exit 2. The build again, exit 0.
+  - **Request 2 — passed.** `mutants.py`, 05:07:18Z-05:17:07Z, exit 0; the quick check, 05:17:24Z-05:19:10Z, exit 0
+    with `[C20c] PASS work-certificate.py selftest(…)— selftest PASS(90 腕: known-bad 74・known-good 16`.
+    **2 of 6 requests, about 15 of 120 minutes.** The work on the two deliverables stopped there; neither was
+    changed after the pass (`mutants.py` blob `10650b1`, `self-conformance.py` blob `756804a`).
+- **The nine copies** (the control — the unchanged tool, as a copy in the same scratch folder — exit 0). Every copy
+  exit 1 with the `selftest FAIL(` line. The arms are those named anywhere in each copy's kept output (see the
+  first point under "seen"):
+
+  | | arms named for it in 9.38 | of these, red | other arms red |
+  |---|---|---|---|
+  | M1 | B1 | B1 | B2, B4, R4, R5, R6, RN9, RN10, RN11, RN12, RN17, RG2, EX5, CT1, CT8 |
+  | M2 | R3, RN8 | R3, RN8 | G4 |
+  | M3 | D10 | D10 | G3 |
+  | M4 | PL1, PL2, PL4, RN7 | PL1, PL2, PL4, RN7 | PL3, PL6, RG1, RN21, RN22 |
+  | M5 | PL7, PL9, RN19 | PL7, PL9, RN19 | — |
+  | M6 | RN18 | RN18 | — |
+  | M7 | RN14, RN15, RN16 | RN14, RN15, RN16 | — |
+  | M8 | VF4, VF8 | VF4, VF8 | — |
+  | M9 | R5, RN9 | R5 | — |
+
+  **18 of the 19 named arms were red under their copy. 38 of the 90 arms were red under some copy; 52 have still
+  not been seen red.** Why each of the "other" arms turned red was not read one by one.
+- **Seen in the run, and not corrected** (the deliverables were not touched after the pass):
+  - **`mutants.py` reads only the first physical line of the FAIL text.** Where an arm's entry holds an output of
+    several lines, the arms after it are cut off. In this run each copy had an arm of its own on the first line, so
+    no judgment changed; the reading errs to "not red". The lists it printed for M1, M3 and M4 are short (by CT1,
+    CT8; G3; RN7, RG1, RN21, RN22) — **the kept `mutants-output.txt` is as printed, and so shows RN7 as not red;
+    the table above is from the kept raw outputs.**
+  - **RN9 did not turn red under M9** (R5 did). Read from the code, not run: at RN9 the tree does not pass, and
+    the count of the requests gives `LIMIT` there with or without the return M9 takes out. RN9 does not tell the
+    two apart; R5, on a tree that would pass, does. RN9 was red under M1.
+- **The measurement fixed in 9.38, after the pass**: with the tool moved out of the repository, the quick check —
+  exit 1, one failure, `[C20c] FAIL 道具がない: method\tools\work-certificate.py(欠測は FAIL)`. As expected. The
+  tool was moved back by the same script; its bytes and its blob id (`b57ef2f`) are those of HEAD.
+- **Looked at once after the runs**: no Python process of the scratch copies or of a stand-in worker was left.
+- **What C20c costs**, here: the quick check 46.8 → 105.0 seconds (C20 32.9 → 92.2).
+- **Where the acceptance stands** (nothing is claimed as accepted):
+  - V4's amended sentence of 9.38 — measured once, on Windows; on Linux eight of the nine would run (M6 is of the
+    Windows branch) and none was run there.
+  - V5's "C20c … is FAIL with the tool moved away" — seen in the quick check. **"Shows in the full
+    self-conformance" is not shown**: the full run was not made.
+  - V4's "one arm each" stays unmet as 9.37 lists.
+- **What the pass does not show**, as declared in 9.38: an arm no copy names (52 of 90); `export` and `count` (no
+  copy); a copy that does not end the worker at the minutes; two faults at once; a fault in the selftest's own
+  helpers; the CI machines — **the next push runs the tool's selftest on `ubuntu-latest` and `windows-latest` for
+  the first time**.
+- **A tenth copy, told and not made** (9.38 closed the list): none is proposed. What the run points at instead is
+  the two things above — the first-line reading of `mutants.py`, and RN9.
+- **Kept in `bomdd/reports/eco-129-work-certificate/`**: `mutants.py`; `mutants-output.txt` (what request 2
+  printed: labels, exit codes, arm names). The copies and their raw outputs are in a scratch folder outside the
+  repository.
+- **Said plainly**: made by the session itself, the way A2 rules out for a product.
+- **Owed**: the kit's text (P6) and the playbook sentence, which is shown to the user before it is woven in; the
+  tracked item of V6; one fresh-context review and a calibrate receipt; the full self-conformance, push and CI;
+  the missing arms of 9.37; the hole of 9.33; the Linux wait of 9.36; the unreadable error text of 9.25.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
