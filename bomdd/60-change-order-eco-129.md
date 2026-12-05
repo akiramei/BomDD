@@ -3063,6 +3063,58 @@ producer; the minutes running through the requester's time (D5).
   turns red; a tenth copy; the clock-reading arms on CI's machines; the full run, push and CI — the user decides on
   them after reading this result and what the unpushed commits would make public.
 
+### 9.41 Piece 6 — `mutants.py` reads every red arm; RN9 is red under M9 and green on the unchanged tool; passed at the first request (2026-12-05)
+
+- **The user's two conditions** (9.40), each with what was seen:
+  1. *`mutants.py` picks up every failed arm from a FAIL output of several lines; the lists of M1, M3 and M4 are
+     compared with the selftest's real output; RN7 is recorded as red* — **met.** `mutants_check.py` on the run of
+     this piece: for each of the nine copies the arms printed and the arms in the copy's raw output are the same
+     set (M1 15, M3 2, M4 9); `NAMED M4 — RN7 is among its own red arms`.
+  2. *RN9 reaches `LIMIT`, the tree is one that passes, the request after it is refused; with the same input RN9
+     is green on the unchanged tool and RN9 itself is red under M9* — **met.** The control (the unchanged tool, with
+     the new RN9) passes with 90 arms; under M9 the red arms are R5 and RN9; `NAMED M9 — RN9 is among its own red
+     arms`. The reading of "a tree that passes" is the one told in 9.40 (after `LIMIT`, the tree is made to pass,
+     then `run` is asked again).
+- **Counted by hand** (block ECO-129/6 of 9.40; limit: 4 requests, 90 minutes): start 06:24:19Z (the commit of 9.40,
+  `6592e0c`); the build exit 0, twice (see the next point). **Request 1** — `mutants.py` 06:25:24Z-06:35:05Z, exit 0;
+  `mutants_check.py`, exit 0; the quick check, exit 0 at 06:36:56Z with
+  `[C20c] PASS … selftest PASS(90 腕: known-bad 74・known-good 16`. **1 of 4 requests, about 13 of 90 minutes.**
+  The work on the three deliverables stopped there; none was changed after the pass (`work-certificate.py` blob
+  `aaf2db0`, `mutants.py` `5b50b6a`, `mutants_check.py` `674c334`).
+- **The comparison's own known-bad, before it was used** (9.40) — **its first run was red for a wrong reason.**
+  On piece 5's printed output and raw outputs it exited 1, but named all nine copies as different: it read the
+  printed line wrongly (the bracket before "of" was taken into the last arm's name). Corrected in
+  `mutants_check.py` before any request, and run again: exit 1, M1, M3 and M4 different (by CT1, CT8; G3; RG1,
+  RN21, RN22, RN7), `MISSING M4 — RN7`, `MISSING M9 — RN9`, the other six the same — as 9.40 expected. No copy was
+  run for it.
+- **What changed**:
+  - `mutants.py`: the red arms are read from `selftest FAIL(` to the end of the output, each arm once; it writes
+    what it prints to `<scratch dir>/mutants-output.txt` itself. The table of 9.38 and the judgment are as they
+    were.
+  - `work-certificate.py`: **one line in the selftest** — before the `run` of RN9 the tree is made one that
+    passes. Nothing outside the selftest. **One arm fixed in 9.32 was changed (RN9's input)**; its name, what it
+    expects and the count of arms stand.
+  - `mutants_check.py`: new.
+- **The nine copies in this run** — the lists are those of 9.39's table, with RN9 now red under M9:
+  **19 of the 19 named arms were red under their copy.** The arms red under some copy are the same 38 as in 9.39
+  (RN9 was among them, under M1); **52 of the 90 have still not been seen red.** RN17, which reads the clock, was
+  red under M1 again and green in the control.
+- **The measurement fixed in 9.40, after the pass**: the changed tool's selftest in WSL, 06:37:09Z-06:37:48Z —
+  exit 0, `selftest PASS(90 腕: known-bad 74・known-good 16 …)`. Once, in WSL on this machine; not the CI machine.
+- **Which output is the current reading**: `mutants-output-piece6.txt` (what `mutants.py` printed in this piece).
+  `mutants-output.txt` is piece 5's, kept as it was printed then: it shows RN7 as not red and RN9 as not red, and
+  its lists for M1, M3 and M4 are short (9.39).
+- **Seen, and not corrected**: `mutants_check.py` and `mutants.py` both find an arm by the words `<id> known-`; a
+  raw output that held those words inside an arm's quoted output would be counted by both. None was seen.
+- **What the pass does not show**, as declared in 9.40: the 52 arms no copy names; why each "other" arm turns red;
+  the clock-reading arms on CI's machines (false reds seen today: none — the control three times, the quick check
+  six times after the wiring, the one before this commit included, WSL twice); the full run, push and CI, which are the user's to decide after this
+  result and after reading what the unpushed commits would make public.
+- **Said plainly**: made by the session itself, the way A2 rules out for a product.
+- **Owed**, as in 9.39 less the two things of this piece: the kit's text (P6) and the playbook sentence; the
+  tracked item of V6; one fresh-context review and a calibrate receipt; the full self-conformance, push and CI;
+  the missing arms of 9.37; the hole of 9.33; the Linux wait of 9.36; the unreadable error text of 9.25.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

@@ -15,8 +15,10 @@ exit 1  a copy stayed green, or turned red only at arms other than its own — a
 exit 2  cannot measure — a line not found exactly once, a copy that does not compile, the unchanged tool red, a
         timeout, an output that is neither a pass nor a `selftest FAIL(` line
 
-What is printed holds labels, exit codes and arm names only. The raw output of each run stays in the scratch
-folder: the FAIL line can hold paths of the machine.
+What is printed holds labels, exit codes and arm names only; the same lines are written to
+<scratch dir>/mutants-output.txt. The raw output of each run stays in the scratch folder: the FAIL text can hold
+paths of the machine. The red arms are read from the whole FAIL text, which can run over several lines (9.40);
+mutants_check.py compares what was printed with the raw outputs of the same run.
 """
 import py_compile
 import re
@@ -85,9 +87,25 @@ def selftest(folder: Path, text: str):
         return "timeout", None, False
     (folder / "selftest-output.txt").write_text((p.stdout or "") + "\n--- stderr ---\n" + (p.stderr or ""),
                                                 encoding="utf-8", newline="\n")
-    fail = next((ln for ln in (p.stdout or "").splitlines() if ln.startswith("selftest FAIL(")), None)
-    passed = p.returncode == 0 and any(ln.startswith("selftest PASS(") for ln in (p.stdout or "").splitlines())
+    lines = (p.stdout or "").splitlines()
+    at = next((i for i, ln in enumerate(lines) if ln.startswith("selftest FAIL(")), None)
+    # the FAIL text runs to the end of the output: an arm's entry can hold an output of several lines (9.39, 9.40)
+    fail = "\n".join(lines[at:]) if at is not None else None
+    passed = p.returncode == 0 and any(ln.startswith("selftest PASS(") for ln in lines)
     return p.returncode, fail, passed
+
+
+def red_arms(fail: str) -> list:
+    """The arms named in a FAIL text, each once, in the order they appear."""
+    return list(dict.fromkeys(ARM.findall(fail)))
+
+
+PRINTED = []
+
+
+def say(line: str) -> None:
+    print(line, flush=True)
+    PRINTED.append(line)
 
 
 def main() -> int:
@@ -96,54 +114,59 @@ def main() -> int:
         return 2
     root, scratch = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     if root == scratch or root in scratch.parents:
-        print("CANNOT MEASURE the scratch folder is inside the repository")
+        say("CANNOT MEASURE the scratch folder is inside the repository")
         return 2
     src = (root / "method" / "tools" / "work-certificate.py").read_text(encoding="utf-8")
     green, unmeasured = [], []
+    scratch.mkdir(parents=True, exist_ok=True)
 
     code, fail, passed = selftest(scratch / "control", src)
     if passed:
-        print(f"GREEN control (the unchanged tool) — exit {code}", flush=True)
+        say(f"GREEN control (the unchanged tool) — exit {code}")
     else:
-        print(f"CANNOT MEASURE control (the unchanged tool) — {code}"
-              + (f", red arms: {', '.join(ARM.findall(fail))}" if fail else ""), flush=True)
+        say(f"CANNOT MEASURE control (the unchanged tool) — {code}"
+              + (f", red arms: {', '.join(red_arms(fail))}" if fail else ""))
         unmeasured.append("control")
 
     for label, what, old, new, arms in MUT:
         if label in WINDOWS_ONLY and sys.platform != "win32":
-            print(f"SKIPPED {label} {what} — the changed line is in the Windows branch", flush=True)
+            say(f"SKIPPED {label} {what} — the changed line is in the Windows branch")
             continue
         if src.count(old) != 1 or old == new:
-            print(f"CANNOT MEASURE {label} {what} — the line is found {src.count(old)} times", flush=True)
+            say(f"CANNOT MEASURE {label} {what} — the line is found {src.count(old)} times")
             unmeasured.append(label)
             continue
         code, fail, passed = selftest(scratch / label, src.replace(old, new))
         if passed:
-            print(f"GREEN {label} {what} — exit {code}: the selftest did not notice", flush=True)
+            say(f"GREEN {label} {what} — exit {code}: the selftest did not notice")
             green.append(label)
         elif code == 1 and fail:
-            red = ARM.findall(fail)
+            red = red_arms(fail)
             own = [a for a in arms if a in red]
             other = [a for a in red if a not in arms]
             line = (f"{label} {what} — exit 1, its arms red: {', '.join(own) or 'none'}"
                     f"(of {', '.join(arms)}); other arms red: {', '.join(other) or 'none'}")
             if own:
-                print("RED " + line, flush=True)
+                say("RED " + line)
             else:
-                print("RED ELSEWHERE " + line, flush=True)
+                say("RED ELSEWHERE " + line)
                 green.append(label)
         else:
-            print(f"CANNOT MEASURE {label} {what} — {code}, no `selftest FAIL(` line", flush=True)
+            say(f"CANNOT MEASURE {label} {what} — {code}, no `selftest FAIL(` line")
             unmeasured.append(label)
 
     if unmeasured:
-        print("mutants: CANNOT MEASURE " + ", ".join(unmeasured) + (f"; not red at its own arm: {', '.join(green)}" if green else ""))
-        return 2
-    if green:
-        print("mutants: FINDING — not red at its own arm: " + ", ".join(green))
-        return 1
-    print("mutants: every copy turns the selftest red at an arm named for it; the unchanged tool passes")
-    return 0
+        say("mutants: CANNOT MEASURE " + ", ".join(unmeasured) + (f"; not red at its own arm: {', '.join(green)}" if green else ""))
+        code = 2
+    elif green:
+        say("mutants: FINDING — not red at its own arm: " + ", ".join(green))
+        code = 1
+    else:
+        say("mutants: every copy turns the selftest red at an arm named for it; the unchanged tool passes")
+        code = 0
+    # what was printed, written by the script itself (UTF-8, LF): labels, exit codes and arm names only
+    (scratch / "mutants-output.txt").write_bytes(("\n".join(PRINTED) + "\n").encode("utf-8"))
+    return code
 
 
 if __name__ == "__main__":
@@ -151,5 +174,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as e:  # noqa: BLE001 — a traceback's exit 1 would read as a finding
-        print(f"mutants: CANNOT MEASURE — the script itself failed ({e.__class__.__name__})")
+        say(f"mutants: CANNOT MEASURE — the script itself failed ({e.__class__.__name__})")
         sys.exit(2)

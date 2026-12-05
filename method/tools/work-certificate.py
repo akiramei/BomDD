@@ -1474,6 +1474,7 @@ def _selftest() -> int:
         wrun(d, "fail")
         p = wrun(d, "fail")
         arm("RN12 known-bad: n 回目の、証明されない run", False, p, 3, ("LIMIT", "CHECK-MARK"), started(d) == 2, "作業者が 2 回起動されていない")
+        out(d, "done")   # 木を通る形にしてから — 落ちる木のままだと、閉じた指示の戻りが無くても回数で LIMIT になる(指示書 9.39・9.40)
         n = len(recs(d))
         p = wrun(d, "pass")
         arm("RN9 known-bad: LIMIT の後の run", False, p, 3, "LIMIT",

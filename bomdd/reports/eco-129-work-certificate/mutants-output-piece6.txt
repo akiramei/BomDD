@@ -1,0 +1,11 @@
+GREEN control (the unchanged tool) — exit 0
+RED M1 request: the check's exit code is not read — exit 1, its arms red: B1(of B1); other arms red: B4, B2, R4, R5, R6, RN11, RG2, RN12, RN9, RN10, RN17, EX5, CT1, CT8
+RED M2 request: the return of ALREADY CERTIFIED is taken out — exit 1, its arms red: R3, RN8(of R3, RN8); other arms red: G4
+RED M3 designate: FIRST_AGAIN is taken out — exit 1, its arms red: D10(of D10); other arms red: G3
+RED M4 the place: the probe's answer is not read — exit 1, its arms red: PL1, PL2, PL4, RN7(of PL1, PL2, PL4, RN7); other arms red: PL3, PL6, RG1, RN21, RN22
+RED M5 the place: COMMAND_ESCAPES_PLACE is taken out — exit 1, its arms red: PL7, PL9, RN19(of PL7, PL9, RN19); other arms red: none
+RED M6 run (Windows): what the worker left is ended only when the minutes ran out — exit 1, its arms red: RN18(of RN18); other arms red: none
+RED M7 run: the request line is taken wherever it stands in the last message — exit 1, its arms red: RN14, RN15, RN16(of RN14, RN15, RN16); other arms red: none
+RED M8 verify: the NO LEDGER return is taken out — exit 1, its arms red: VF4, VF8(of VF4, VF8); other arms red: none
+RED M9 request: the return of LIMIT for a closed instruction is taken out — exit 1, its arms red: R5, RN9(of R5, RN9); other arms red: none
+mutants: every copy turns the selftest red at an arm named for it; the unchanged tool passes
