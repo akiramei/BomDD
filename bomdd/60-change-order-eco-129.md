@@ -3651,6 +3651,72 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 
 **Not pushed.** The branch `push-3f8faf9` holds ten commits beyond `origin/main` with this one.
 
+### 9.50 Piece 10 — the two places piece 9 returned (F6's second half, F7), in the forms the user took, with the completion condition fixed before the text (2026-12-06)
+
+- **The user's word**: 「おすすめで直す」, to the question whether the two remaining places are corrected in the
+  recommended forms. On the screen with it, as written there:
+  - F6 の後半 — R9 の報告の前に、依頼者が所見ごとにプローブを書くか: 「1. 書かない(私のおすすめ)。報告の「重さ」に
+    載せるのは、すでに赤いもの(レビュアーのプローブ・受入コマンド)だけです。プローブは、あなたが名指した後に書きます。」
+  - F7 — 名指さなかった受入コマンドの赤の行き先: 「1. 名指されるまで先へ進まない(私のおすすめ)。報告で、赤ごとに
+    「直す」か「打ち切る」をあなたが言います。「全緑でなければ fix commit にしない」は今のままです。」
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand. The check was written by the session before the text, and is not a deliverable.
+
+      ## 責任者と完了条件 — ECO-129/10
+      - 発行の理由: choice
+      - 理由の引用: 「おすすめで直す」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/templates/product-profile/change-management.md, method/templates/product-profile/skills/eco-fix.md
+      - ビルド: `python -m py_compile bomdd/reports/eco-129-work-certificate/v4_kit.py bomdd/reports/eco-129-work-certificate/v3_kit.py bomdd/reports/eco-129-work-certificate/v2_kit.py bomdd/reports/eco-129-work-certificate/v1_kit.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/v4_kit.py . <new scratch dir>`, `python bomdd/reports/eco-129-work-certificate/v2_kit.py . <new scratch dir>`, `python bomdd/reports/eco-129-work-certificate/v1_kit.py . <new scratch dir>`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-129-work-certificate/v4_kit.py, bomdd/reports/eco-129-work-certificate/v3_kit.py, bomdd/reports/eco-129-work-certificate/v2_kit.py, bomdd/reports/eco-129-work-certificate/v1_kit.py
+      - 作業の上限: 報告 3 回, 45 分
+
+- **Where the text goes — read before the wording.**
+  - **F6.** The report's words are not what sends a session to a probe. That is R8's line for 実体 ("back to R5",
+    "a finding the probe cannot confirm is recorded with its probe"), `/eco-fix` step 1's proviso and step 3.6; and
+    one sentence already reads all of them differently after a certificate — R8's "after R9's certificate the repair
+    is read otherwise in one place". So the sentence goes there: back to R5 is not taken, therefore no probe for the
+    finding before the report either; the probe is written after the user names the finding. R9's item 証明書の後 and
+    `/eco-fix` step 3.7 say the same where they speak of the weight, and "(赤いプローブは重さ)" goes. **R8 is touched
+    as the same matter.**
+  - **"The reviewer's probe" is written with "在れば"**: no sentence of the kit has a reviewer write one.
+  - **A probe written after the naming that does not fail** is taken by what stands: R8's "a finding the probe
+    cannot confirm is recorded and listed at the stop" (and `designate` refuses it — `PASSES_BEFORE_WORK`). No rule
+    is added.
+  - **F7.** Within the three things on the screen: it does not go on unnamed; for each red the user says 直す or
+    打ち切る; all green stays as it is. 直す = the next instruction, with that command as its check. **Beyond the
+    screen, one tie and no more**: the kit has no procedure for 打ち切る; the text ties it to R4's own words (what
+    becomes of the remaining diff is the user's to say). No count of asking again, no status transition.
+  - **Stop / measure**: none for either — nothing in the tool stops a requester that writes a probe before the
+    report, or a fix commit of a tree with a red; the item's bracket says so.
+- **The completion check** (`v4_kit.py <BomDD root> <scratch dir>`, `ad1e89c`; it uses `v3_kit.py`'s helpers and its
+  rule — a call that does not name `--place here` is not started):
+  - **F6 text** — the three places above name it, and "(赤いプローブは重さ)" is in neither report sentence. **No
+    route**: there is nothing to walk.
+  - **F7 route** — the side 直す: after a certificate, an acceptance command outside the check is red; as the check
+    of the next instruction it is refused as `first` and as `choice` without words, designated with the words,
+    certified by a run. **Reads the tool; holds before the correction.**
+  - **F7 text** — R9's item and step 3.7 say 赤ごとに「直す」か「打ち切る」, no fix commit and no turn's version /
+    no step 4; "この規則は決めていない" is gone. **The side "does not go on" has no route.**
+  - **V3** — `v3_kit.py` (`5ac462c`, unchanged) run inside: **it will not exit 0 after this piece, and that is fixed
+    here** — its `F7 text` reads the declaration that this piece replaces. The expected last line is exactly
+    `v3_kit: DOES NOT HOLD — F7 text`; any other arm of it red stops the work. The committed `v3-kit-output.txt` is
+    piece 9's record and is not written again.
+  - With it: `v2_kit.py`, `v1_kit.py`, unchanged, and `--quick`. The tool stays blob `948ff24` (v3's TOOL arm).
+  - **Its known-bad, on the text as it is — seen before this section was written**: exit 1; F6 text, F7 text and V3
+    named (v3 still passes whole); F7 route holding. Kept as `v4-kit-output-known-bad.txt` (`772e0c5`). One run; not
+    a request.
+- **What follows each result — fixed here**: a text arm that does not hold → the text is corrected and asked again
+  (counted). F7 route red, V3 with another arm red, a red of `v1_kit.py`/`v2_kit.py` that only a change of those
+  scripts would turn → the work stops at that request and comes back. No check file is changed after this commit.
+- **Not in this piece**: any file but the two; group D; F3's form; `/eco-turn`; the tool; the playbook sentence's
+  weaving (the sentence is shown to the user at the return, as said); a reading; the full run and the push. After
+  the pass nothing is added.
+- **Declared before the work — what the pass will not show**: that a session follows the text; that the text is
+  right (phrases in named parts); C11.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
