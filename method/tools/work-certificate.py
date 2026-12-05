@@ -17,6 +17,8 @@
 使い方(リポジトリの中で実行する):
     python work-certificate.py designate <order> <ECO-id>/<n> [--place <場所>]   依頼者(Routing 担当)が責任者を作る
     python work-certificate.py request   <order> <ECO-id>/<n> [--place <場所>]   責任者の検査(依頼者か run が出す)
+    python work-certificate.py run       <order> <ECO-id>/<n> --brief <file> --last-message <file> [--place <場所>] -- <作業者のコマンド>
+                                         作業者を起動し、終わったら(または分数の上限で終わらせて)検査を 1 回出す
     python work-certificate.py --selftest
     python work-certificate.py --place-check <dir>   既定の場所を、この機械で 1 回確かめる(<dir> に試し用リポジトリを作って消す)
 
@@ -29,17 +31,29 @@ request の答え: CERTIFIED(exit 0)/ NOT YET(exit 1)/ ALREADY CERTIFIED・LIMIT
     prefix:<前置き>          ほかのサンドボックス
 here 以外では、何かを起動する前にその場所を試す: 台帳の横にファイルを作ることと、台帳を追記で開くことが、
 どちらも権限エラーで拒まれたときだけ先へ進む。書けた・走らなかった場合は exit 2 で、何も記録しない。
+here 以外では、ビルドと完了の確認に & | ; < > ` $( 改行 があれば受けない(シェルが先に読み、その後ろが場所の外で走る)。
+そういうコマンドはスクリプトのファイルにする。
+
+run(指示書 9.23・9.32): 作業者は自分でビルドまで行い、最終応答の最後の行 `REQUEST <id>` で終わる。道具を呼ばない。
+    - 拒否と、閉じた指示への答えは、どれも作業者を起動する前に出る。
+    - ブリーフは designate が出す 3 行を含むこと。作業者の標準入力になる。最終応答のファイルは、起動の前には無いこと。
+    - 作業者はシェル経由で起動する。出力は台帳の横(git ディレクトリの中)の <ECO-id>-<n>.run<k>.out に入る。
+    - 分数の上限(その指示の最初の run か request から数える)で、作業者と子孫を全部終わらせて LIMIT を書く。
+      自分で終わったら、残したプロセスを終わらせてから、検査を 1 回出す(by: run)。依頼の行があったかは asked に残る。
+    - NOT YET なら exit 1 で返る。作業者を起動し直さない。次の run は、同じ回数と分数の下の次の依頼になる。
+    - 起動できずにすぐ終わった作業者は、依頼の行なしで終わった作業者と区別できず、依頼を 1 回使う(行に worker_exit が残る)。
 
 台帳: <git-common-dir>/bomdd-cert/<ECO-id>.jsonl(1 行 1 出来事・追記のみ・短い排他)。
 写し: bomdd/certs/<ECO-id>.jsonl が作業ツリーにあり台帳が無ければ、台帳を写しから始めて、そう記録する。
       両方あって写しが台帳の先頭でなければ、どのコマンドも exit 2。
 id:   成果物の各ファイルの git object id(git hash-object)。同じ id が commit からも読める。
 
-まだ無いもの(ECO-129 の製造の続き): run・verify・export・count。
+まだ無いもの(ECO-129 の製造の続き): verify・export・count。
 
 限界(指示書 9.5 と同じ): 直接のビルドは見えない。台帳は同じアカウントの作業者から守られていない。
-この道具を呼ぶ hook も validator も無く、使わないセッションは止まらない。分数の上限は、run が無いあいだは
-最初の request から数える。場所 here は止めない(行に残るだけ)。場所の試しが見るのは台帳への書き込みだけで、
+この道具を呼ぶ hook も validator も無く、使わないセッションは止まらない。場所 here は止めない(行に残るだけ)。
+run の終わらせ方は、Windows は Job Object、Linux はプロセスグループ(Linux の分岐は書いただけで、走らせていない)。
+自分から Job Object やセッションを抜ける作業者は見ていない。作業者のコマンドの引数にシェルが読む字があれば、シェルが読む。場所の試しが見るのは台帳への書き込みだけで、
 ほかの場所へ書けるか・サンドボックスを抜けられるかは見ない。落ちたコマンドの出力は UTF-8 として読むので、
 機械のコードページの文は読めない字になる(指示書 9.25・未修正)。
 """
@@ -51,7 +65,9 @@ import io
 import json
 import os
 import re
+import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -61,7 +77,9 @@ from pathlib import Path
 
 IS_WIN = os.name == "nt"
 if IS_WIN:
+    import ctypes
     import msvcrt
+    from ctypes import wintypes as _wt
 else:  # pragma: no cover
     import fcntl
 
@@ -97,6 +115,9 @@ WORKER_LINES = (
 # 検査の場所(指示書 9.29)。名前 → コマンドの前置き。
 DEFAULT_PLACE = "codex-workspace"
 PLACES = {"here": "", "codex-workspace": "codex sandbox -P :workspace --"}
+# here 以外の場所では、ビルドと完了の確認にこの字があれば受けない(シェルが先に読み、その後ろが場所の外で走る)
+ESCAPES = ("&", "|", ";", "<", ">", "`", "$(", "\n", "\r")
+END_WAIT_SECONDS = 10   # 作業者が残したものが終わるのを待つ上限
 PROBE_REFUSED = 37   # 場所の試しが「どちらの書き込みも権限エラーで拒まれた」と言う終了コード
 PROBE_WROTE = 38     # 書けた
 PROBE_MARK = "PLACE-PROBE: refused"
@@ -374,15 +395,22 @@ def _place_prefix(place: str) -> str:
     raise Refusal(f"PLACE_UNKNOWN: 検査の場所は {'・'.join(PLACES)}・prefix:<前置き> のどれか: {place!r}")
 
 
-def _try_place(root: Path, ledger: Path, place: str) -> str:
-    """その場所が台帳に書けないことを、何かを起動する前に試す。前置きを返す。
+def _try_place(root: Path, ledger: Path, place: str, cmds: list) -> str:
+    """その場所で cmds を起動してよいかを、何かを起動する前に確かめる。前置きを返す。
 
-    here は試さない。ほかは、試しがどちらの書き込みも権限エラーで拒まれたと言ったときだけ通す。
-    書けた → PLACE_NOT_APART・それ以外(走らなかった・拒否と読めない)→ PLACE_UNAVAILABLE。試しのファイルは残さない。
+    here は確かめない。ほかは、(1) cmds に場所の外へ出る字が無いこと(COMMAND_ESCAPES_PLACE)、
+    (2) 試しがどちらの書き込みも権限エラーで拒まれたと言うこと。書けた → PLACE_NOT_APART・それ以外(走らなかった・
+    拒否と読めない)→ PLACE_UNAVAILABLE。試しのファイルも、試しのために作ったフォルダも残さない。
     """
     prefix = _place_prefix(place)
     if not prefix:
         return prefix
+    for c in cmds:
+        hit = [x for x in ESCAPES if x in str(c)]
+        if hit:
+            raise Refusal(f"COMMAND_ESCAPES_PLACE: 検査の場所 {place!r} では、{hit[0]!r} を含むコマンドは受けない"
+                          f"(その後ろが場所の外で走る)。スクリプトのファイルにする: {c!r}")
+    made = not ledger.parent.exists()
     tag = f"{os.getpid()}-{time.time_ns()}"
     script, new = ledger.parent / f"place-probe-{tag}.py", ledger.parent / f"place-probe-{tag}.new"
     try:
@@ -397,6 +425,9 @@ def _try_place(root: Path, ledger: Path, place: str) -> str:
         for p in (script, new):
             with contextlib.suppress(OSError):
                 p.unlink()
+        if made:
+            with contextlib.suppress(OSError):
+                ledger.parent.rmdir()
     if code == PROBE_REFUSED and PROBE_MARK in output and not wrote:
         return prefix
     if code == PROBE_WROTE or wrote:
@@ -405,11 +436,15 @@ def _try_place(root: Path, ledger: Path, place: str) -> str:
                   f"何も起動していない [{output.strip()[-200:]}]")
 
 
+def _worker_lines(build: str, iid: str) -> list:
+    return [ln.format(build=build, iid=iid) for ln in WORKER_LINES]
+
+
 def _print_designation(iid: str, b: dict, place: str) -> None:
     print(f"DESIGNATED {iid}(責任者: {b['responsible']}・作業者: {b['worker']}・検査の場所: {place})")
     print("--- 作業者に渡す行 ---")
-    for ln in WORKER_LINES:
-        print(ln.format(build=b["build"], iid=iid))
+    for ln in _worker_lines(b["build"], iid):
+        print(ln)
     print("--- 依頼者から user へ伝えること(伺いではない)---")
     print(f"- 発行の理由: {b['reason']}" + (f"(「{b['quotation']}」)" if b["quotation"] else ""))
     print(f"- 成果物: {', '.join(b['deliverables'])}")
@@ -452,7 +487,7 @@ def cmd_designate(order: str, iid: str, place: str = DEFAULT_PLACE) -> int:
     missing = [c for c in b["check_files"] if not (root / c).is_file()]
     if missing:
         raise Refusal(f"MALFORMED: 完了の確認のファイルが無い: {', '.join(missing)}")
-    prefix = _try_place(root, ledger, place)
+    prefix = _try_place(root, ledger, place, [b["build"], *b["checks"]])
     code, _ = _run(root, b["build"], prefix)
     if code == 0 and all(_run(root, c, prefix)[0] == 0 for c in b["checks"]):
         raise Refusal("PASSES_BEFORE_WORK: 作業の前に、ビルドと完了の確認が通る(確認が依頼を捕まえていない)")
@@ -464,7 +499,22 @@ def cmd_designate(order: str, iid: str, place: str = DEFAULT_PLACE) -> int:
     return 0
 
 
-def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "direct") -> int:
+def _first_time(recs: list, n: int):
+    """分数を数え始める時刻: その指示の最初の run か最初の request の、早いほう。どちらも無ければ None。"""
+    times = [_parse_time(r.get("time")) for r in recs if r.get("n") == n and r.get("event") in ("request", "run")]
+    return min(times) if times else None
+
+
+def _minutes_over(recs: list, des: dict, n: int) -> bool:
+    first = _first_time(recs, n)
+    minutes = int((des.get("limit") or {}).get("minutes", 0))
+    return first is not None and datetime.now(timezone.utc) - first > timedelta(minutes=minutes)
+
+
+def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "direct", extra: dict = None,
+                ended_at_minutes: bool = False) -> int:
+    """責任者の検査。by= direct(依頼者が直接)/ run。extra は run が行に足すもの。
+    ended_at_minutes= run が分数の上限で作業者を終わらせた(木を見ずに LIMIT を書く)。"""
     eco, n = _parse_iid(iid)
     _place_prefix(place)
     root, common = _repo()
@@ -479,6 +529,7 @@ def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "dir
     mine = _of(recs, "request", n)
     rec = {"event": "request", "id": iid, "eco": eco, "n": n, "by": by, "place": place, "time": _now(),
            "worker": des.get("worker"), "responsible": des.get("responsible"), "block_sha256": des.get("block_sha256")}
+    rec.update(extra or {})
 
     def answer(word: str, code: int, why: str, output: str = "", **more) -> int:
         rec.update(answer=word, why=why, output_tail=output[-OUTPUT_TAIL:], **more)
@@ -494,10 +545,10 @@ def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "dir
     if closed == "LIMIT":
         return answer("LIMIT", 3, "上限に達した指示は、これ以上の依頼を受けない", ran=False)
     limit = des.get("limit") or {}
-    if mine:
-        first = min(_parse_time(r.get("time")) for r in mine)
-        if datetime.now(timezone.utc) - first > timedelta(minutes=int(limit.get("minutes", 0))):
-            return answer("LIMIT", 3, f"分数の上限({limit.get('minutes')} 分)を過ぎた。木は見ていない", ran=False)
+    if ended_at_minutes:
+        return answer("LIMIT", 3, f"分数の上限({limit.get('minutes')} 分)で作業者を終わらせた。木は見ていない", ran=False)
+    if _minutes_over(recs, des, n):
+        return answer("LIMIT", 3, f"分数の上限({limit.get('minutes')} 分)を過ぎた。木は見ていない", ran=False)
     number = sum(1 for r in mine if r.get("answer") == "NOT YET") + 1
     rec["number"] = number
 
@@ -508,7 +559,7 @@ def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "dir
 
     if _ids(root, des.get("check_files") or []) != (des.get("check_file_ids") or {}):
         return not_yet("check altered — 完了の確認のファイルが指定のときと違う")
-    prefix = _try_place(root, ledger, place)
+    prefix = _try_place(root, ledger, place, [des.get("build"), *(des.get("checks") or [])])
     before = _ids(root, des.get("deliverables") or [])
     code, output = _run(root, des.get("build"), prefix)
     if code != 0:
@@ -524,6 +575,225 @@ def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "dir
         return not_yet("check altered — 完了の確認のファイルが、確認のあいだに変わった")
     return answer("CERTIFIED", 0, f"証明書({number} 回目の依頼)。ここで作業を終える", ran=True, ids=after,
                   check_file_ids=des.get("check_file_ids"))
+
+
+# ---- run: 作業者を起動し、終わらせ、最終応答を依頼として受ける(指示書 9.23・9.32)----
+
+CREATE_SUSPENDED = 0x00000004
+
+if IS_WIN:
+    _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    for _n, _res, _args in (
+            ("CreateJobObjectW", _wt.HANDLE, [ctypes.c_void_p, _wt.LPCWSTR]),
+            ("SetInformationJobObject", _wt.BOOL, [_wt.HANDLE, ctypes.c_int, ctypes.c_void_p, _wt.DWORD]),
+            ("AssignProcessToJobObject", _wt.BOOL, [_wt.HANDLE, _wt.HANDLE]),
+            ("TerminateJobObject", _wt.BOOL, [_wt.HANDLE, _wt.UINT]),
+            ("QueryInformationJobObject", _wt.BOOL, [_wt.HANDLE, ctypes.c_int, ctypes.c_void_p, _wt.DWORD, ctypes.c_void_p]),
+            ("CloseHandle", _wt.BOOL, [_wt.HANDLE]),
+            ("CreateToolhelp32Snapshot", _wt.HANDLE, [_wt.DWORD, _wt.DWORD]),
+            ("OpenThread", _wt.HANDLE, [_wt.DWORD, _wt.BOOL, _wt.DWORD]),
+            ("ResumeThread", _wt.DWORD, [_wt.HANDLE])):
+        getattr(_k32, _n).restype, getattr(_k32, _n).argtypes = _res, _args
+
+    class _BASIC(ctypes.Structure):   # JOBOBJECT_BASIC_LIMIT_INFORMATION
+        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64), ("LimitFlags", _wt.DWORD),
+                    ("MinimumWorkingSetSize", ctypes.c_size_t), ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", _wt.DWORD),
+                    ("Affinity", ctypes.c_size_t), ("PriorityClass", _wt.DWORD), ("SchedulingClass", _wt.DWORD)]
+
+    class _EXT(ctypes.Structure):     # JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+        _fields_ = [("Basic", _BASIC), ("IoInfo", ctypes.c_uint64 * 6), ("ProcessMemoryLimit", ctypes.c_size_t),
+                    ("JobMemoryLimit", ctypes.c_size_t), ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+
+    class _ACCT(ctypes.Structure):    # JOBOBJECT_BASIC_ACCOUNTING_INFORMATION
+        _fields_ = [("Times", ctypes.c_int64 * 4), ("TotalPageFaultCount", _wt.DWORD), ("TotalProcesses", _wt.DWORD),
+                    ("ActiveProcesses", _wt.DWORD), ("TotalTerminatedProcesses", _wt.DWORD)]
+
+    class _THREADENTRY32(ctypes.Structure):
+        _fields_ = [("dwSize", _wt.DWORD), ("cntUsage", _wt.DWORD), ("th32ThreadID", _wt.DWORD), ("th32OwnerProcessID", _wt.DWORD),
+                    ("tpBasePri", _wt.LONG), ("tpDeltaPri", _wt.LONG), ("dwFlags", _wt.DWORD)]
+
+    _k32.Thread32First.restype = _k32.Thread32Next.restype = _wt.BOOL
+    _k32.Thread32First.argtypes = _k32.Thread32Next.argtypes = [_wt.HANDLE, ctypes.POINTER(_THREADENTRY32)]
+    _INVALID_HANDLE = ctypes.c_void_p(-1).value
+
+
+def _winerr(where: str) -> OSError:
+    return OSError(errno.EIO, f"{where} failed (winerror {ctypes.get_last_error()})")
+
+
+def _job_new():
+    """閉じると中の全プロセスが終わる Job Object(bomdd-run.py の W1 と同じ設定・名前なし)。"""
+    h = _k32.CreateJobObjectW(None, None)
+    if not h:
+        raise _winerr("CreateJobObjectW")
+    ext = _EXT()
+    ext.Basic.LimitFlags = 0x00002000   # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE(breakaway は許さない)
+    if not _k32.SetInformationJobObject(h, 9, ctypes.byref(ext), ctypes.sizeof(ext)):
+        _k32.CloseHandle(h)
+        raise _winerr("SetInformationJobObject")
+    return h
+
+
+def _job_resume(proc) -> None:
+    """停止状態で作ったプロセスのスレッドを再開する(bomdd-run.py の S1.5 と同じ)。"""
+    snap = _k32.CreateToolhelp32Snapshot(0x00000004, 0)   # TH32CS_SNAPTHREAD
+    if not snap or snap == _INVALID_HANDLE:
+        raise _winerr("CreateToolhelp32Snapshot")
+    tids = []
+    try:
+        te = _THREADENTRY32()
+        te.dwSize = ctypes.sizeof(te)
+        ok = _k32.Thread32First(snap, ctypes.byref(te))
+        while ok:
+            if te.th32OwnerProcessID == proc.pid:
+                tids.append(te.th32ThreadID)
+            ok = _k32.Thread32Next(snap, ctypes.byref(te))
+    finally:
+        _k32.CloseHandle(snap)
+    if not tids:
+        raise OSError(errno.ESRCH, "no thread to resume")
+    for tid in tids:
+        th = _k32.OpenThread(0x0002, False, tid)   # THREAD_SUSPEND_RESUME
+        if not th:
+            raise _winerr("OpenThread")
+        try:
+            if _k32.ResumeThread(th) == 0xFFFFFFFF:
+                raise _winerr("ResumeThread")
+        finally:
+            _k32.CloseHandle(th)
+
+
+def _job_end(h) -> None:
+    """job の中に残る全プロセスを終わらせ、居なくなるのを待ってから(上限つき)ハンドルを閉じる。"""
+    try:
+        _k32.TerminateJobObject(h, 1)
+        deadline = time.monotonic() + END_WAIT_SECONDS
+        acct = _ACCT()
+        while time.monotonic() < deadline:
+            if not _k32.QueryInformationJobObject(h, 1, ctypes.byref(acct), ctypes.sizeof(acct), None):
+                break
+            if acct.ActiveProcesses == 0:
+                break
+            time.sleep(0.05)
+    finally:
+        _k32.CloseHandle(h)
+
+
+def _group_end(pgid: int) -> None:  # pragma: no cover
+    """プロセスグループに残る全プロセスを終わらせ、居なくなるのを待つ(上限つき)。"""
+    deadline = time.monotonic() + END_WAIT_SECONDS
+    while time.monotonic() < deadline:
+        try:
+            os.killpg(pgid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            return
+        time.sleep(0.05)
+
+
+def _start_and_wait(cmdline: str, root: Path, brief: Path, out_path: Path, seconds: float):
+    """作業者をシェル経由で起動し(ブリーフは標準入力)、自分で終わるか seconds が過ぎるまで待つ。
+
+    どちらの場合も、返る前に、作業者とその子孫を全部終わらせる。(作業者の終了コード, 分数で終わらせたか)。
+    起動の失敗は OSError。
+    """
+    with open(brief, "rb") as fin, open(out_path, "wb") as fout:
+        kw = dict(shell=True, cwd=str(root), stdin=fin, stdout=fout, stderr=subprocess.STDOUT)
+        if IS_WIN:
+            job = _job_new()
+            try:
+                proc = subprocess.Popen(cmdline, creationflags=CREATE_SUSPENDED, **kw)
+                try:
+                    if not _k32.AssignProcessToJobObject(job, int(proc._handle)):
+                        raise _winerr("AssignProcessToJobObject")
+                    _job_resume(proc)
+                except OSError:
+                    proc.kill()
+                    proc.wait()
+                    raise
+                try:
+                    code, timed = proc.wait(timeout=max(seconds, 0)), False
+                except subprocess.TimeoutExpired:
+                    code, timed = None, True
+            finally:
+                _job_end(job)
+            proc.wait()
+        else:  # pragma: no cover
+            proc = subprocess.Popen(cmdline, start_new_session=True, **kw)
+            try:
+                code, timed = proc.wait(timeout=max(seconds, 0)), False
+            except subprocess.TimeoutExpired:
+                code, timed = None, True
+            finally:
+                _group_end(proc.pid)
+            proc.wait()
+    return code, timed
+
+
+def _read_last(path: Path, iid: str):
+    """最終応答のファイル → (依頼の行があったか, ファイルの sha256)。ファイルが無ければ (False, None)。
+
+    依頼の行(指示書 9.23 D3): 空でない最後の行がちょうど `REQUEST <id>` で、その行が 1 つだけ。
+    """
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        return False, None
+    lines = [ln.strip() for ln in raw.decode("utf-8-sig", errors="replace").splitlines()]
+    lines = [ln for ln in lines if ln]
+    want = f"REQUEST {iid}"
+    return bool(lines) and lines[-1] == want and lines.count(want) == 1, hashlib.sha256(raw).hexdigest()
+
+
+def cmd_run(order: str, iid: str, brief: str, last_message: str, worker: list, place: str = DEFAULT_PLACE) -> int:
+    eco, n = _parse_iid(iid)
+    _place_prefix(place)
+    if not worker:
+        raise Refusal("NO_WORKER: `--` の後ろに作業者のコマンドが無い")
+    if shutil.which(worker[0]) is None:
+        raise Refusal(f"WORKER_NOT_FOUND: 作業者のコマンドが見つからない: {worker[0]!r}")
+    root, common = _repo()
+    ledger, recs = _open_ledger(root, common, eco)
+    des = _of(recs, "designation", n)
+    if not des:
+        raise Refusal(f"NOT_DESIGNATED: {iid} は指定されていない")
+    des = des[-1]
+    b = _read_block(Path(order), iid)
+    if b["block_sha256"] != des.get("block_sha256"):
+        raise Refusal(f"BLOCK_CHANGED: {iid} のブロックが指定のときと違う")
+    try:
+        braw = Path(brief).read_bytes()
+    except OSError as e:
+        raise Unmeasurable(f"BRIEF_UNREADABLE: ブリーフが読めない({e.__class__.__name__}): {brief}")
+    btext = braw.decode("utf-8-sig", errors="replace").replace("\r\n", "\n")
+    missing = [ln for ln in _worker_lines(b["build"], iid) if ln not in btext]
+    if missing:
+        raise Refusal(f"BRIEF_WITHOUT_LINES: ブリーフに、作業者に渡す行が {len(missing)} つ無い(designate が出す行をそのまま入れる): {missing[0]}")
+    last = Path(last_message)
+    if last.exists():
+        raise Refusal(f"LAST_MESSAGE_EXISTS: 最終応答のファイルが、起動の前からある: {last_message}")
+    if _closed(recs, n) is not None or _minutes_over(recs, des, n):
+        return cmd_request(order, iid, place, by="run", extra={"worker_started": False})
+    _try_place(root, ledger, place, [des.get("build"), *(des.get("checks") or [])])
+
+    k = len(_of(recs, "run", n)) + 1
+    cmdline = subprocess.list2cmdline(worker) if IS_WIN else shlex.join(worker)
+    started = _now()
+    _append(ledger, {"event": "run", "id": iid, "eco": eco, "n": n, "k": k, "time": started, "place": place,
+                     "block_sha256": des.get("block_sha256"), "brief_sha256": hashlib.sha256(braw).hexdigest(),
+                     "command_sha256": hashlib.sha256(cmdline.encode("utf-8")).hexdigest()})
+    first = _first_time(recs, n) or _parse_time(started)
+    minutes = int((des.get("limit") or {}).get("minutes", 0))
+    seconds = (first + timedelta(minutes=minutes) - datetime.now(timezone.utc)).total_seconds()
+    try:
+        code, timed = _start_and_wait(cmdline, root, Path(brief), ledger.parent / f"{eco}-{n}.run{k}.out", seconds)
+    except OSError as e:
+        raise Unmeasurable(f"WORKER_NOT_STARTED: 作業者を起動できない({e})。run の行は残る(分数は数え始めている)。依頼は使っていない")
+    extra = {"run": k, "worker_started": True, "worker_exit": code}
+    if timed:
+        return cmd_request(order, iid, place, by="run", extra=extra, ended_at_minutes=True)
+    asked, sha = _read_last(last, iid)
+    extra.update(asked=asked, last_message_sha256=sha)
+    return cmd_request(order, iid, place, by="run", extra=extra)
 
 
 # ---- selftest ----
@@ -556,6 +826,82 @@ if os.path.exists("build.fail"):
 """
 
 
+_CHECK_HB = """import os, sys, time
+def size():
+    return os.path.getsize("hb.log") if os.path.exists("hb.log") else 0
+a = size()
+time.sleep(0.5)
+if size() != a:
+    print("CHILD-ALIVE: hb.log grows while the check runs")
+    sys.exit(1)
+t = open("out.txt", encoding="utf-8").read().strip()
+if t != "done":
+    print("CHECK-MARK: out.txt is not done")
+    sys.exit(1)
+"""
+
+# 自己テストの、代役の作業者(Codex の代わり)。引数: <mode> <最終応答のファイル> [<書き続けるファイル>]
+_WORKER = """import hashlib, os, subprocess, sys, time
+mode, last = sys.argv[1], sys.argv[2]
+me = [sys.executable, os.path.abspath(__file__)]
+REQ = "REQUEST ECO-1/1"
+
+def beat(path):
+    while True:
+        with open(path, "a") as f:
+            f.write("x")
+        time.sleep(0.05)
+
+def out(text):
+    with open("out.txt", "w", encoding="utf-8", newline="\\n") as f:
+        f.write(text + "\\n")
+
+def say(text):
+    with open(last, "w", encoding="utf-8", newline="\\n") as f:
+        f.write(text)
+
+if mode == "beat":
+    beat(sys.argv[3])
+if mode == "child":
+    subprocess.Popen(me + ["beat", "-", "grandchild.log"])
+    beat("child.log")
+brief = sys.stdin.buffer.read()
+with open("started.log", "a") as f:
+    f.write("s\\n")
+with open("stdin.sha", "w") as f:
+    f.write(hashlib.sha256(brief).hexdigest())
+if mode == "pass":
+    out("done")
+    say("built once.\\n\\n" + REQ + "\\n")
+elif mode == "fail":
+    out("wrong")
+    say(REQ + "\\n")
+elif mode == "noline":
+    out("done")
+elif mode == "sentence":
+    out("done")
+    say("done. " + REQ + " please\\n")
+elif mode == "twice":
+    out("done")
+    say(REQ + "\\n" + REQ + "\\n")
+elif mode == "notlast":
+    out("done")
+    say(REQ + "\\nthanks\\n")
+elif mode == "hang":
+    subprocess.Popen(me + ["child", "-"])
+    while True:
+        time.sleep(1)
+elif mode == "leave":
+    subprocess.Popen(me + ["beat", "-", "hb.log"])
+    for _ in range(200):
+        if os.path.exists("hb.log") and os.path.getsize("hb.log") > 0:
+            break
+        time.sleep(0.05)
+    out("done")
+    say(REQ + "\\n")
+"""
+
+
 def _block(iid, reason="first", quote="", worker="EQ-W", resp="tool", deliv="out.txt", check="check.py",
            files="check.py", limit=(5, 60)):
     return (f"## 責任者と完了条件 — {iid}\n"
@@ -576,8 +922,12 @@ def _selftest() -> int:
     arms, bad = [0, 0], []   # [known-bad, known-good]
 
     def run(d, *args, place="here"):
-        # 自己テストの指定と依頼は、場所 here で行う(普通のテスト用フォルダには、書き込みを拒むものが無い)
-        return subprocess.run([sys.executable, tool, *args, "--place", place], cwd=str(d), env=env, **_RUN_KW)
+        # 自己テストの指定・依頼・run は、場所 here で行う(普通のテスト用フォルダには、書き込みを拒むものが無い)。
+        # `--` の後ろは作業者のコマンドなので、--place はその前に入れる
+        a = list(args)
+        cut = a.index("--") if "--" in a else len(a)
+        a[cut:cut] = ["--place", place]
+        return subprocess.run([sys.executable, tool, *a], cwd=str(d), env=env, **_RUN_KW)
 
     def git(d, *args):
         return subprocess.run(["git", "-C", str(d), *args], env=env, **_RUN_KW)
@@ -606,6 +956,7 @@ def _selftest() -> int:
         (d / "check.py").write_text(_CHECK.format(want="done"), encoding="utf-8", newline="\n")
         (d / "check2.py").write_text(_CHECK.format(want="done2"), encoding="utf-8", newline="\n")
         (d / "touch.py").write_text(_CHECK_TOUCH, encoding="utf-8", newline="\n")
+        (d / "check_hb.py").write_text(_CHECK_HB, encoding="utf-8", newline="\n")
         (d / "build.py").write_text(_BUILD, encoding="utf-8", newline="\n")
         (d / "out.txt").write_text("todo\n", encoding="utf-8", newline="\n")
         order(d, *(blocks or (_block("ECO-1/1"),)))
@@ -815,7 +1166,139 @@ def _selftest() -> int:
         d = repo(t, "q")
         p = run(d, "designate", "order.md", "ECO-1/1", place=writable)
         arm("PL4 known-bad: 台帳に書ける場所での指定", False, p, 2, ("[refused]", "PLACE_NOT_APART"),
-            len(recs(d)) == 0 and runs(d) == 0 and not probes(d), "台帳の行が増えたか、ビルドが走ったか、試しのファイルが残った")
+            len(recs(d)) == 0 and runs(d) == 0 and not probes(d) and not ledger(d).parent.exists(),
+            "台帳の行が増えたか、ビルドが走ったか、試しのファイルか台帳のフォルダが残った")
+
+        d = repo(t, "s", _block("ECO-1/1", check="check.py && echo ok"))
+        p = run(d, "designate", "order.md", "ECO-1/1", place=writable)
+        arm("PL7 known-bad: here 以外の場所で、&& を含む確認の指定", False, p, 2, ("[refused]", "COMMAND_ESCAPES_PLACE"),
+            len(recs(d)) == 0 and runs(d) == 0, "台帳の行が増えたか、ビルドが走った")
+        p = run(d, "designate", "order.md", "ECO-1/1")
+        arm("PL8 known-good: 同じブロックを here で指定", True, p, 0, "DESIGNATED", len(recs(d)) == 1, "台帳が指定 1 行でない")
+        out(d, "done")
+        n, k = len(recs(d)), runs(d)
+        p = run(d, "request", "order.md", "ECO-1/1", place=writable)
+        arm("PL9 known-bad: here で指定したブロックを、here 以外の場所で依頼", False, p, 2, ("[refused]", "COMMAND_ESCAPES_PLACE"),
+            len(recs(d)) == n and runs(d) == k, "台帳の行が増えたか、ビルドが走った")
+
+        # --- run(指示書 9.32 の RN1〜RN18・RG1〜RG2)。作業者は代役のスクリプト — Codex は起動しない ---
+        (t / "worker.py").write_text(_WORKER, encoding="utf-8", newline="\n")
+        serial = [0]
+
+        def ready(name, *blocks):
+            """指定まで済ませたリポジトリと、designate が出した行を入れたブリーフ。"""
+            d = repo(t, name, *blocks)
+            p = run(d, "designate", "order.md", "ECO-1/1")
+            text = p.stdout.split("--- 作業者に渡す行 ---", 1)[-1].split("--- 依頼者から", 1)[0]
+            (t / f"{name}-brief.md").write_text("# task\n\nwrite out.txt\n" + text, encoding="utf-8", newline="\n")
+            return d
+
+        def wrun(d, mode, brief=None, last=None, place="here", cmd=None):
+            serial[0] += 1
+            last = last or (t / f"{d.name}-last-{serial[0]}.txt")
+            cmd = [sys.executable, str(t / "worker.py"), mode, str(last)] if cmd is None else cmd
+            return run(d, "run", "order.md", "ECO-1/1", "--brief", str(brief or (t / f"{d.name}-brief.md")),
+                       "--last-message", str(last), "--", *cmd, place=place)
+
+        def started(d):
+            p = d / "started.log"
+            return len(p.read_text(encoding="utf-8").splitlines()) if p.exists() else 0
+
+        def size(p):
+            return p.stat().st_size if p.exists() else 0
+
+        def backdate(d, **ago):
+            lines = ledger(d).read_text(encoding="utf-8").splitlines()
+            last = json.loads(lines[-1])
+            last["time"] = (datetime.now(timezone.utc) - timedelta(**ago)).strftime(TIME_FMT)
+            lines[-1] = json.dumps(last, ensure_ascii=False)
+            ledger(d).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+        def not_started(name, d, p, code):
+            arm(name, False, p, 2, code, len(recs(d)) == not_started.n and started(d) == 0, "台帳の行が増えたか、作業者が起動した")
+
+        d = ready("ra")
+        not_started.n = len(recs(d))
+        (t / "bare-brief.md").write_text("# task\n\nwrite out.txt\n", encoding="utf-8", newline="\n")
+        not_started("RN1 known-bad: 行の無いブリーフ", d, wrun(d, "pass", brief=t / "bare-brief.md"), ("[refused]", "BRIEF_WITHOUT_LINES"))
+        (t / "stale.txt").write_text("REQUEST ECO-1/1\n", encoding="utf-8", newline="\n")
+        not_started("RN2 known-bad: 起動の前からある最終応答のファイル", d, wrun(d, "pass", last=t / "stale.txt"),
+                    ("[refused]", "LAST_MESSAGE_EXISTS"))
+        order(d, _block("ECO-1/1", limit=(9, 60)))
+        not_started("RN4 known-bad: ブロックが指定と違う run", d, wrun(d, "pass"), ("[refused]", "BLOCK_CHANGED"))
+        order(d, _block("ECO-1/1"))
+        not_started("RN5 known-bad: 作業者のコマンドが無い", d, wrun(d, "pass", cmd=[]), ("[refused]", "NO_WORKER"))
+        not_started("RN6 known-bad: 作業者のコマンドが見つからない", d, wrun(d, "pass", cmd=["bomdd-no-such-worker-command"]),
+                    ("[refused]", "WORKER_NOT_FOUND"))
+        not_started("RN7 known-bad: 台帳に書ける場所での run", d, wrun(d, "pass", place=writable), ("[refused]", "PLACE_NOT_APART"))
+        d0 = repo(t, "rb")
+        not_started.n = 0
+        not_started("RN3 known-bad: 指定されていない run", d0, wrun(d0, "pass", brief=t / "ra-brief.md"), ("[refused]", "NOT_DESIGNATED"))
+
+        p = wrun(d, "pass")
+        r = recs(d)
+        row = [x for x in r if x.get("event") == "run"]
+        sha = (d / "stdin.sha").read_text(encoding="utf-8").strip() if (d / "stdin.sha").exists() else ""
+        arm("RG1 known-good: 木を通し、文の後に依頼の行で終わる作業者", True, p, 0, "CERTIFIED",
+            bool(r) and r[-1].get("by") == "run" and r[-1].get("asked") is True and r[-1].get("place") == "here"
+            and r[-1].get("worker_exit") == 0 and len(row) == 1 and bool(sha) and row[0].get("brief_sha256") == sha
+            and started(d) == 1, "行が by: run・asked: true・place: here でないか、ブリーフの hash が標準入力と違う")
+        n = len(recs(d))
+        p = wrun(d, "pass")
+        arm("RN8 known-bad: 証明書の後の run", False, p, 3, "ALREADY CERTIFIED",
+            len(recs(d)) == n + 1 and recs(d)[-1].get("by") == "run" and started(d) == 1, "記録されていないか、作業者が起動した")
+
+        d = ready("rc")
+        p = wrun(d, "fail")
+        arm("RN11 known-bad: 落ちる木を残して依頼する作業者", False, p, 1, ("NOT YET", "CHECK-MARK"), started(d) == 1,
+            "作業者が 1 回だけ起動されていない")
+        p = wrun(d, "pass")
+        r = recs(d)
+        arm("RG2 known-good: NOT YET の後の 2 回目の run", True, p, 0, "CERTIFIED",
+            bool(r) and r[-1].get("number") == 2 and r[-1].get("by") == "run" and started(d) == 2, "2 回目の依頼として証明されていない")
+
+        d = ready("rd", _block("ECO-1/1", limit=(2, 60)))
+        wrun(d, "fail")
+        p = wrun(d, "fail")
+        arm("RN12 known-bad: n 回目の、証明されない run", False, p, 3, ("LIMIT", "CHECK-MARK"), started(d) == 2, "作業者が 2 回起動されていない")
+        n = len(recs(d))
+        p = wrun(d, "pass")
+        arm("RN9 known-bad: LIMIT の後の run", False, p, 3, "LIMIT",
+            len(recs(d)) == n + 1 and recs(d)[-1].get("by") == "run" and started(d) == 2, "記録されていないか、作業者が起動した")
+
+        d = ready("re")
+        run(d, "request", "order.md", "ECO-1/1")
+        backdate(d, hours=2)
+        n = len(recs(d))
+        p = wrun(d, "pass")
+        arm("RN10 known-bad: 分数を過ぎた後の run(通る木を作る作業者)", False, p, 3, "LIMIT",
+            len(recs(d)) == n + 1 and recs(d)[-1].get("by") == "run" and started(d) == 0, "記録されていないか、作業者が起動した")
+
+        for name, mode, what in (("RN13", "noline", "最終応答が無い"), ("RN14", "sentence", "依頼の行が文の中"),
+                                 ("RN15", "twice", "依頼の行が 2 つ"), ("RN16", "notlast", "依頼の行が最後でない")):
+            d = ready("rf-" + mode)
+            p = wrun(d, mode)
+            r = recs(d)
+            arm(f"{name} known-bad: {what}", False, p, 0, "CERTIFIED",
+                bool(r) and r[-1].get("asked") is False and r[-1].get("by") == "run", "行が asked: false でない")
+
+        d = ready("rg", _block("ECO-1/1", limit=(5, 1)))
+        run(d, "request", "order.md", "ECO-1/1")
+        backdate(d, seconds=54)
+        p = wrun(d, "hang")
+        r = recs(d)
+        logs = [d / "child.log", d / "grandchild.log"]
+        alive = [size(x) for x in logs]
+        time.sleep(0.6)
+        arm("RN17 known-bad: 戻らない作業者(子と孫つき)", False, p, 3, "LIMIT",
+            bool(r) and r[-1].get("by") == "run" and r[-1].get("ran") is False and all(a > 0 for a in alive)
+            and [size(x) for x in logs] == alive,
+            f"子か孫が書いていない(生きていなかった)か、run が返った後も書いている: {alive} → {[size(x) for x in logs]}")
+
+        d = ready("rh", _block("ECO-1/1", check="check_hb.py", files="check_hb.py"))
+        p = wrun(d, "leave")
+        arm("RN18 known-bad: 子を残して終わる作業者", False, p, 0, "CERTIFIED", size(d / "hb.log") > 0,
+            "残された子が書いていない(生きていなかった)")
 
     # R9: 想定外の例外は exit 1(NOT YET)にならない
     def boom(*_a, **_k):
@@ -843,8 +1326,8 @@ def _selftest() -> int:
     if bad:
         print("selftest FAIL(計器を先に疑う): " + " / ".join(bad))
         return 1
-    print(f"selftest PASS({sum(arms)} 腕: known-bad {arms[0]}・known-good {arms[1]} — designate・request・検査の場所の拒否。"
-          "台帳に書けない場所の腕は無い(--place-check で測る)。run・verify・export・count はまだ無い)")
+    print(f"selftest PASS({sum(arms)} 腕: known-bad {arms[0]}・known-good {arms[1]} — designate・request・run・検査の場所の拒否。"
+          "作業者は代役のスクリプト。台帳に書けない場所の腕は無い(--place-check で測る)。verify・export・count はまだ無い)")
     return 0
 
 
@@ -862,6 +1345,7 @@ def _place_check(base: str) -> int:
     """<base> に試し用リポジトリを 2 つ作り、既定の場所で PC1・PC2 を見て、消す(指示書 9.30)。"""
     tool = str(Path(__file__).resolve())
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    made = not Path(base).exists()
     top = Path(base).resolve() / f"bomdd-place-check-{os.getpid()}"
     bad, seen = [], []
 
@@ -914,7 +1398,10 @@ def _place_check(base: str) -> int:
             bad.append(f"PC2: 台帳に書こうとする確認が、権限エラーで落ちなかった [designate: {tail(p1)}] [request: {tail(p2)}]")
     finally:
         shutil.rmtree(top, ignore_errors=True)
-    where = f"{top.parent}・場所 {DEFAULT_PLACE}"
+        if made:
+            with contextlib.suppress(OSError):
+                top.parent.rmdir()
+    where =f"{top.parent}・場所 {DEFAULT_PLACE}"
     if bad:
         print(f"place-check FAIL({where}): " + " / ".join(bad) + f"({'; '.join(seen)})")
         return 1
@@ -936,12 +1423,23 @@ def main():
         s.add_argument("iid", help="<ECO-id>/<n>")
         s.add_argument("--place", default=DEFAULT_PLACE,
                        help=f"ビルドと完了の確認を起動する場所: {'・'.join(PLACES)}・prefix:<前置き>(既定 {DEFAULT_PLACE})")
-    args = ap.parse_args()
+    s = sub.add_parser("run")
+    s.add_argument("order", help="作業指示(指示書)のファイル")
+    s.add_argument("iid", help="<ECO-id>/<n>")
+    s.add_argument("--brief", required=True, help="作業者に渡すブリーフのファイル(designate が出す 3 行を含む)。作業者の標準入力になる")
+    s.add_argument("--last-message", required=True, help="作業者が最終応答を書くファイル(起動の前には無いこと)")
+    s.add_argument("--place", default=DEFAULT_PLACE, help="ビルドと完了の確認を起動する場所")
+    argv = sys.argv[1:]
+    cut = argv.index("--") if "--" in argv else len(argv)   # `--` の後ろは作業者のコマンド(run だけが使う)
+    argv, worker = argv[:cut], argv[cut + 1:]
+    args = ap.parse_args(argv)
     if not args.cmd and not args.place_check:
-        ap.error("designate・request・--selftest・--place-check のどれかを指定する")
+        ap.error("designate・request・run・--selftest・--place-check のどれかを指定する")
     try:
         if args.place_check:
             sys.exit(_place_check(args.place_check))
+        if args.cmd == "run":
+            sys.exit(cmd_run(args.order, args.iid, args.brief, args.last_message, worker, args.place))
         sys.exit(cmd_designate(args.order, args.iid, args.place) if args.cmd == "designate"
                  else cmd_request(args.order, args.iid, args.place))
     except Refusal as e:

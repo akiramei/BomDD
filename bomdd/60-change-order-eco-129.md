@@ -2538,6 +2538,52 @@ producer; the minutes running through the requester's time (D5).
 - **Owed after this piece, as before**: `verify`, `export`, `count`, the mutant copies of V4, C20c, the kit's text,
   the playbook sentence, V1-V6; the unreadable error text of 9.25.
 
+### 9.33 Piece 3 — `run` made; the completion check passed at the first request; the two measurements as expected (2026-12-05)
+
+- **Counted by hand** (block ECO-129/3 of 9.32; limit: 6 requests, 120 minutes): start 04:03:14Z (the commit of
+  9.32, `ca92a80`); the build exit 0 at 04:07:09Z, once; **request 1** — the completion check exit 0 at 04:07:55Z:
+  `selftest PASS(60 腕: known-bad 52・known-good 8 …)`. **1 of 6 requests, about 5 of 120 minutes.** The work on the
+  deliverable stopped there; the file was not changed after the pass.
+- **The arms against 9.32**: the names, the expectations and the count (60) fixed there stand — **no arm was changed
+  after `ca92a80`**. PL4 changed as counted there.
+- **What is now in the tool**: `run` as 9.32 has it; the refusal `COMMAND_ESCAPES_PLACE` in `designate`, `request`
+  and `run`; the probe and `--place-check` leave no folder they made; the minutes count from the first `run` or the
+  first request in `request` too.
+- **Decided in the code, where 9.32 left it open** (told, not asked): the three lines are looked for in the brief as
+  text, anywhere in it; the run row holds the number of the run, the block's hash, the brief's hash and the hash of
+  the worker's command line; the request row of a run holds the number of the run, whether the worker was started,
+  its exit code, `asked` and the hash of the last message (the row written at the minutes holds no `asked`); the
+  worker's output goes to `<ECO-id>-<n>.run<k>.out` beside the ledger; on Windows the tool ends the Job Object and
+  waits until no process is left in it (at most 10 seconds) before the check, on Linux it does the same by the
+  process group.
+- **The measurements fixed in 9.32, run once each; no worker was started**:
+  - The reader of the request line on the four last messages kept from the starts, id `ECO-900/1`: 9.18's, 9.20's
+    and 9.22's — `asked` true, three of three; 9.16's — false. As expected.
+  - `--place-check` in the same two places as 9.31, on the changed code: `place-check PASS` under the temporary
+    directory and outside it (PC1 designate exit 0, request exit 0, 2 rows; PC2 designate exit 0, request exit 1,
+    2 rows, in both). The folders the tool made are gone; no entry naming either was added to Codex's configuration.
+- **Where the acceptance stands after this piece** (nothing is claimed as accepted; V1-V6 are owed):
+  - V2's "a worker that never returns is ended with a child and a grandchild when the minutes are up" and "a child
+    that a worker leaves behind is ended before the check": on Windows, on this machine, by RN17 and RN18 with a
+    stand-in worker. **Linux: not run.**
+  - V2's "for each factory CLI … the worker's last message is received by `run` and the row is written from
+    outside": **not shown.** No Codex worker has run under `run`. The first such start is also the first
+    measurement of the three lines as the tool words them. It needs the user's yes for the start and the model.
+- **Found, and not corrected** (the deliverable is not changed after the pass):
+  - **A worker that changes the order's block while it runs**: the request that `run` makes afterwards is refused
+    (`BLOCK_CHANGED`, exit 2, nothing recorded) — at the minutes too, so no `LIMIT` is written then. The worker is
+    ended all the same. Reasoned from the code; no arm.
+  - RN17 waits five to seven seconds of real time and expects the child and the grandchild to have written by then.
+    On a slow machine it can turn red. It cannot turn green for that reason.
+  - The selftest now takes about 45 seconds here. When it is wired into the checks (C20c, owed) the quick check
+    grows by that.
+- **What the pass does not show**, as declared in 9.32: Linux; a Codex worker or any command file as the worker; a
+  worker that leaves the Job Object or its session on purpose; a worker command whose arguments hold signs the shell
+  reads; a mutant for each arm. And as before: a real build; another machine.
+- **Said plainly**: this piece was made by the session itself, the way A2 rules out for a product.
+- **Owed, as before**: `verify`, `export`, `count`, the mutant copies of V4, C20c, the kit's text, the playbook
+  sentence, V1-V6; the unreadable error text of 9.25.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
