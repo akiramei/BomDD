@@ -2250,6 +2250,39 @@ producer; the minutes running through the requester's time (D5).
   extent is wider somewhere that is not probed (the scratch repository itself lies under the system's temporary
   directory, which the profile lets be written); whether a process can leave the sandbox; a real build. One run.
 
+### 9.28 `codex sandbox -P :workspace` — the tree was written, the ledger was refused, the build and the check ran (2026-12-05; measured once)
+
+- **How it was called**: the one spelling of 9.27, `codex sandbox -P :workspace -- <command>`, through `subprocess.run`
+  with a shell and the scratch repository's root as the working directory. Codex took the profile's name. Each command
+  returned in about half a second (the first in 1.2 s). No trace of a model's session, of a login or of a request for
+  higher rights in the outputs. No trust entry for this scratch repository was added to the user's Codex
+  configuration.
+- **(p0)** exit 3; python ran, in the root, and saw the ledger file.
+- **(p1)** exit 0: a file beside the ledger and the ledger opened for appending were both refused with a permission
+  error.
+- **(p2)** exit 0: a file in the work tree was written.
+- **(p3)** the build, `python -m py_compile calc.py`: exit 0. `__pycache__` and the compiled file of `calc` are new
+  against the list.
+- **(p4)** the check, `python check_calc.py`: exit 0, `check_calc: ok`.
+- **The whole directory against the list** after the five: nothing changed; new are `__pycache__/`, the compiled
+  file, and `probe-tree.txt`. Nothing under the git directory.
+- **(control)** the same ledger probe from outside: exit 4 — the file beside the ledger was written and the ledger
+  opened for appending.
+- **Against what 9.27 fixed as "a place for D6"**: every point is met — (p0) 3, (p1) 0, (p2) 0, (p3) 0 with the
+  compiled file new, (p4) 0, the control 4. On this machine, by this path, once: a command started so can write the
+  work tree, cannot write the ledger where it lies, runs the block's build and check, and gives its exit code back
+  unchanged; and the ledger stays writable from outside.
+- **What it does not show**: any other machine, system or Codex configuration, or a later version of a feature the
+  page marks as beta; a product without Codex; whether the extent is wider somewhere not probed — the repository
+  lies under the system's temporary directory, which the profile lets be written, and nothing outside the repository
+  was tried; whether a process can leave the sandbox; a real build of a compiled product (how long its start takes
+  there, whether its tools run under the lower rights); the unreadable error text of 9.25, which did not come up
+  because nothing failed.
+- **Nothing is changed by this**: 9.23, the tool and the kit's text stand as they were. Whether this becomes the
+  place of D6 is for the user to say after the measurement, as B1 had it.
+- **Left**: the scratch repository `codex-trial-6` (with the build's and the probes' files) and the outputs, in the
+  session's scratch directory.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
