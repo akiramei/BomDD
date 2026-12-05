@@ -2966,13 +2966,20 @@ producer; the minutes running through the requester's time (D5).
 - **The measurement fixed in 9.38, after the pass**: with the tool moved out of the repository, the quick check —
   exit 1, one failure, `[C20c] FAIL 道具がない: method\tools\work-certificate.py(欠測は FAIL)`. As expected. The
   tool was moved back by the same script; its bytes and its blob id (`b57ef2f`) are those of HEAD.
-- **Looked at once after the runs**: no Python process of the scratch copies or of a stand-in worker was left.
+- **Looked at once after the runs**: no Python process whose command line names the scratch copies, the tool or
+  `worker.py` was left (the stand-in worker starts its children under that name).
+- **Added after the first writing — arms that read the clock are now in the gate.** RN17 and RN18 depend on
+  timing; until now that was a weakness of a selftest nobody ran. With C20c they are in the quick check, in the
+  full run that writes the witness before a push, and in CI on two systems: **a false red there would stop a
+  push.** What can be said: no false red was seen today — the control twice, the quick check three times after
+  the wiring, WSL once. On CI's machines: not once. Not corrected.
 - **What C20c costs**, here: the quick check 46.8 → 105.0 seconds (C20 32.9 → 92.2).
 - **Where the acceptance stands** (nothing is claimed as accepted):
   - V4's amended sentence of 9.38 — measured once, on Windows; on Linux eight of the nine would run (M6 is of the
     Windows branch) and none was run there.
   - V5's "C20c … is FAIL with the tool moved away" — seen in the quick check. **"Shows in the full
-    self-conformance" is not shown**: the full run was not made.
+    self-conformance" is not shown**: the full run was not made. C20c was seen FAIL only for the missing tool;
+    with a selftest that is red it was not run through the checker (the loop is the one C20a and C20b use).
   - V4's "one arm each" stays unmet as 9.37 lists.
 - **What the pass does not show**, as declared in 9.38: an arm no copy names (52 of 90); `export` and `count` (no
   copy); a copy that does not end the worker at the minutes; two faults at once; a fault in the selftest's own
