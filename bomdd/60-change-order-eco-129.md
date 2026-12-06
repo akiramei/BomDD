@@ -3914,6 +3914,35 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 - **What the pass will not show**: that the item is read when a product has run three ECOs under R9 — `worklist.py`
   lists it and stops nothing; that any product runs under R9; that the candidate has an effect.
 
+### 9.55 Piece 12 — V6's tracked item registered: asked once, passed; what the pass shows and what it does not (2026-12-06)
+
+- **Asked once, of three.** Request 1, a few minutes after the commit of 9.54 (`ebd9f3a`): the build exit 0;
+  `v6_item.py` exit 0 — T1-T5 hold: `method/improvements.md` is the file of `aa8d47d` and 1030 bytes after it, no
+  CR; the addition is one item, four lines; it names R9, 3 件, `work-certificate.py count`, 製品は決めていない and
+  no product; fifteen quoted names read, all found (the tool is blob `948ff24`); `worklist.py` shows the item's
+  row `open`, native open 86 (85 before), the other counts as before, `validation_warnings: 0`. `--quick` exit 0.
+  **Nothing was changed after the pass**; the check file was not changed after 9.54.
+- **Made by**: the session itself (EQ-006). The item was written to a file and appended by a script that reads the
+  whole of `improvements.md`, checks its last line and writes the whole back.
+- **What reads differently now**: `method/improvements.md` (`0deced0`), four lines added at its end and
+  none taken out — `EXP-20261204-07`, `open`.
+- **What the pass shows**: the item V6 names is registered in the form `worklist.py` reads, and the names it
+  quotes are those the tool's `count` prints.
+- **What it does not show**: that the item is read when a product has run three ECOs under R9 — `worklist.py`
+  lists it and stops nothing; that any product runs under R9 (none does); that the candidate in playbook §8.5 has
+  an effect. T4 is coarse for short names (9.54).
+- **Seen while writing, not changed — returned to the user**: EXP-20261204-06, the item just above, still says
+  "Machine face: なし(ECO-129 が適用されるまで、数える道具が無い)" beside an item whose Machine face is that
+  tool; the playbook's new item has no line "効果測定=" pointing here; the playbook's line 測る is as coarse as
+  before.
+- **V6**: its second half is met by this piece — the tracked item is registered (the rewording of
+  EXP-20261204-06 was done in `a76a8da`; 9.54). **V6 is not closed**: the fresh-context review of V6 and the
+  calibrate receipt are not done; the full self-conformance and CI of this commit are not run (not pushed).
+- **Open, each on the user's word**: V1-V5 and the rest of V6; what 9.51 and 9.53 list as still as it was, less
+  this item and the push of `aa8d47d`; the full run and the push of this piece.
+
+**Not pushed.** `main` in the main work tree holds two commits beyond `origin/main` (`aa8d47d`) with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

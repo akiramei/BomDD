@@ -10870,3 +10870,7 @@ ViewTube に何も書いていない。上の表は開始時の判定のまま�
   - Machine face: なし(ECO-129 が適用されるまで、数える道具が無い)。
   source: BomDD ECO-129
   evidence: BomDD `bomdd/60-change-order-eco-129.md` の Revision 1(A3)と Revision 7(7.7)
+- [open] EXP-20261204-07 — **製品が R9 の下で回した最初の 3 件の ECO で、作業者の仕事が証明書か上限で依頼者へ戻ったかを `work-certificate.py count` の出力で読む。読む時点は、製品が R9 の下で ECO を 3 件回したとき。製品は決めていない**(見るもの= 1 行目の指示・証明書・`LIMIT` の数、指示ごとの `run` の行と依頼の行の `by`・`asked`、「証明書か LIMIT の後の依頼」「指定から最初の依頼まで」「依頼の間の最長」「結果」の行、`CHANGED BETWEEN CERTIFICATE AND DESIGNATION` の行、`count --commit` の `NOT ASKED` の行。`count` が出すのは時刻と秒の間隔までで、作業の時間が減ったかは出ない。台帳に書かれない作業は数に入らない)
+  - Machine face: 測る= `work-certificate.py count`(自己テストは C20c)。止める= なし。
+  source: BomDD ECO-129
+  evidence: BomDD `bomdd/60-change-order-eco-129.md` の Revision 9(V6)と 9.54・9.55
