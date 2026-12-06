@@ -4235,6 +4235,163 @@ run to confirm a finding. Which findings are corrected is the user's to name.
 
 **Not pushed.** `main` in the main work tree holds two commits beyond `origin/main` (`4795a03`) with this one.
 
+### 9.59 Piece 14 — the four findings the user named (G1, G3, G6, and G2 on Linux) corrected in the tool: each reproduced first; the corrections, the arms, the copies and the completion condition, recorded before the tool is changed (2026-12-07)
+
+- **The user's word**: 「A を直す」, the first button under the return of piece 13. That return wrote A out as "where
+  the work is not taken away (G1, G3, G6, and G2 on Linux only) — the tool's code is corrected; a change of an
+  instrument, so arms of the selftest and a calibration come with it", beside B-F and "not now".
+- **Where it starts**: `main` at `90ef5ae` in the main work tree, two commits beyond `origin/main` (`4795a03`), not
+  pushed. The tool's blob is `948ff24`. The untracked `bomdd/reports/count-survey-20261110/` is not touched: every
+  `git add` names its files.
+- **Reproduced before anything is changed.** The review ran nothing (9.57): every consequence in its table was an
+  inference. `a_fix.py` (this piece's check file) drives each of the four on the tool itself — new repositories
+  under the temporary folder, the place `here`, stand-in scripts for the build, the check and the worker, nothing of
+  Codex — and on Windows runs the same part once more in WSL2 (distribution Ubuntu, Python 3.12.3, git 2.43.0; the
+  tool read from `/mnt`, the repositories under `/tmp`; WSL's git is not run inside BomDD). On blob `948ff24`
+  (given with `--tool`, a copy outside the repository; the same blob as the tree's), 2026-12-06 14:56-15:02Z:
+  | finding | Windows 11 (Python 3.13.1) | WSL2 Ubuntu |
+  |---|---|---|
+  | G1 — a check that does not come back, started 6 s before the minutes | `NOT YET` after 31 s | `NOT YET` after 32 s |
+  | G1 — a build, the same | `NOT YET` after 30 s | `NOT YET` after 30 s |
+  | G1 — a designation whose check does not come back | designated after 97 s (the stand-in's own end) | after 95 s |
+  | G1 — a designation at a place whose probe does not come back | refused only after 97 s | after 95 s |
+  | G3 — a second `request` while the first waits in its check | both `CERTIFIED`: two certificates for one instruction | the same |
+  | G3 — a second `run` while the first waits for its worker | two workers started on one tree; two certificates | the same |
+  | G6 — `first` under ECO-2 on the deliverable ECO-1 certified | designated | designated |
+  | G6 — the same after ECO-1's `LIMIT`; and where only ECO-1's copy is in the work tree | designated; designated | the same |
+  | G6 — `choice` under ECO-2 while ECO-1's instruction on the deliverable is open | designated | designated |
+  | G2 — the tool killed while it waits for its worker | **not reproduced**: the worker's child had stopped 2 s later | **reproduced**: the child still writes (45 -> 65 bytes) |
+  - **So G1, G3 and G6 are there on both systems, and G2 on Linux only, as the review read them.** For G2 on
+    Windows the review wrote "cannot tell without a run"; it is now seen once: the tree dies with the tool.
+  - The times of 30-32 s are the stand-ins' own ends (a child that writes for 30 s holds the pipe the tool reads):
+    nothing of the tool ended them. With a check that never ends, the tool would not have come back.
+  - **The script's first run** (14:51Z) gave the same answers for the four, and two of its own lines were wrong for
+    a reason of the fixture: the two "still possible" cases of G6 (a `choice` after the certificate; `first` on
+    another deliverable) were asked in a repository where the case before had already designated ECO-2/1, and read
+    NOT on the unchanged tool. Each case now has its own repository, and the kill of G2 waits for five bytes of the
+    child's writing instead of one. The table is the second run's.
+- **Start conditions, read again in the form of /preflight for a bug fix** (no heading: the receipt of Revision 9
+  stands for the ECO).
+  - *failing behaviour* — confirmed: the table above, by a run.
+  - *target specimen* — confirmed: blob `948ff24` at `90ef5ae`; the two systems above.
+  - *expected behaviour* — confirmed for G1 (the user's words that work is taken away at the limit; 9.3 and 9.32
+    have the minutes end the worker, and say nothing of the tool's own commands), for G3 (9.3-9.4: one certificate
+    closes an instruction; a refusal after it) and for G2 (9.32: the worker and its descendants are ended).
+    **For G6 the expected behaviour is not in the design**: P5 speaks of the next instruction of the same ECO. What
+    is expected is chosen below by the producer and told to the user; it is not a ruling.
+  - *acceptance target* — confirmed: the block below.
+  - **Start: PROCEED_WITH_LIMITS** — the default place (`codex sandbox`) is not measured under the changed path;
+    G6's rule is the producer's; the kit's text is not changed. No override.
+- **The corrections — fixed here.**
+  1. **G1 — every command the tool starts ends at a bound**, in the way the worker is ended (the whole tree; the
+     output to a file, not a pipe that a descendant can hold open).
+     - `request` (and the request `run` makes): the build and each check get what is left of the instruction's
+       minutes — counted, as now, from its first `run` or `request`; for a first request, from its own start. One
+       that is ended at the minutes: `LIMIT` (exit 3), the row has `ran: true` and `ended` naming what was ended;
+       the deliverables are not certified. With no time left, nothing is started.
+     - `designate`: the build and the checks it runs before the work get, together, the block's minutes from the
+       start of the designation. One that is ended: refused (`NOT_FINISHED_BEFORE_WORK`), nothing recorded — a
+       check that does not end inside the block's own minutes cannot certify inside them.
+     - the probe of the place: 60 s. Ended: `PLACE_UNAVAILABLE`, nothing recorded, as for a probe that does not run.
+  2. **G3 — one call at a time for an ECO.** `designate`, `request` and `run` hold `<ledger>.busy` under a lock of
+     the operating system from before the ledger is read until the call ends (for `run`: through the worker and
+     the request). A second call is refused (`BUSY`, exit 2, nothing recorded) and does not wait. The lock goes
+     with the process that held it. `verify`, `export` and `count` do not take it and still write nothing. A call
+     that made the ledger's folder and left no ledger leaves neither the file nor the folder (PL4 stands).
+  3. **G6 — another ECO's id.** `designate` reads the other ECOs' ledgers and, where an ECO has none, its copy in
+     the work tree — reading only, no ledger is started from a copy. For an instruction there that names a path
+     overlapping this block's deliverables:
+     - open (neither certificate nor `LIMIT`): refused for any reason (`OTHER_ECO_OPEN`);
+     - closed: `first` is refused (`FIRST_AFTER_OTHER_ECO`); `choice` or `golden` with a quotation is designated,
+       its row holds `named_before` and the lines for the user name the earlier instruction and how it ended.
+     - **The consequence, said here and in the line to the user**: every later ECO on a deliverable that an
+       earlier ECO's instruction named starts with `choice` or `golden` and a quotation of the user, not with
+       `first`. The kit's R9 (lines 133, 136, 146) speaks of the same ECO only and is not changed in this piece;
+       the gap comes back with the return. This is the reading of the finding at face value — P5's stop across
+       ids — and it is the producer's choice in the derived layer.
+     - **Not stopped by it**: the same work under a renamed path; a quotation nobody checks (as inside one ECO);
+       ledgers that exist on another machine and have no copy here.
+  4. **G2 — Linux.** A killed tool can do nothing, so what ends the worker lives outside it: a small watcher
+     process, started before the worker (and before each build and check), holds the reading end of a pipe from
+     the tool and is told the group's id; when the pipe closes without the word that the tool ended the group
+     itself, it ends the group. **A window stays**: between the start of the group and the telling. Windows: not
+     changed — the reproduction shows the tree dies with the tool.
+  - The header of the tool: only the sentences that these four make false, and the three new refusals. The lines
+    of G5 (41) and G16 (51, 103-104) are not touched; line 67's "written, not run" is replaced by what was run.
+- **The arms — fixed here** (eighteen: known-bad 13, known-good 5; the selftest goes from 90 to 108, 87 and 21).
+  The stand-ins of the new arms end by themselves (40 s at most; 90 s for the two that wait for a bound), so a
+  copy without a correction leaves nothing running for good.
+  - **TL1** bad: a check that does not come back, with a child, 6 s before the minutes — `LIMIT`, the child ended.
+    **TL2** bad: a build, the same. **TL3** good: a check that ends in time, 10 s before the minutes —
+    `CERTIFIED`. **TL4** bad: a designation whose check does not come back — refused at the block's one minute.
+    **TL5** bad: a designation at a place whose probe does not come back — refused at 60 s. TL4 and TL5 are
+    started first and read at the end, so the selftest waits for them only if it is shorter than they are.
+  - **BZ1** bad: a second `request` while the first waits in its check — `BUSY`, no row. **BZ2** bad: a
+    `designate` in that time — `BUSY`. **BZ3** bad: a second `run` while the first waits for its worker — `BUSY`,
+    one worker started. **BZ4** good: the first call ends with one certificate, and a request after it is answered.
+  - **OE1** bad: `first` on a deliverable another ECO certified. **OE2** good: `choice` with a quotation there —
+    designated, the row names the earlier instruction. **OE3** bad: any reason while the other ECO's instruction
+    is open. **OE4** good: `first` on a deliverable no other ECO names. **OE5** bad: only the other ECO's copy is
+    there — refused, and no ledger is made for it. **OE6** bad: another ECO's ledger that cannot be read — exit 2.
+    **OE7** bad: `first` after the other ECO's `LIMIT`.
+  - **KT1** bad: the tool is killed while it waits — the worker's child and grandchild stop writing. **KT2**
+    good: a request after it is answered.
+- **The copies — fixed here by what each breaks; the changed text comes with the code** (`a_mutants.py`, which
+  uses `mutants.py`'s runner and judgment: RED = the selftest exits 1 and its FAIL text names an arm listed).
+  A1 build, check and probe get no bound → TL1, TL2, TL4, TL5 · A2 a check ended at the minutes is read as a
+  failed check → TL1 · A3 the same for the build → TL2 · A4 `designate`: a run ended at the bound is read as a
+  failed run → TL4 · A5 the lock is not taken → BZ1, BZ2, BZ3 · A6 an open instruction of another ECO is not
+  refused → OE3 · A7 `first` after another ECO is not refused → OE1, OE5, OE7 · A8 (Windows) the job does not end
+  its processes when its handle closes → KT1 · A9 (Linux) there is no watcher → KT1 · A10 the other ECOs' copies
+  are not read → OE5.
+  - **Windows**: the nine copies of 9.38 (M1-M9) once more, on the new blob, and A1-A8, A10. **WSL**: A1-A7, A9,
+    A10 (the nine of 9.38 have not been run on Linux and are not in this piece). One after another, not at once.
+  - A copy that stays green: an arm of this piece does not see its correction taken out, or the change broke an
+    old arm — the arm or the change is corrected, and the check is asked again (counted).
+
+      ## 責任者と完了条件 — ECO-129/14
+      - 発行の理由: choice
+      - 理由の引用: 「A を直す」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/tools/work-certificate.py, bomdd/reports/eco-129-work-certificate/a_mutants.py
+      - ビルド: `python -m py_compile method/tools/work-certificate.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/a_fix.py .`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-129-work-certificate/a_fix.py
+      - 作業の上限: 報告 3 回, 240 分
+
+- **The completion check** (`a_fix.py <BomDD root>`; its header lists the lines). R: each line of the table above
+  reads the other way — `LIMIT` within 15 s and the child ended; the two bounded designations refused within 80 s;
+  `BUSY` for the second call, one certificate, one worker; the refusals of G6 with its two "still possible" cases;
+  the child stopped after the kill — here and in WSL. S: the selftest passes with 108 arms (87, 21), here and in
+  WSL, and the source holds the eighteen names. M: each of the nine lines `mutants.py` changes is still found
+  exactly once. A: what `a_mutants.py` printed on each system is of this tool's blob, the unchanged tool GREEN,
+  every copy fixed above RED at an arm of its own. Then `--quick` (C20c runs the selftest once more).
+  - **Its known-bad, on the tool as it is**: exit 1 — the lines of the table, S and A; M holds; the three
+    "still possible" lines and the two "a request after it is answered" lines hold, and G2 on Windows holds.
+  - **Coarse, said here**: it finds answers, seconds and counts in the cases it drives. It cannot tell a careful
+    correction from one that answers only these cases; the arms and the copies are the other half, and all three
+    are the producer's.
+- **Counting — by hand, said plainly.** Made by the session itself (EQ-006), under a block of the old self-applied
+  form; the tool is not used on its own change. The minutes run from the commit of this section. A request = one
+  run of `a_fix.py .` followed by `--quick`. The selftest alone, `a_fix.py --inner` and the copies are run while
+  working, as a build is, and are not requests; the copies' two outputs are in place before a request.
+- **What follows each result — fixed here**: a red that the tool or an arm of this piece turns → corrected, asked
+  again (counted). A red of `--quick` that only a change outside the tool would turn, a line of `a_fix.py` that
+  turns out to ask for something the corrections above do not say, or the third request without a pass → the work
+  stops there and comes back as it is, the tool's change left in the work tree. The check file is not changed
+  after this commit.
+- **After the pass**: the record (9.60) with a receipt of /calibrate (trigger ③ — instruments changed; by the
+  producer; nothing run again for it), the register's note, one commit by named files. Nothing else is added.
+- **Not in this piece**: G4, G5, G7-G27; the kit's text and the playbook; `mutants_check.py`, whose fixed line
+  "90 arms (74 and 16)" goes stale with this change and is not corrected; the register's status and its list of
+  allowed paths; a review; a push; any start of Codex, of `codex sandbox` or of `--place-check`.
+- **What the pass will not show**: that the default place still works — the build and the check are now started
+  inside a Job Object (Windows) or their own session (Linux), and whether `codex sandbox -P :workspace` runs there
+  and whether the bound reaches what it starts is not measured; `--place-check` is that measurement and waits for
+  the user's word. CI on either system. Linux beyond one WSL2 distribution. That the arms see a breakage other
+  than the ten copies.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
