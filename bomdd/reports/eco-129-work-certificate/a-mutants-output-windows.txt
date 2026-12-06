@@ -1,0 +1,22 @@
+tool blob 5fb40a75ea660ddf020e0230e9346a2a19ee3cb8
+GREEN control (the unchanged tool) - exit 0
+RED M1 request: the check's exit code is not read - exit 1, its arms red: B1 (of B1); other arms red: B4, B2, R4, R5, R6, RN11, RG2, RN12, RN9, RN10, RN17, TL1, TL2, TL3, OE7, KT2, EX5, CT1, CT8
+RED M2 request: the return of ALREADY CERTIFIED is taken out - exit 1, its arms red: R3, RN8 (of R3, RN8); other arms red: G4, BZ4
+RED M3 designate: FIRST_AGAIN is taken out - exit 1, its arms red: D10 (of D10); other arms red: G3
+RED M4 the place: the probe's answer is not read - exit 1, its arms red: PL1, PL2, PL4, RN7 (of PL1, PL2, PL4, RN7); other arms red: PL3, PL6, RG1, RN21, RN22, TL5
+RED M5 the place: COMMAND_ESCAPES_PLACE is taken out - exit 1, its arms red: PL7, PL9, RN19 (of PL7, PL9, RN19); other arms red: none
+RED M6 run (Windows): what the worker left is ended only when the minutes ran out - exit 1, its arms red: RN18 (of RN18); other arms red: none
+RED M7 run: the request line is taken wherever it stands in the last message - exit 1, its arms red: RN14, RN15, RN16 (of RN14, RN15, RN16); other arms red: none
+RED M8 verify: the NO LEDGER return is taken out - exit 1, its arms red: VF4, VF8 (of VF4, VF8); other arms red: none
+RED M9 request: the return of LIMIT for a closed instruction is taken out - exit 1, its arms red: R5, RN9 (of R5, RN9); other arms red: none
+RED A1 build, check and probe get no bound - exit 1, its arms red: TL1, TL2, TL4, TL5 (of TL1, TL2, TL4, TL5); other arms red: none
+RED A2 request: a check ended at the minutes is read as a failed check - exit 1, its arms red: TL1 (of TL1); other arms red: none
+RED A3 request: a build ended at the minutes is read as a failed build - exit 1, its arms red: TL2 (of TL2); other arms red: none
+RED A4 designate: a run ended at the bound is read as a failed run - exit 1, its arms red: TL4 (of TL4); other arms red: none
+RED A5 the lock of one call at a time is not taken - exit 1, its arms red: BZ1, BZ2, BZ3 (of BZ1, BZ2, BZ3); other arms red: BZ4
+RED A6 designate: an open instruction of another ECO is not refused - exit 1, its arms red: OE3 (of OE3); other arms red: OE4
+RED A7 designate: `first` after another ECO is not refused - exit 1, its arms red: OE1, OE5, OE7 (of OE1, OE5, OE7); other arms red: OE2
+RED A8 run (Windows): the job does not end its processes when its handle closes - exit 1, its arms red: KT1 (of KT1); other arms red: none
+SKIPPED A9 run (Linux): the watcher is not told the group - the changed line is in the other system's branch
+RED A10 designate: the other ECOs' copies in the work tree are not read - exit 1, its arms red: OE5 (of OE5); other arms red: none
+mutants: every copy turns the selftest red at an arm named for it; the unchanged tool passes

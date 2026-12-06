@@ -4392,6 +4392,137 @@ run to confirm a finding. Which findings are corrected is the user's to name.
   the user's word. CI on either system. Linux beyond one WSL2 distribution. That the arms see a breakage other
   than the ten copies.
 
+### 9.60 Piece 14 — G1, G3, G6 and G2 (Linux) corrected in the tool: asked once, passed; a fifth change found on the way; the copies on two systems; the receipt of /calibrate; what the pass shows and what it does not (2026-12-07)
+
+- **Asked once, of three.** Counted by hand from the commit of 9.59 (`577e3df`, 2026-12-06 15:06:05Z). The tool was
+  changed by about 15:20Z; the copies ran 15:22-16:03Z (below) and both outputs were read before anything was
+  asked. Request 1, at 16:03:31Z, on blob `5fb40a7`: the build exit 0; `a_fix.py .` exit 0 at 16:08:26Z — every
+  line of R (here and in WSL), S, M and A holds; `--quick` exit 0 at 16:11:14Z. **1 of 3 requests, about
+  65 of 240 minutes.** The tool was not changed after the pass; `a_fix.py` is the blob committed with 9.59
+  (`62b211b`).
+- **Made by**: the session itself (EQ-006). No reviewer, no subagent, nothing of Codex, no `codex sandbox`.
+- **What reads differently now**: `method/tools/work-certificate.py` (blob `948ff24` → `5fb40a7`; 1851 → 2302
+  lines, 486 added and 35 removed; the selftest 90 → 108 arms, known-bad 87 and known-good 21); `a_mutants.py` and
+  the two outputs of the copies, new in the reports folder; this order (9.60) and the register's note. Nothing else
+  under `method/` or `.claude/`; no kit text; no status.
+- **The four corrections, as 9.59 fixed them — where each is in the code.**
+  1. G1: `_run` takes seconds and starts its command the way a worker is started (`_start_and_wait`: a Job Object
+     on Windows, its own session on Linux; the output to a file). `_do_request` gives the build and each check what
+     is left of the minutes and answers `LIMIT` (exit 3; the row has `ran: true` and `ended`) for one that is
+     ended; `_do_designate` gives them the block's minutes together (`NOT_FINISHED_BEFORE_WORK`); `_try_place`
+     gives the probe 60 s (`PLACE_UNAVAILABLE`).
+  2. G3: `_busy` — `designate`, `request` and `run` hold `<ledger>.busy` (`msvcrt.locking` / `flock`, not
+     waiting): `BUSY`, exit 2, nothing recorded; the request that `run` makes enters again.
+  3. G6: `_named_elsewhere` and two refusals in `_do_designate` (`OTHER_ECO_OPEN`, `FIRST_AFTER_OTHER_ECO`); the
+     row's `named_before` and one line more in what is printed for the user.
+  4. G2 (Linux): `_WATCH`, a process outside the tool that is told the group's id and the word `done`.
+  - The header: a paragraph on the bound and the lock, and the limits reworded (the Linux branch is run by the
+    selftest and by `a_fix.py` only; the watcher's window; the default place not measured; what the rule for
+    another ECO's id does not stop).
+- **A fifth change, not among 9.59's four — said plainly.** `_group_end` (Linux) now reads the end of the group's
+  leader while it waits. Found while working, by `a_fix.py --inner` in WSL: the two `LIMIT` lines came after 16 s
+  and 15 s where the check asks for 15 s at most. The cause: a killed leader stays in its group until its parent
+  reads its end, so `_group_end` went on signalling a group that held nothing else and waited out its 10 s. After
+  the change: 5 s and 6 s there, and 6 s and 10 s in the request's run (the 10 s was not looked into). **The same function ends a worker's group** (`run` on Linux), so that path changed
+  too: by reading, a worker ended at the minutes came back 10 s later than it could on the old blob — not run
+  there. On Windows none of it runs.
+- **The copies** (`a_mutants.py`, blob `e58c3c6`, not changed after its runs; `mutants.py`'s runner and judgment;
+  one copy after another; the printed lines are the two files in the reports folder, the raw outputs are not in
+  the repository). Both runs are on blob `5fb40a7`, and in both the unchanged tool is GREEN.
+  - **Windows** (15:22:48-16:03Z, eighteen copies): the nine of 9.38 are RED at their own arms once more — M1
+    B1 · M2 R3, RN8 · M3 D10 · M4 PL1, PL2, PL4, RN7 · M5 PL7, PL9, RN19 · M6 RN18 · M7 RN14, RN15, RN16 · M8 VF4,
+    VF8 · M9 R5, RN9 (19 of 19); and A1 TL1, TL2, TL4, TL5 · A2 TL1 · A3 TL2 · A4 TL4 · A5 BZ1, BZ2, BZ3 · A6 OE3 · A7 OE1, OE5, OE7 · A8 KT1 · A10 OE5. A9 is skipped (its line is in the Linux branch).
+  - **WSL** (15:22:53-15:35:50Z, nine copies): A1 TL1, TL2, TL4, TL5 · A2 TL1 · A3 TL2 · A4 TL4 · A5 BZ1, BZ2,
+    BZ3 · A6 OE3 · A7 OE1, OE5, OE7 · A9 KT1 · A10 OE5. A8 is skipped (its line is in the Windows branch).
+  - **Of this piece's thirteen known-bad arms, twelve have been seen red under a copy that names them. OE6
+    (another ECO's ledger that cannot be read) has not: no copy takes that line out.** Of the five known-good
+    arms, BZ4, OE2 and OE4 turned red beside a copy that does not name them (A5, A7, A6); why was not read.
+  - Under the old copies some arms of this piece turn red too (under M1: TL1, TL2, TL3, OE7, KT2; under M2: BZ4;
+    under M4: TL5) — they pass through the line those copies change.
+
+#### 較正 receipt (/calibrate self-application - trigger ③: an instrument changed; receipt_author_role = producer; the tool, its selftest and this piece's two scripts; nothing was run again for it)
+
+- **The claims**: (1)-(4) the four corrections of 9.59, each read as "the tool now does this"; (5) the selftest
+  turns red when a correction is taken out again; (6) the answers the tool gave before are the answers it gives now.
+- **査定した主張と判定** (measurement × evidence). Specimens: the tool, blob `5fb40a7` — both outputs of the copies
+  name it in their first line and `a_fix.py` compares that line with the tree; `a_fix.py` `62b211b`;
+  `a_mutants.py` `e58c3c6`; `mutants.py` `5b50b6a`; Windows 11 with Python 3.13.1; WSL2 Ubuntu with Python 3.12.3.
+  - (1) a build, a check or a probe that does not come back is ended at its bound, with what it started:
+    **observed / conditionally eligible** — R on both systems, and on the old blob the other way (9.59); TL1,
+    TL2, TL4, TL5 red under A1-A4; TL3. Not measured: the default place (`codex sandbox -P :workspace` inside the
+    Job Object or the session, and whether the bound reaches what the sandbox starts); a command that leaves its
+    job or its session on purpose; a clock set back (G17, as before).
+  - (2) one call at a time for an ECO: **observed / conditionally eligible** — R (a second `request` and a second
+    `run`: `BUSY`, one certificate, one worker); BZ1-BZ3 red under A5 on both systems; BZ4. Not measured: two
+    calls in the same instant (each case starts the second after the first is seen waiting); a ledger on a
+    network drive; that the folder and the file are gone after a call that left no ledger, with a second call
+    beside it.
+  - (3) another ECO's id: **observed / conditionally eligible** — R (four refusals; two cases that stay
+    possible); OE1, OE3, OE5, OE7 red under A6, A7, A10; OE2, OE4. **OE6: seen green only — nothing shows that
+    it can fall.** Not stopped by the rule, as 9.59 says: a renamed path, a quotation nobody checks, a ledger
+    that has no copy here.
+  - (4) Linux — the tool killed while it waits: **observed / conditionally eligible** — R in WSL (the child
+    stopped 2 s after the kill; on the old blob it wrote on); KT1 red under A9; KT2. One distribution of WSL2;
+    the kill is the fixture's kill of the tool's process; the window between the group's start and the telling
+    is not measured, nor is a kill of the watcher. Windows: not changed for it; KT1 red under A8 (the job's flag)
+    — the first copy for that line.
+  - (5) the selftest turns red when a correction is taken out: **observed / conditionally eligible** — ten
+    copies, each red at every arm named for it on the systems where its line runs. **The label is weaker than
+    in 9.38**: what each copy breaks was fixed in 9.59 before the code, but the changed text was written by the
+    producer after the code, with the arms in view.
+  - (6) the earlier answers stand: **observed / conditionally eligible** — the ninety earlier arms pass inside
+    the 108 on both systems; M1-M9 red at their own arms on the new blob, on Windows (the nine have never been
+    run on Linux); `--quick` exit 0. Not measured: the full run with C11; CI.
+  - on a product, with a real worker, at the default place: **unknown (NOT_RUN), no eligibility**.
+- **検出した計器欠陥と帰属** (instrument defects found, and attribution): `a_fix.py` — two lines of its first run
+  were wrong for a reason of its fixture, corrected before the commit of 9.59 and recorded there. The tool's
+  Linux branch — `_group_end` waited out its 10 s on a leader nobody had read (the fifth change above), found by
+  the check's 15 s line. `mutants_check.py` — its fixed line of "90 arms (74 and 16)" is stale now and is not
+  corrected (9.59). `v3_kit.py`, `v5_playbook.py`, `v6_item.py` — each holds the tool's blob as `948ff24` and, by
+  reading, its line on the tool is false now; not run, not corrected. All are the producer's.
+- **宣言した検出力の限界** (declared limits of detection): nothing was run again for this receipt. The author, the
+  arms, the copies and the completion check are one producer's: no review of this change, no defect planted by
+  another hand. Part A of `a_fix.py` reads the two output files and runs no copy. On Windows, R on the final blob
+  ran once, in the request (the run before it was two edits earlier — `_group_end` in the Linux branch and one
+  message). The default place, a product, a real worker, CI, a second Linux: not measured. The selftest takes
+  about a minute longer than it did (alone on Windows about 66 s → 122 s; 101 s in WSL), and so does every
+  `--quick`.
+- **Battery, row by row:**
+  - **Q1 asked.** The tool's header was reworded where the four made it false; the lines of G5 and G16 still say more than the code and were left (9.59). `a_fix.py` says "everything holds" for the cases it drives, and 9.59 calls it coarse. `OTHER_ECO_OPEN` names the first open instruction only. The closing line of `a_mutants.py` says "every copy" on a system where one is skipped (G19's wording, inherited from `mutants.py`).
+  - **Q2 asked.** Known-bad and known-good in pairs: thirteen and five new arms; the completion check exit 1 on the old blob and exit 0 on the new; ten copies beside their GREEN control. The labels: what the old blob does was fixed by a run before the change and does not come from the arms; the copies' labels are the producer's (weaker, above).
+  - **Q3 asked.** Each correction falls separately at a copy of its own: the three bounded places at A2, A3, A4 and the bound itself at A1; the lock at A5; the two refusals at A6 and A7, the reading of copies at A10; the kill at A8 and A9. OE6 and the removal of an empty folder after a refused call have no copy. Why BZ4, OE2 and OE4 turn red beside a copy was not read.
+  - **Q4 asked.** The inputs are scratch repositories and stand-in scripts whose waiting is set by flag files; they are what the arms read (a correction taken out turns them red). No block of a product; one check command for a block; no real worker.
+  - **Q5 asked.** Counted as unknown, not as a pass: the default place; CI; M1-M9 on Linux; A8 in WSL and A9 on Windows (printed as SKIPPED and read so); `v3_kit.py`, `v5_playbook.py`, `v6_item.py` on the tree as it is (not run).
+  - **Q6 asked.** The copies' two outputs were in place and read before the request; the exit of `a_fix.py` was read alone before `--quick` was started, and that of `--quick` before this record was written; the `--quick` after the record is a check before the commit, not a request.
+  - **Q7 asked.** C20c runs the 108 arms on every self-conformance and a missing tool is a FAIL there; a selftest that hangs is still silence (G12) — the new arms wait on stand-ins that end by themselves, 90 s at most.
+  - **Q8 asked.** `BUSY`: the way out is to call again when the other call has ended — it ends at its own bound and the lock goes with its process; the refusals are not counted (no row). `FIRST_AFTER_OTHER_ECO`: `choice` or `golden` with a quotation, kept in the row (`named_before`). `OTHER_ECO_OPEN`: the way out is to close that instruction under its own ECO (a request there ends in a certificate or, at its limits, in `LIMIT`); **where that ECO's order or block is gone there is none** — no switch. Returned, not corrected.
+  - **Q9 asked.** The blob ids above; each output carries the tool's blob in its first line and `a_fix.py` compares it with the tree; the runs in WSL read the tool from the same work tree through `/mnt`.
+  - **Q10 asked.** The limits above, those of the tool's header, and 9.59's "what the pass will not show".
+  - **Q11 asked.** Classes kept apart: Windows and Linux (each line of R, each copy); a build, a check, a probe, a designation's run; a second `request`, `designate`, `run`; another ECO's instruction certified, at `LIMIT`, open, known by its copy only, unreadable; the tool killed and the tool ending by itself. Not kept apart: the default place from `here` — only `here` was run.
+
+- **What the pass shows**: on these two systems, at the place `here`, with stand-ins — a build, a check or a probe
+  that does not come back no longer holds the tool past its bound; two calls for one ECO no longer both write;
+  another ECO's id no longer starts the same deliverable over with `first`; on Linux a killed tool no longer
+  leaves its worker's child writing. And the selftest sees each of these taken out again.
+- **What it does not show**: what 9.59 lists stands as written — the default place under the changed path
+  (`--place-check` is that measurement and waits for the user's word), CI, Linux beyond one WSL2 distribution,
+  breakages other than the ten copies. And: that work a user asked for is taken away — no real worker was started.
+- **Seen while working, not changed — returned to the user**:
+  - the rule for another ECO's id is the producer's choice, and it means that every later ECO on a deliverable an
+    earlier ECO named starts with `choice` or `golden` and a quotation; the kit's R9 (lines 133, 136, 146) says
+    nothing of it;
+  - `OTHER_ECO_OPEN` has no way out where the other ECO's order or block is gone;
+  - a Job Object that cannot be made, or a watcher that cannot start, reads as a command that cannot start (exit
+    127) and, in a request, uses a request up (by reading; the kind of G9);
+  - the watcher's window on Linux; OE6 without a copy; the selftest a minute longer;
+  - `mutants_check.py`'s stale line; the three scripts that hold the old blob.
+- **V6**: as 9.57 gives it, clause by clause; this piece closes none of its clauses. Its two clauses on a push are
+  open for `5eba367`, `90ef5ae`, `577e3df` and this commit.
+- **Open, each on the user's word**: the other findings (G4, G5, G7-G27); the kit's text for the rule on another
+  ECO's id; `--place-check`; a review of this change; V1-V5; the full run and the push.
+
+**Not pushed.** `main` in the main work tree holds four commits beyond `origin/main` (`4795a03`) with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).

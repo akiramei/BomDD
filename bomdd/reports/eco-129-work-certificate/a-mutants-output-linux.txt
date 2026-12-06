@@ -1,0 +1,13 @@
+tool blob 5fb40a75ea660ddf020e0230e9346a2a19ee3cb8
+GREEN control (the unchanged tool) - exit 0
+RED A1 build, check and probe get no bound - exit 1, its arms red: TL1, TL2, TL4, TL5 (of TL1, TL2, TL4, TL5); other arms red: none
+RED A2 request: a check ended at the minutes is read as a failed check - exit 1, its arms red: TL1 (of TL1); other arms red: none
+RED A3 request: a build ended at the minutes is read as a failed build - exit 1, its arms red: TL2 (of TL2); other arms red: none
+RED A4 designate: a run ended at the bound is read as a failed run - exit 1, its arms red: TL4 (of TL4); other arms red: none
+RED A5 the lock of one call at a time is not taken - exit 1, its arms red: BZ1, BZ2, BZ3 (of BZ1, BZ2, BZ3); other arms red: BZ4
+RED A6 designate: an open instruction of another ECO is not refused - exit 1, its arms red: OE3 (of OE3); other arms red: OE4
+RED A7 designate: `first` after another ECO is not refused - exit 1, its arms red: OE1, OE5, OE7 (of OE1, OE5, OE7); other arms red: OE2
+SKIPPED A8 run (Windows): the job does not end its processes when its handle closes - the changed line is in the other system's branch
+RED A9 run (Linux): the watcher is not told the group - exit 1, its arms red: KT1 (of KT1); other arms red: none
+RED A10 designate: the other ECOs' copies in the work tree are not read - exit 1, its arms red: OE5 (of OE5); other arms red: none
+mutants: every copy turns the selftest red at an arm named for it; the unchanged tool passes

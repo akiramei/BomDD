@@ -46,6 +46,14 @@ run(指示書 9.23・9.32): 作業者は自分でビルドまで行い、最終�
     - NOT YET なら exit 1 で返る。作業者を起動し直さない。次の run は、同じ回数と分数の下の次の依頼になる。
     - 起動できずにすぐ終わった作業者は、依頼の行なしで終わった作業者と区別できず、依頼を 1 回使う(行に worker_exit が残る)。
 
+上限と排他(指示書 9.59):
+    - この道具が起動するものは、どれも上限で、子孫ごと終わらせる。request のビルドと完了の確認は、その指示の分数の残りまで
+      (過ぎたら LIMIT・行の ended に、終わらせたもの)。designate が作業の前に走らせるビルドと確認は、合わせてブロックの分数まで
+      (過ぎたら NOT_FINISHED_BEFORE_WORK)。場所の試しは 60 秒まで(過ぎたら PLACE_UNAVAILABLE)。
+    - designate・request・run は、ECO ごとに 1 度に 1 つ。ほかの呼び出しが進んでいれば BUSY(exit 2・何も記録しない)で、待たない。
+    - designate は、ほかの ECO の台帳(台帳が無ければ作業ツリーの写し)も読む。成果物を名指す指示がそこにあって、開いていれば
+      OTHER_ECO_OPEN。閉じていれば、first は FIRST_AFTER_OTHER_ECO — choice か golden と引用で指定する(行に named_before)。
+
 台帳: <git-common-dir>/bomdd-cert/<ECO-id>.jsonl(1 行 1 出来事・追記のみ・短い排他)。
 写し: bomdd/certs/<ECO-id>.jsonl が作業ツリーにあり台帳が無ければ、台帳を写しから始めて、そう記録する。
       両方あって写しが台帳の先頭でなければ、どのコマンドも exit 2。
@@ -64,7 +72,10 @@ eco-accept に書いてある(method/templates/product-profile/)。
 
 限界(指示書 9.5 と同じ): 直接のビルドは見えない。台帳は同じアカウントの作業者から守られていない。
 この道具を呼ぶ hook も validator も無く、使わないセッションは止まらない。場所 here は止めない(行に残るだけ)。
-run の終わらせ方は、Windows は Job Object、Linux はプロセスグループ(Linux の分岐は書いただけで、走らせていない)。
+終わらせ方は、Windows は Job Object、Linux はプロセスグループ(Linux の分岐が走ったのは、自己テストと指示書 9.59 の確認だけ)。
+待っている道具そのものが殺されると、Windows は Job Object が閉じて木が終わり、Linux は道具の外の見張りが終わらせる
+(グループを起動してから見張りに伝えるまでの間は、見張れない)。既定の場所(codex sandbox)の中まで上限が届くかは、測っていない。
+ほかの ECO の id の決まりは、名前を変えた path・誰も確かめない引用・この機械に写しの無い台帳を止めない。
 自分から Job Object やセッションを抜ける作業者は見ていない。作業者のコマンドの引数にシェルが読む字があれば、シェルが読む。場所の試しが見るのは台帳への書き込みだけで、
 ほかの場所へ書けるか・サンドボックスを抜けられるかは見ない。落ちたコマンドの出力は UTF-8 として読むので、
 機械のコードページの文は読めない字になる(指示書 9.25・未修正)。
@@ -83,6 +94,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -130,6 +142,7 @@ PLACES = {"here": "", "codex-workspace": "codex sandbox -P :workspace --"}
 # here 以外の場所では、ビルドと完了の確認にこの字があれば受けない(シェルが先に読み、その後ろが場所の外で走る)
 ESCAPES = ("&", "|", ";", "<", ">", "`", "$(", "\n", "\r")
 END_WAIT_SECONDS = 10   # 作業者が残したものが終わるのを待つ上限
+PROBE_SECONDS = 60      # 場所の試しを待つ上限(過ぎたら終わらせて、PLACE_UNAVAILABLE)
 PROBE_REFUSED = 37   # 場所の試しが「どちらの書き込みも権限エラーで拒まれた」と言う終了コード
 PROBE_WROTE = 38     # 書けた
 PROBE_MARK = "PLACE-PROBE: refused"
@@ -387,15 +400,100 @@ def _closed(recs: list, n: int):
     return "CERTIFIED" if "CERTIFIED" in answers else ("LIMIT" if "LIMIT" in answers else None)
 
 
-def _run(root: Path, cmd: str, prefix: str = ""):
-    """コマンドを作業ツリーの根で走らせる(prefix= 検査の場所の前置き)。(終了コード, 出力)。終了コードは、この道具が自分で読む。"""
-    full = f"{prefix} {cmd}" if prefix else cmd
+_HELD = {}   # この過程が持っている .busy(path → fd)。run は、中で request を呼ぶ
+
+
+@contextlib.contextmanager
+def _busy(common: Path, eco: str):
+    """その ECO の指定・依頼・run を、1 度に 1 つにする(指示書 9.59): <台帳>.busy を、呼び出しが終わるまで持つ。
+
+    ほかの呼び出しが持っていれば Refusal(BUSY)— 待たない・何も記録しない。持つのは OS の排他で、持っていた過程が
+    死ねば外れる。この呼び出しが台帳のフォルダを作り、台帳ができなかったときは、ファイルもフォルダも残さない。
+    """
+    ledger = _ledger_path(common, eco)
+    key = str(ledger) + ".busy"
+    if key in _HELD:
+        yield
+        return
+    made = not ledger.parent.exists()
     try:
-        p = subprocess.run(full, shell=True, cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           text=True, encoding="utf-8", errors="replace")
-        return p.returncode, p.stdout or ""
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(key, os.O_RDWR | os.O_CREAT | _O_LOCAL, 0o666)
     except OSError as e:
-        return 127, f"起動できない({e.__class__.__name__}): {full}"
+        raise Unmeasurable(f"LEDGER_UNWRITABLE: 台帳の横に書けない({e.__class__.__name__}): {ledger.parent}")
+    try:
+        if IS_WIN:
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        else:  # pragma: no cover
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if os.fstat(fd).st_ino != os.stat(key).st_ino:   # 持つ前に、持っていた呼び出しがファイルを消した
+                raise OSError(errno.EAGAIN, "busy file replaced")
+    except OSError:
+        os.close(fd)
+        raise Refusal(f"BUSY: {eco} の指定・依頼・run が、ほかの呼び出しで進んでいる。何も記録していない")
+    _HELD[key] = fd
+    try:
+        yield
+    finally:
+        del _HELD[key]
+        empty = made and not ledger.exists()
+        if empty and not IS_WIN:  # pragma: no cover
+            with contextlib.suppress(OSError):   # 持ったまま消す(消した後に持つ呼び出しは、上の st_ino で気づく)
+                os.unlink(key)
+        _unlock(fd)
+        if empty:
+            with contextlib.suppress(OSError):
+                if IS_WIN:
+                    os.unlink(key)   # ほかの呼び出しが開いていれば消せず、フォルダも残る
+                ledger.parent.rmdir()
+
+
+def _named_elsewhere(root: Path, common: Path, eco: str, deliverables: list) -> list:
+    """ほかの ECO の指示のうち、この成果物と重なる path を名指すもの(指示書 9.59)。[(指示の id, "CERTIFIED"・"LIMIT"・None)]。
+
+    読むのは、ほかの ECO の台帳と、台帳の無い ECO の作業ツリーの写し。読むだけで、写しから台帳を始めない。
+    """
+    files = {}
+    for folder in (root / "bomdd" / "certs", common / "bomdd-cert"):   # 台帳があれば、写しより台帳
+        if folder.is_dir():
+            files.update({p.stem: p for p in folder.glob("*.jsonl")})
+    out = []
+    for name in sorted(files):
+        if name == eco or not ECO_RE.match(name):
+            continue
+        try:
+            recs = _parse_ledger(files[name].read_bytes(), f"{name} の台帳")
+        except OSError as e:
+            raise Unmeasurable(f"LEDGER_UNREADABLE: {name} の台帳が読めない({e.__class__.__name__})")
+        for n, d in sorted(_designations(recs).items()):
+            if any(_overlap(a, str(b)) for a in deliverables for b in (d.get("deliverables") or [])):
+                out.append((str(d.get("id") or f"{name}/{n}"), _closed(recs, n)))
+    return out
+
+
+def _run(root: Path, cmd: str, prefix: str, seconds: float):
+    """コマンドを作業ツリーの根で走らせる(prefix= 検査の場所の前置き)。(終了コード, 出力, 時間で終わらせたか)。
+
+    seconds が過ぎたら、起動したものとその子孫を全部終わらせる(作業者と同じ終わらせ方・指示書 9.59)。残りが無ければ
+    起動しない。出力はファイルに取る(パイプだと、残った子孫が持つあいだ読み終わらない)。終了コードは、この道具が自分で読む。
+    """
+    full = f"{prefix} {cmd}" if prefix else cmd
+    if seconds <= 0:
+        return None, "", True
+    fd, tmp = tempfile.mkstemp(prefix="bomdd-cert-", suffix=".out")
+    os.close(fd)
+    try:
+        try:
+            code, timed = _start_and_wait(full, root, None, Path(tmp), seconds)
+        except OSError as e:
+            return 127, f"起動できない({e.__class__.__name__}): {full}", False
+        with open(tmp, "rb") as f:
+            output = f.read().decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
+        return code, output, timed
+    finally:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
 
 
 def _place_prefix(place: str) -> str:
@@ -431,7 +529,7 @@ def _try_place(root: Path, ledger: Path, place: str, cmds: list) -> str:
             script.write_text(_PROBE, encoding="utf-8", newline="\n")
         except OSError as e:
             raise Unmeasurable(f"LEDGER_UNWRITABLE: 場所の試しを置けない({e.__class__.__name__}): {ledger.parent}")
-        code, output = _run(root, f'{_py()} "{script}" "{new}" "{ledger}"', prefix)
+        code, output, timed = _run(root, f'{_py()} "{script}" "{new}" "{ledger}"', prefix, PROBE_SECONDS)
         wrote = new.exists()
     finally:
         for p in (script, new):
@@ -444,7 +542,8 @@ def _try_place(root: Path, ledger: Path, place: str, cmds: list) -> str:
         return prefix
     if code == PROBE_WROTE or wrote:
         raise Refusal(f"PLACE_NOT_APART: 検査の場所 {place!r} から台帳に書ける。何も起動していない")
-    raise Refusal(f"PLACE_UNAVAILABLE: 検査の場所 {place!r} で試しが走らなかったか、拒否と読めない(exit {code})。"
+    how = f"{PROBE_SECONDS} 秒で終わらなかったので終わらせた" if timed else f"exit {code}"
+    raise Refusal(f"PLACE_UNAVAILABLE: 検査の場所 {place!r} で試しが走らなかったか、拒否と読めない({how})。"
                   f"何も起動していない [{output.strip()[-200:]}]")
 
 
@@ -452,7 +551,7 @@ def _worker_lines(build: str, iid: str) -> list:
     return [ln.format(build=build, iid=iid) for ln in WORKER_LINES]
 
 
-def _print_designation(iid: str, b: dict, place: str) -> None:
+def _print_designation(iid: str, b: dict, place: str, named_before=()) -> None:
     print(f"DESIGNATED {iid}(責任者: {b['responsible']}・作業者: {b['worker']}・検査の場所: {place})")
     print("--- 作業者に渡す行 ---")
     for ln in _worker_lines(b["build"], iid):
@@ -460,6 +559,8 @@ def _print_designation(iid: str, b: dict, place: str) -> None:
     print("--- 依頼者から user へ伝えること(伺いではない)---")
     print(f"- 発行の理由: {b['reason']}" + (f"(「{b['quotation']}」)" if b["quotation"] else ""))
     print(f"- 成果物: {', '.join(b['deliverables'])}")
+    for other, result in named_before or ():
+        print(f"- この成果物を先に名指した、ほかの ECO の指示: {other}({result})")
     print(f"- ビルド: `{b['build']}`")
     for c in b["checks"]:
         print(f"- 完了条件(exit 0 で合格): `{c}`")
@@ -467,6 +568,13 @@ def _print_designation(iid: str, b: dict, place: str) -> None:
 
 
 def cmd_designate(order: str, iid: str, place: str = DEFAULT_PLACE) -> int:
+    eco, _ = _parse_iid(iid)
+    _place_prefix(place)
+    with _busy(_repo()[1], eco):
+        return _do_designate(order, iid, place)
+
+
+def _do_designate(order: str, iid: str, place: str) -> int:
     eco, n = _parse_iid(iid)
     _place_prefix(place)
     root, common = _repo()
@@ -485,7 +593,7 @@ def cmd_designate(order: str, iid: str, place: str = DEFAULT_PLACE) -> int:
     if mine:
         if mine[-1].get("block_sha256") != b["block_sha256"]:
             raise Refusal(f"BLOCK_CHANGED: {iid} は別のブロックで指定済み")
-        _print_designation(iid, b, str(mine[-1].get("place", "here")))
+        _print_designation(iid, b, str(mine[-1].get("place", "here")), mine[-1].get("named_before"))
         print("(指定済み — 何も記録していない)")
         return 0
     last = max([r.get("n") for r in recs if r.get("event") == "designation" and isinstance(r.get("n"), int)], default=0)
@@ -496,18 +604,35 @@ def cmd_designate(order: str, iid: str, place: str = DEFAULT_PLACE) -> int:
             raise Refusal(f"EARLIER_OPEN: {eco}/{k} に証明書も LIMIT も無い")
     if n > 1 and b["reason"] == "first":
         raise Refusal("FIRST_AGAIN: 2 つ目からの指示は choice か golden(user の言葉の引用つき)")
+    elsewhere = _named_elsewhere(root, common, eco, b["deliverables"])
+    still = [other for other, result in elsewhere if result is None]
+    if still:
+        raise Refusal(f"OTHER_ECO_OPEN: 成果物を名指す、ほかの ECO の指示 {still[0]} に、証明書も LIMIT も無い")
+    if elsewhere and b["reason"] == "first":
+        raise Refusal(f"FIRST_AFTER_OTHER_ECO: 成果物は {elsewhere[0][0]}({elsewhere[0][1]})がすでに名指している。"
+                      "first では指定できない(choice か golden と、user の言葉の引用で指定する)")
     missing = [c for c in b["check_files"] if not (root / c).is_file()]
     if missing:
         raise Refusal(f"MALFORMED: 完了の確認のファイルが無い: {', '.join(missing)}")
     prefix = _try_place(root, ledger, place, [b["build"], *b["checks"]])
-    code, _ = _run(root, b["build"], prefix)
-    if code == 0 and all(_run(root, c, prefix)[0] == 0 for c in b["checks"]):
+    end, passes = time.monotonic() + 60 * b["limit"]["minutes"], True
+    for what, c in [("ビルド", b["build"]), *(("完了の確認", c) for c in b["checks"])]:
+        code, _, timed = _run(root, c, prefix, end - time.monotonic())
+        if timed:
+            raise Refusal(f"NOT_FINISHED_BEFORE_WORK: 作業の前の{what}が、作業の上限の {b['limit']['minutes']} 分のうちに"
+                          f"終わらなかった(終わらせた)。指定していない: `{c}`")
+        if code != 0:
+            passes = False
+            break
+    if passes:
         raise Refusal("PASSES_BEFORE_WORK: 作業の前に、ビルドと完了の確認が通る(確認が依頼を捕まえていない)")
     rec = {"event": "designation", "id": iid, "eco": eco, "n": n, "order": order, "time": _now(), "place": place,
            "ids": _ids(root, b["deliverables"]), "check_file_ids": _ids(root, b["check_files"])}
     rec.update(b)
+    if elsewhere:
+        rec["named_before"] = [list(x) for x in elsewhere]
     _append(ledger, rec)
-    _print_designation(iid, b, place)
+    _print_designation(iid, b, place, elsewhere)
     return 0
 
 
@@ -527,6 +652,13 @@ def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "dir
                 ended_at_minutes: bool = False) -> int:
     """責任者の検査。by= direct(依頼者が直接)/ run。extra は run が行に足すもの。
     ended_at_minutes= run が分数の上限で作業者を終わらせた(木を見ずに LIMIT を書く)。"""
+    eco, _ = _parse_iid(iid)
+    _place_prefix(place)
+    with _busy(_repo()[1], eco):
+        return _do_request(order, iid, place, by, extra, ended_at_minutes)
+
+
+def _do_request(order: str, iid: str, place: str, by: str, extra: dict, ended_at_minutes: bool) -> int:
     eco, n = _parse_iid(iid)
     _place_prefix(place)
     root, common = _repo()
@@ -569,15 +701,29 @@ def cmd_request(order: str, iid: str, place: str = DEFAULT_PLACE, by: str = "dir
             return answer("LIMIT", 3, f"{number} 回目の依頼も証明されなかった({why})。作業を止めて依頼者に返す", output, ran=True, **more)
         return answer("NOT YET", 1, why, output, ran=True, **more)
 
+    # ビルドと完了の確認に渡す時間: その指示の分数の残り(最初の依頼なら、この依頼から数える)。指示書 9.59
+    end = (_first_time(recs, n) or _parse_time(rec["time"])) + timedelta(minutes=int(limit.get("minutes", 0)))
+
+    def left() -> float:
+        return (end - datetime.now(timezone.utc)).total_seconds()
+
+    def over(what: str, output: str, ids: dict) -> int:
+        return answer("LIMIT", 3, f"分数の上限({limit.get('minutes')} 分)で、{what}を終わらせた(残りが無ければ、起動していない)。"
+                      "成果物は証明されていない", output, ran=True, ids=ids, ended=what)
+
     if _ids(root, des.get("check_files") or []) != (des.get("check_file_ids") or {}):
         return not_yet("check altered — 完了の確認のファイルが指定のときと違う")
     prefix = _try_place(root, ledger, place, [des.get("build"), *(des.get("checks") or [])])
     before = _ids(root, des.get("deliverables") or [])
-    code, output = _run(root, des.get("build"), prefix)
+    code, output, timed = _run(root, des.get("build"), prefix, left())
+    if timed:
+        return over("ビルド", output, before)
     if code != 0:
         return not_yet(f"ビルドが落ちた(exit {code})", output, ids=before)
     for c in des.get("checks") or []:
-        code, output = _run(root, c, prefix)
+        code, output, timed = _run(root, c, prefix, left())
+        if timed:
+            return over(f"完了の確認 `{c}`", output, before)
         if code != 0:
             return not_yet(f"完了の確認が落ちた(exit {code}): `{c}`", output, ids=before)
     after = _ids(root, des.get("deliverables") or [])
@@ -691,24 +837,69 @@ def _job_end(h) -> None:
         _k32.CloseHandle(h)
 
 
-def _group_end(pgid: int) -> None:  # pragma: no cover
-    """プロセスグループに残る全プロセスを終わらせ、居なくなるのを待つ(上限つき)。"""
+def _group_end(pgid: int, proc=None) -> None:  # pragma: no cover
+    """プロセスグループに残る全プロセスを終わらせ、居なくなるのを待つ(上限つき)。
+
+    proc= グループのリーダー。終わったリーダーは、引き取るまでグループに在ることになるので、ここで引き取る
+    (引き取らないと、時間で終わらせたときに、上限いっぱいまで待つ — 指示書 9.60)。
+    """
     deadline = time.monotonic() + END_WAIT_SECONDS
     while time.monotonic() < deadline:
         try:
             os.killpg(pgid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
             return
+        if proc is not None:
+            proc.poll()
         time.sleep(0.05)
 
 
-def _start_and_wait(cmdline: str, root: Path, brief: Path, out_path: Path, seconds: float):
-    """作業者をシェル経由で起動し(ブリーフは標準入力)、自分で終わるか seconds が過ぎるまで待つ。
+# Linux で、待っている道具そのものが殺されたときに、起動したものを終わらせる見張り(指示書 9.59)。道具の外の過程で、
+# 道具からのパイプを読む。グループの番号を受け取り、「done」を受け取らないままパイプが閉じたら、そのグループを終わらせる。
+_WATCH = """import os, signal, sys, time
+group, done = None, False
+for line in sys.stdin.buffer:
+    word = line.strip()
+    if word == b"done":
+        done = True
+    elif word.isdigit():
+        group = int(word)
+if group and not done:
+    end = time.monotonic() + 10
+    while time.monotonic() < end:
+        try:
+            os.killpg(group, signal.SIGKILL)
+        except OSError:
+            break
+        time.sleep(0.05)
+"""
 
-    どちらの場合も、返る前に、作業者とその子孫を全部終わらせる。(作業者の終了コード, 分数で終わらせたか)。
+
+def _watch_start():  # pragma: no cover
+    """見張りを、自分のセッションで起動する(起動の失敗は OSError)。"""
+    return subprocess.Popen([sys.executable, "-c", _WATCH], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def _watch_tell(watch, word: bytes, last: bool = False) -> None:  # pragma: no cover
+    with contextlib.suppress(OSError, ValueError):
+        watch.stdin.write(word + b"\n")
+        watch.stdin.flush()
+    if last:
+        with contextlib.suppress(OSError, ValueError):
+            watch.stdin.close()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            watch.wait(timeout=END_WAIT_SECONDS)
+
+
+def _start_and_wait(cmdline: str, root: Path, brief, out_path: Path, seconds: float):
+    """シェル経由で起動し、自分で終わるか seconds が過ぎるまで待つ。作業者(ブリーフが標準入力)と、ビルド・完了の確認・
+    場所の試し(brief= None・標準入力はこの道具のもの)が通る。
+
+    どちらの場合も、返る前に、起動したものとその子孫を全部終わらせる。(終了コード, 時間で終わらせたか)。
     起動の失敗は OSError。
     """
-    with open(brief, "rb") as fin, open(out_path, "wb") as fout:
+    with (open(brief, "rb") if brief else contextlib.nullcontext()) as fin, open(out_path, "wb") as fout:
         kw = dict(shell=True, cwd=str(root), stdin=fin, stdout=fout, stderr=subprocess.STDOUT)
         if IS_WIN:
             job = _job_new()
@@ -730,14 +921,19 @@ def _start_and_wait(cmdline: str, root: Path, brief: Path, out_path: Path, secon
                 _job_end(job)
             proc.wait()
         else:  # pragma: no cover
-            proc = subprocess.Popen(cmdline, start_new_session=True, **kw)
+            watch = _watch_start()
             try:
-                code, timed = proc.wait(timeout=max(seconds, 0)), False
-            except subprocess.TimeoutExpired:
-                code, timed = None, True
+                proc = subprocess.Popen(cmdline, start_new_session=True, **kw)
+                _watch_tell(watch, str(proc.pid).encode())
+                try:
+                    code, timed = proc.wait(timeout=max(seconds, 0)), False
+                except subprocess.TimeoutExpired:
+                    code, timed = None, True
+                finally:
+                    _group_end(proc.pid, proc)
+                proc.wait()
             finally:
-                _group_end(proc.pid)
-            proc.wait()
+                _watch_tell(watch, b"done", last=True)
     return code, timed
 
 
@@ -757,6 +953,13 @@ def _read_last(path: Path, iid: str):
 
 
 def cmd_run(order: str, iid: str, brief: str, last_message: str, worker: list, place: str = DEFAULT_PLACE) -> int:
+    eco, _ = _parse_iid(iid)
+    _place_prefix(place)
+    with _busy(_repo()[1], eco):
+        return _do_run(order, iid, brief, last_message, worker, place)
+
+
+def _do_run(order: str, iid: str, brief: str, last_message: str, worker: list, place: str) -> int:
     eco, n = _parse_iid(iid)
     _place_prefix(place)
     if not worker:
@@ -1053,17 +1256,56 @@ if t != "done":
     sys.exit(1)
 """
 
+# 指示書 9.59 の腕の、戻らないビルドと確認(自分で終わる — 直しを抜いたコピーでも、走り続けるものを残さない)。
+# 引数: build | check。<名前>.flag が在れば、書き続ける子(40 秒まで)を残して、flag に書いた秒数(既定 30)は戻らない。
+# check は、gate.flag が在れば gate.in を作り、gate.go ができるまで待つ(20 秒まで)。
+_SLOW = """import os, subprocess, sys, time
+name = sys.argv[1]
+if name == "beat":
+    end = time.time() + 40
+    while time.time() < end:
+        with open(sys.argv[2], "a") as f:
+            f.write("x")
+        time.sleep(0.05)
+    sys.exit(0)
+if os.path.exists(name + ".flag"):
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), "beat", name + ".log"])
+    time.sleep(float(open(name + ".flag").read().strip() or 30))
+    sys.exit(9)
+if name == "build":
+    sys.exit(0)
+if os.path.exists("gate.flag"):
+    open("gate.in", "a").close()
+    for _ in range(400):
+        if os.path.exists("gate.go"):
+            break
+        time.sleep(0.05)
+t = open("out.txt", encoding="utf-8").read().strip()
+if t != "done":
+    print("CHECK-MARK: out.txt is not done")
+    sys.exit(1)
+"""
+
 # 自己テストの、代役の作業者(Codex の代わり)。引数: <mode> <最終応答のファイル> [<書き続けるファイル>]
 _WORKER = """import hashlib, os, subprocess, sys, time
 mode, last = sys.argv[1], sys.argv[2]
 me = [sys.executable, os.path.abspath(__file__)]
 REQ = "REQUEST ECO-1/1"
 
-def beat(path):
-    while True:
+def beat(path, seconds=None):
+    end = time.time() + (seconds or 0)
+    while seconds is None or time.time() < end:
         with open(path, "a") as f:
             f.write("x")
         time.sleep(0.05)
+
+if mode == "beat40":
+    beat(sys.argv[3], 40)
+    sys.exit(0)
+if mode == "child40":
+    subprocess.Popen(me + ["beat40", "-", "kt-grandchild.log"])
+    beat("kt-child.log", 40)
+    sys.exit(0)
 
 def out(text):
     with open("out.txt", "w", encoding="utf-8", newline="\\n") as f:
@@ -1112,18 +1354,29 @@ elif mode == "leave":
         time.sleep(0.05)
     out("done")
     say(REQ + "\\n")
+elif mode == "hang40":
+    subprocess.Popen(me + ["child40", "-"])
+    time.sleep(40)
+elif mode == "gate":
+    open("w.in", "a").close()
+    for _ in range(400):
+        if os.path.exists("w.go"):
+            break
+        time.sleep(0.05)
+    out("done")
+    say(REQ + "\\n")
 """
 
 
 def _block(iid, reason="first", quote="", worker="EQ-W", resp="tool", deliv="out.txt", check="check.py",
-           files="check.py", limit=(5, 60)):
+           files="check.py", limit=(5, 60), build="build.py"):
     return (f"## 責任者と完了条件 — {iid}\n"
             f"- 発行の理由: {reason}\n"
             f"- 理由の引用: {quote}\n"
             f"- 作業者: {worker}\n"
             f"- 責任者: {resp}\n"
             f"- 成果物: {deliv}\n"
-            f"- ビルド: `{_py()} build.py`\n"
+            f"- ビルド: `{_py()} {build}`\n"
             f"- 完了の確認: `{_py()} {check}`\n"
             f"- 完了の確認のファイル: {files}\n"
             f"- 作業の上限: 報告 {limit[0]} 回, {limit[1]} 分\n")
@@ -1134,14 +1387,53 @@ def _selftest() -> int:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     arms, bad = [0, 0], []   # [known-bad, known-good]
 
-    def run(d, *args, place="here"):
+    def argv(args, place):
         # 自己テストの指定・依頼・run は、場所 here で行う(普通のテスト用フォルダには、書き込みを拒むものが無い)。
         # `--` の後ろは作業者のコマンドなので、--place はその前に入れる
         a = list(args)
         if a and a[0] in ("designate", "request", "run"):   # verify・export・count は --place を取らない
             cut = a.index("--") if "--" in a else len(a)
             a[cut:cut] = ["--place", place]
-        return subprocess.run([sys.executable, tool, *a], cwd=str(d), env=env, **_RUN_KW)
+        return [sys.executable, tool, *a]
+
+    def run(d, *args, place="here"):
+        return subprocess.run(argv(args, place), cwd=str(d), env=env, **_RUN_KW)
+
+    def spawn(d, *args, place="here"):
+        """道具を起動して、待たない(指示書 9.59 の腕)。出力はファイルに取る。終わった時刻は ended に入る。"""
+        log = d.parent / f"spawn-{d.name}-{time.time_ns()}.txt"
+        f = open(log, "wb")
+        p = subprocess.Popen(argv(args, place), cwd=str(d), env=env, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT)
+        p.log, p.logfile, p.began, p.ended = log, f, time.monotonic(), None
+
+        def watch():
+            p.wait()
+            p.ended = time.monotonic()
+        threading.Thread(target=watch, daemon=True).start()
+        return p
+
+    def finish(p, seconds):
+        """spawn したものが終わるのを待つ(上限つき — 終わらなければ終わらせて、exit -1)。arm が読める形と、かかった秒数。"""
+        try:
+            code = p.wait(timeout=max(seconds, 0.1))
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+            code = -1
+        end = time.monotonic() + 2
+        while p.ended is None and time.monotonic() < end:
+            time.sleep(0.02)
+        p.logfile.close()
+        text = p.log.read_bytes().decode("utf-8", errors="replace")
+        return subprocess.CompletedProcess(p.args, code, text, ""), (p.ended or time.monotonic()) - p.began
+
+    def until(cond, seconds=20):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            if cond():
+                return True
+            time.sleep(0.05)
+        return False
 
     def git(d, *args):
         return subprocess.run(["git", "-C", str(d), *args], env=env, **_RUN_KW)
@@ -1171,6 +1463,7 @@ def _selftest() -> int:
         (d / "check2.py").write_text(_CHECK.format(want="done2"), encoding="utf-8", newline="\n")
         (d / "touch.py").write_text(_CHECK_TOUCH, encoding="utf-8", newline="\n")
         (d / "check_hb.py").write_text(_CHECK_HB, encoding="utf-8", newline="\n")
+        (d / "slow.py").write_text(_SLOW, encoding="utf-8", newline="\n")
         (d / "build.py").write_text(_BUILD, encoding="utf-8", newline="\n")
         (d / "out.txt").write_text("todo\n", encoding="utf-8", newline="\n")
         order(d, *(blocks or (_block("ECO-1/1"),)))
@@ -1203,6 +1496,14 @@ def _selftest() -> int:
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         t = Path(td)
+
+        # --- TL4・TL5(指示書 9.59): 上限まで待つ 2 つは、先に起動して、最後に読む ---
+        slow = _block("ECO-1/1", build="slow.py build", check="slow.py check", files="slow.py", limit=(5, 1))
+        (t / "sleep.py").write_text("import sys, time\ntime.sleep(90)\nsys.exit(1)\n", encoding="utf-8", newline="\n")
+        tl4, tl5 = repo(t, "tl4", slow), repo(t, "tl5", slow)
+        (tl4 / "check.flag").write_text("90", encoding="utf-8")
+        waiting = (spawn(tl4, "designate", "order.md", "ECO-1/1"),
+                   spawn(tl5, "designate", "order.md", "ECO-1/1", place=f'prefix:{_py()} "{t / "sleep.py"}"'))
 
         # --- G1・B4・B1・B2: 指定と、合格しない依頼 ---
         d = repo(t, "a")
@@ -1526,6 +1827,147 @@ def _selftest() -> int:
         not_started("RN21 known-bad: コマンドが走らない場所での run", d, wrun(d, "pass", place=dead), ("[refused]", "PLACE_UNAVAILABLE"))
         not_started("RN22 known-bad: 読めないブリーフ", d, wrun(d, "pass", brief=t / "no-such-brief.md"), ("[input]", "BRIEF_UNREADABLE"))
 
+        # --- 道具が起動するものの上限(指示書 9.59 の TL1〜TL3。TL4・TL5 は最後に読む)---
+        def ended_at_minutes(label, name, flag, what):
+            d = repo(t, name, slow)
+            run(d, "designate", "order.md", "ECO-1/1")
+            run(d, "request", "order.md", "ECO-1/1")   # NOT YET — ここから分数を数える
+            backdate(d, seconds=54)
+            out(d, "done")
+            (d / f"{flag}.flag").write_text("30", encoding="utf-8")
+            t0 = time.monotonic()
+            p = run(d, "request", "order.md", "ECO-1/1")
+            took, r, a = time.monotonic() - t0, recs(d), size(d / f"{flag}.log")
+            time.sleep(0.6)
+            arm(label, False, p, 3, ("LIMIT", "終わらせた"),
+                took < 20 and bool(r) and r[-1].get("ran") is True and what in str(r[-1].get("ended")) and a > 0
+                and size(d / f"{flag}.log") == a,
+                f"{took:.0f} 秒かかったか、行に ran・ended が無いか、子が書いていない・返った後も書いている: {a} → {size(d / f'{flag}.log')}")
+
+        ended_at_minutes("TL1 known-bad: 戻らない完了の確認(子つき)— 分数の上限で終わらせる", "tl1", "check", "完了の確認")
+        ended_at_minutes("TL2 known-bad: 戻らないビルド(子つき)— 分数の上限で終わらせる", "tl2", "build", "ビルド")
+        d = repo(t, "tl3", slow)
+        run(d, "designate", "order.md", "ECO-1/1")
+        run(d, "request", "order.md", "ECO-1/1")
+        backdate(d, seconds=50)
+        out(d, "done")
+        arm("TL3 known-good: 分数の残りのうちに終わる確認", True, run(d, "request", "order.md", "ECO-1/1"), 0, "CERTIFIED")
+
+        # --- 1 度に 1 つの呼び出し(指示書 9.59 の BZ1〜BZ4)---
+        d = repo(t, "bz1", _block("ECO-1/1", build="slow.py build", check="slow.py check", files="slow.py"))
+        run(d, "designate", "order.md", "ECO-1/1")
+        out(d, "done")
+        (d / "gate.flag").write_text("", encoding="utf-8")
+        first = spawn(d, "request", "order.md", "ECO-1/1")
+        inside = until(lambda: (d / "gate.in").exists())
+        n = len(recs(d))
+        p = run(d, "request", "order.md", "ECO-1/1")
+        arm("BZ1 known-bad: 依頼が確認を待つあいだの、同じ指示へのもう 1 つの依頼", False, p, 2, ("[refused]", "BUSY"),
+            inside and len(recs(d)) == n, "先の依頼が確認に入っていないか、台帳の行が増えた")
+        p = run(d, "designate", "order.md", "ECO-1/1")
+        arm("BZ2 known-bad: 依頼が確認を待つあいだの指定", False, p, 2, ("[refused]", "BUSY"), len(recs(d)) == n, "台帳の行が増えた")
+        (d / "gate.go").write_text("", encoding="utf-8")
+        p1, _ = finish(first, 60)
+        p = run(d, "request", "order.md", "ECO-1/1")
+        r = recs(d)
+        arm("BZ4 known-good: 先の呼び出しが終わった後の依頼", True, p, 3, "ALREADY CERTIFIED",
+            p1.returncode == 0 and sum(1 for x in r if x.get("answer") == "CERTIFIED") == 1,
+            f"先の依頼が exit {p1.returncode} か、証明書が 1 つでない")
+
+        d = ready("bz3")
+        serial[0] += 1
+        last = t / f"bz3-last-{serial[0]}.txt"
+        first = spawn(d, "run", "order.md", "ECO-1/1", "--brief", str(t / "bz3-brief.md"), "--last-message", str(last),
+                      "--", sys.executable, str(t / "worker.py"), "gate", str(last))
+        inside = until(lambda: (d / "w.in").exists())
+        n = len(recs(d))
+        p = wrun(d, "pass")
+        (d / "w.go").write_text("", encoding="utf-8")
+        p1, _ = finish(first, 60)
+        arm("BZ3 known-bad: run が作業者を待つあいだの、もう 1 つの run", False, p, 2, ("[refused]", "BUSY"),
+            inside and started(d) == 1 and p1.returncode == 0 and len(recs(d)) == n + 1,
+            f"作業者が {started(d)} 回起動したか、先の run が exit {p1.returncode} か、台帳の行が先の run の 1 行でない")
+
+        # --- ほかの ECO の id(指示書 9.59 の OE1〜OE7)---
+        def recs2(d):
+            p = ledger(d).with_name("ECO-2.jsonl")
+            return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()] if p.exists() else []
+
+        b1 = _block("ECO-1/1")
+        first2 = _block("ECO-2/1", check="check2.py", files="check2.py")
+        choice2 = _block("ECO-2/1", reason="choice", quote="「2 だけ直して」", check="check2.py", files="check2.py")
+
+        d = certified(t, "oe1")
+        order(d, b1, first2)
+        p = run(d, "designate", "order.md", "ECO-2/1")
+        arm("OE1 known-bad: ほかの ECO が証明した成果物への first", False, p, 2, ("[refused]", "FIRST_AFTER_OTHER_ECO", "ECO-1/1"),
+            not recs2(d), "ECO-2 の台帳に行ができた")
+        order(d, b1, choice2)
+        p = run(d, "designate", "order.md", "ECO-2/1")
+        r = recs2(d)
+        arm("OE2 known-good: ほかの ECO が証明した成果物への、choice と引用つきの指定", True, p, 0,
+            ("DESIGNATED ECO-2/1", "ほかの ECO の指示: ECO-1/1(CERTIFIED)"),
+            len(r) == 1 and r[0].get("named_before") == [["ECO-1/1", "CERTIFIED"]], "行が named_before を持たない")
+
+        d = repo(t, "oe3")
+        run(d, "designate", "order.md", "ECO-1/1")
+        order(d, b1, choice2)
+        p = run(d, "designate", "order.md", "ECO-2/1")
+        arm("OE3 known-bad: ほかの ECO の開いた指示が名指す成果物(choice と引用つき)", False, p, 2, ("[refused]", "OTHER_ECO_OPEN", "ECO-1/1"),
+            not recs2(d), "ECO-2 の台帳に行ができた")
+        order(d, b1, _block("ECO-2/1", deliv="out2.txt", check="check2.py", files="check2.py"))
+        p = run(d, "designate", "order.md", "ECO-2/1")
+        r = recs2(d)
+        arm("OE4 known-good: ほかの ECO が名指していない成果物への first", True, p, 0, "DESIGNATED ECO-2/1",
+            len(r) == 1 and "named_before" not in r[0], "行が 1 つでないか、named_before を持つ")
+
+        d = certified(t, "oe5")
+        run(d, "export", "ECO-1")
+        shutil.rmtree(ledger(d).parent)
+        order(d, b1, first2)
+        p = run(d, "designate", "order.md", "ECO-2/1")
+        arm("OE5 known-bad: ほかの ECO の写しだけがある(台帳なし)成果物への first", False, p, 2, ("[refused]", "FIRST_AFTER_OTHER_ECO"),
+            not ledger(d).parent.exists(), "台帳のフォルダができた(写しから台帳を始めたか、.busy が残った)")
+
+        d = certified(t, "oe6")
+        with open(ledger(d), "a", encoding="utf-8", newline="\n") as f:
+            f.write("{not json\n")
+        order(d, b1, choice2)
+        p = run(d, "designate", "order.md", "ECO-2/1")
+        arm("OE6 known-bad: 読めない、ほかの ECO の台帳", False, p, 2, ("[input]", "LEDGER_UNREADABLE"), not recs2(d), "ECO-2 の台帳に行ができた")
+
+        once = _block("ECO-1/1", limit=(1, 60))
+        d = repo(t, "oe7", once)
+        run(d, "designate", "order.md", "ECO-1/1")
+        run(d, "request", "order.md", "ECO-1/1")   # 1 回目で LIMIT
+        order(d, once, first2)
+        p = run(d, "designate", "order.md", "ECO-2/1")
+        r = recs(d)
+        arm("OE7 known-bad: ほかの ECO が LIMIT で閉じた成果物への first", False, p, 2, ("[refused]", "FIRST_AFTER_OTHER_ECO", "LIMIT"),
+            bool(r) and r[-1].get("answer") == "LIMIT" and not recs2(d), "ECO-1 が LIMIT で閉じていないか、ECO-2 の台帳に行ができた")
+
+        # --- 待っている道具が殺された(指示書 9.59 の KT1・KT2)---
+        d = ready("kt1")
+        serial[0] += 1
+        last = t / f"kt1-last-{serial[0]}.txt"
+        first = spawn(d, "run", "order.md", "ECO-1/1", "--brief", str(t / "kt1-brief.md"), "--last-message", str(last),
+                      "--", sys.executable, str(t / "worker.py"), "hang40", str(last))
+        logs = [d / "kt-child.log", d / "kt-grandchild.log"]
+        wrote = until(lambda: all(size(x) >= 3 for x in logs))
+        first.kill()
+        finish(first, 10)
+        time.sleep(2.0)
+        alive = [size(x) for x in logs]
+        time.sleep(0.6)
+        arms[0] += 1
+        if not wrote or [size(x) for x in logs] != alive:
+            bad.append("KT1 known-bad: 待っている道具が殺された — 子か孫が書いていなかったか、2 秒後も書いている: "
+                       f"{alive} → {[size(x) for x in logs]}")
+        p = run(d, "request", "order.md", "ECO-1/1")
+        r = recs(d)
+        arm("KT2 known-good: 殺された run の後の依頼", True, p, 1, "NOT YET",
+            [x.get("event") for x in r] == ["designation", "run", "request"], "台帳が 指定・run・依頼 の 3 行でない")
+
         # --- verify・export・count(指示書 9.36 の VF1〜VF10・EX1〜EX5・CT1〜CT11)---
         def commit(d):
             # 試し用リポジトリだけの、使い捨ての名前と署名なし(CI には git の名前が無い — ECO-020)
@@ -1679,6 +2121,15 @@ def _selftest() -> int:
         ledger(d).unlink()
         arm("CT11 known-good: 作業ツリーの写しだけがある — 写しから数え、台帳を作らない", True, run(d, "count", "ECO-1"), 0,
             ("COUNT ECO-1(作業ツリーの写し)", "結果: CERTIFIED(1 回目の依頼)"), not ledger(d).exists(), "台帳ができた")
+
+        # --- TL4・TL5 を読む(先頭で起動した 2 つ。自己テストがそれより短ければ、ここで待つ)---
+        p, took = finish(waiting[0], 150 - (time.monotonic() - waiting[0].began))
+        arm("TL4 known-bad: 作業の前の確認が戻らない指定 — ブロックの分数で終わらせて拒む", False, p, 2,
+            ("[refused]", "NOT_FINISHED_BEFORE_WORK"), took < 80 and not recs(tl4), f"{took:.0f} 秒かかったか、台帳に行ができた")
+        p, took = finish(waiting[1], 150 - (time.monotonic() - waiting[1].began))
+        arm("TL5 known-bad: 試しが戻らない場所での指定 — 60 秒で終わらせて拒む", False, p, 2, ("[refused]", "PLACE_UNAVAILABLE"),
+            took < 80 and not recs(tl5) and not probes(tl5) and not ledger(tl5).parent.exists(),
+            f"{took:.0f} 秒かかったか、台帳の行・試しのファイル・台帳のフォルダが残った")
 
     # R9: 想定外の例外は exit 1(NOT YET)にならない
     def boom(*_a, **_k):
