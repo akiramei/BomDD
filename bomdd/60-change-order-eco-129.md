@@ -3841,6 +3841,79 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 
 **Not pushed.** The branch `push-3f8faf9` holds fourteen commits beyond `origin/main` with this one.
 
+### 9.54 Piece 12 — V6's tracked item: where the work starts, a wrong line of this record, and the completion condition, recorded before `method/improvements.md` is touched (2026-12-06)
+
+- **Where it starts — what happened after 9.53, none of it in the order until now.**
+  - The user said 「push する」. In the linked work tree, clean: the full self-conformance exit 0, no FAIL, 926.9 s
+    (C11 838.6 s). `push-3f8faf9` was pushed to `main` (`3f8faf9..aa8d47d`, exit 0); the push printed no line of
+    the hook. **CI** (run 47547893231, read by the full SHA, the one run of that commit): `fast (ubuntu-latest)`,
+    `fast (windows-latest)` and `dotnet` — success. **Only the head `aa8d47d` was run in full and in CI**; the
+    thirteen commits under it had `--quick` at their own commits.
+  - The user said 「手元の main を進める」: the main work tree's `main` was moved to `aa8d47d` with
+    `merge --ff-only`. The user said 「作業フォルダと枝 push-3f8faf9 を消す」: the linked work tree and the branch
+    are gone (the branch by `branch -d`). The session was moved to the main work tree, which the user's words did
+    not name. **This piece is made in the main work tree, on `main`**, beside the untracked
+    `bomdd/reports/count-survey-20261110/`, which is not touched: every `git add` names its files.
+  - **Public since that push, as written**: 9.53's last line "Not pushed"; `v3_kit.py`, which exits 1 by design
+    since piece 10; the playbook's line 測る, which names `count`・`verify` without `--commit`.
+- **A wrong line of this record.** 9.43, 9.45, 9.52 and 9.53 list "the rewording of EXP-20261204-06" as open, and
+  9.53 says that item "still names the old tool". **It does not**: the item was reworded in commit `a76a8da`
+  (2026-12-05, the filing of Revision 9), and the one tool it names is `work-certificate.py`. Found on
+  2026-12-06, when the user asked what V6's second half would do, by reading the item. Those four sections are
+  not rewritten. **So V6's second half is the tracked item and nothing else.**
+- **The user's word**: 「V6 の後半を行う」.
+- **What V6 fixed of the item** (Revision 9): "the first three ECOs a product runs under R9: the output of
+  `count`; the product not decided". The item's wording is the producer's, inside that; it was not shown before
+  the work and is shown at the return.
+- **Said plainly, as before**: made by the session itself, under a block of the old self-applied form, counted by
+  hand. The check was written by the session before the text, and is not a deliverable.
+
+      ## 責任者と完了条件 — ECO-129/12
+      - 発行の理由: choice
+      - 理由の引用: 「V6 の後半を行う」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/improvements.md
+      - ビルド: `python -m py_compile bomdd/reports/eco-129-work-certificate/v6_item.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/v6_item.py .`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-129-work-certificate/v6_item.py
+      - 作業の上限: 報告 3 回, 30 分
+
+- **Where it goes and its id**: the end of `method/improvements.md`, after EXP-20261204-06, in the section of
+  2026-12-04 — the section where this ECO's other item is. `EXP-20261204-07`: the next number of that section
+  (01-03 are not used again; 04 and 05 are watches). Neither the order nor the register named an id for it
+  (searched).
+- **Not added, not changed**: EXP-20261204-06, with its line "Machine face: なし(…数える道具が無い)"; the
+  playbook — its new item has no line "効果測定=", and none is given to it here; no name of a product; no
+  sentence that `count` shows whether the hours fall — it prints times and intervals in seconds.
+- **The names in the item are copied from the tool's `cmd_count`** (blob `948ff24`), not from the playbook's line
+  測る or from memory; what shows only with `--commit` is written as `count --commit`.
+- **The completion check** (`v6_item.py <BomDD root>`, `0bf776a`; it reads, writes nothing, and runs
+  `git show`, `git hash-object` and `worklist.py`). **The item's text is not in the script.**
+  - **T1** `method/improvements.md` is the file of commit `aa8d47d` and, after it, an addition: nothing taken out
+    or changed; no CR.
+  - **T2** the addition is one item of the tracked-item form: `- [open] EXP-20261204-07 — …`, one line
+    `Machine face`, `source: BomDD ECO-129`, one line `evidence`.
+  - **T3** its first line holds what V6 fixed — R9, 3 件, `work-certificate.py count`, 製品は決めていない — and
+    the item names no product.
+  - **T4** every name the item quotes — in backquotes or in 「」 — is in the tool's `cmd_count` (the tool is blob
+    `948ff24`) or is a path that exists. **Coarse**: a short name such as `run` or `by` is found as a piece of
+    any longer word.
+  - **T5** `worklist.py` — which exits 0 with or without the item, so its output is read: the item's row is there,
+    `open`, `native`; native open 85 → 86 and the other three counts as before (203 / 33 / 28);
+    `validation_warnings: 0`.
+  - With it: `--quick` (C13 and C16 read `improvements.md`).
+  - **Its known-bad, on the tree as it is — seen with this section in the work tree, before its commit**: exit 1;
+    T1-T5 all named (no addition, no item, nothing quoted, 85 open). One run; not a request.
+- **What follows each result — fixed here**: T1-T5 red, or a red of `--quick` that the item's own lines turn → the
+  item is corrected and asked again (counted). A red that only a change outside the item would turn → the work
+  stops at that request and comes back. The check file is not changed after this commit.
+- **Not in this piece**: the fresh-context review and the calibrate receipt of V6 — **V6 does not close with this
+  piece**; V1-V5; the coarse line 測る of the playbook; EXP-20261204-06's line Machine face; what 9.51 and 9.53
+  list as open; a push. After the pass nothing is added.
+- **What the pass will not show**: that the item is read when a product has run three ECOs under R9 — `worklist.py`
+  lists it and stops nothing; that any product runs under R9; that the candidate has an effect.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
