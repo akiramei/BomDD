@@ -3943,6 +3943,117 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
 
 **Not pushed.** `main` in the main work tree holds two commits beyond `origin/main` (`aa8d47d`) with this one.
 
+### 9.56 Piece 13 — V6's remainder (one review in a fresh context; the receipt of /calibrate): where the work starts, the claims and the completion condition, recorded before either is started (2026-12-06)
+
+- **Where it starts — what happened after 9.55, none of it in the order until now.**
+  - The user said 「push する」. In a new linked work tree, clean: the full self-conformance exit 0, no FAIL,
+    1030.2 s (C11 923.3 s); the witness's first line was the tree of HEAD. `push-4795a03` was pushed to `main`
+    (`aa8d47d..4795a03`, exit 0). **CI** (run 47608523294, read by the full SHA, the one run of that commit):
+    `fast (ubuntu-latest)`, `fast (windows-latest)` and `dotnet` — success. **Only the head `4795a03` was run in
+    full and in CI**; `ebd9f3a` under it had `--quick`. So 9.55's last line ("Not pushed", "two commits beyond")
+    is no longer so; it is public as written and is not rewritten.
+  - Asked whether the work tree and the branch of that push go, the user said 「消す」: both are gone (the branch by
+    `branch -d`). This piece is made in the main work tree, on `main`, beside the untracked
+    `bomdd/reports/count-survey-20261110/`, which is not touched: every `git add` names its files.
+- **The user's word**: 「V6の残りの作業を進めて」.
+- **What is left of V6** (9.8, read again): "one fresh-context review and a calibrate receipt" — the Equipment
+  section has them as one review in a fresh context of the same equipment (context independence) and a receipt
+  owed because an instrument is new (activation-map `instrument-change`). The reading of the kit's text (9.46-9.47)
+  did not claim to be that review: it did not read the tool's code as a change, the selftest, C20c or the copies.
+  **This piece's review reads those.** V6's clause "the diff inside `allowed_paths`" has not been measured by
+  anybody; it was measured while reading for this section and is the next point. V6's two clauses on a push hold
+  for the pushes made so far and **stay open for the commits of this piece** until the user says push.
+- **The diff, measured before this section** (`a16a65e..4795a03`, the register's baseline and its fifteen allowed
+  paths; one run of a scratch script that reads the register and `git diff --name-only`): 32 files changed, **31
+  inside, 1 outside** — `bomdd/60-change-order-eco-130.md`, the order of ECO-130, touched by `135e144` (ECO-130's
+  own filing) and by `2d18b34` (a commit of this ECO, which wrote into it that ECO-130 is superseded). Two allowed
+  paths are not in the diff (`40-work-order.md`, `eco-file.md`), as the prediction of 9.8 says; `watched-run.py`,
+  `process-core/`, hooks and CI workflows are not in it. **Nothing is changed for it** — neither the register's
+  list nor anything else; it is returned to the user as measured.
+- **Said plainly, as before**: made by the session itself (EQ-006), under a block of the old self-applied form,
+  counted by hand. The reviewer is the same equipment in a fresh context — no other lineage. The receipt's author
+  is the producer; a self-assessment is blind to the producer's own wrong premises (playbook §9).
+
+      ## 責任者と完了条件 — ECO-129/13
+      - 発行の理由: choice
+      - 理由の引用: 「V6の残りの作業を進めて」
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: bomdd/60-change-order-eco-129.md
+      - ビルド: `python -m py_compile bomdd/reports/eco-129-work-certificate/v6_rest.py`
+      - 完了の確認: `python bomdd/reports/eco-129-work-certificate/v6_rest.py .`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-129-work-certificate/v6_rest.py
+      - 作業の上限: 報告 3 回, 120 分
+
+- **The review — one start, fixed here.**
+  - **The brief**: `bomdd/reports/eco-129-work-certificate/review-brief-v6.md`, committed with this section before
+    the start; the reviewer is told to read it and follow it.
+  - Given: the tool whole, with the selftest's body; C20c in `self-conformance.py`; `mutants.py` and
+    `mutants_check.py`; the six check scripts (`v1_kit.py` … `v6_item.py`); the playbook item and the two
+    improvement items that name the tool; the order's ranges 9.3, 9.5, 9.8, 9.23, 9.26, 9.29, 9.32, 9.36, 9.38,
+    9.40; the user's words on what they are in trouble with and what they expect.
+  - **Withheld**: every other line of the order, the register, the commit messages, the kept outputs and the
+    earlier brief. Nothing enforces it; the report is to list what was read. **The four ranges 9.32, 9.36, 9.38
+    and 9.40 are given because they fix the arms the code is read against, and each holds the producer's own
+    "what the pass will not show"** — the reading is not blind to those. The reviewer's context also carries the
+    titles of recent commits and an index of the session's notes; what reached it is asked for in the report.
+  - Allowed: reading and searching; the tool's `--help`. **Not allowed: any run** — the selftest, the six
+    commands, the copies, the check scripts, `self-conformance.py`, Codex, other agents — and any edit or commit.
+    The ledger is in the git directory and the tool's default place is the `codex sandbox` one; a command run by
+    a reviewer would be a measurement nobody asked for. **So the review is a reading; it measures nothing.**
+  - **The limit**: one start. A start that brings no report, or a cut one, is returned to the user as it is; no
+    second start and no follow-up message to the reviewer.
+  - **What follows**: each finding is checked by the producer against the lines it cites (read only) and marked
+    seen / not seen / cannot tell. **No finding is corrected.** Which ones are corrected is the user's to name.
+    `git status`, HEAD and the ledger folder are looked at before and after the start.
+- **The receipt's claims — fixed here, before the review and before any judgment is written.** One sentence per
+  instrument; what each is judged to be (measured or unknown; eligible, conditionally, not) is written after the
+  review and does not change these sentences.
+  1. **`work-certificate.py`** answers `CERTIFIED` only when the build and the completion check, run by the tool
+     itself, exit 0 and the check files are as designated; it refuses a request after a certificate, after the
+     n-th request without one and after the minutes; `run` ends a started worker with what it started at those
+     points; `verify` names a deliverable changed after its certificate; `count` prints what the ledger holds.
+  2. **The tool's selftest, as C20c**, turns red when the tool loses one of those answers, and a red or missing
+     selftest is a FAIL of the self-conformance on both of CI's systems.
+  3. **`mutants.py` and `mutants_check.py`**: a copy is reported RED only when its selftest fails at an arm named
+     for it, and what is printed is what the raw outputs hold.
+  4. **The check scripts `v1_kit.py`, `v2_kit.py`, `v3_kit.py`, `v4_kit.py`, `v5_playbook.py`, `v6_item.py`**:
+     each exits 0 only when what its header lists holds, and exited 1 on the tree before its piece.
+  - **The trigger is ③ (instruments new or changed), not ①**: no promotion to `verified` is made or asked here.
+  - **No instrument is run again for the receipt.** It cites what was observed at the commits named in 9.31-9.55
+    and says, per citation, which blob was the specimen. The tool's blob is `948ff24`; the copies were run on
+    `aaf2db0`, and the two differ in two lines of the header text (read by `git diff`), nothing in the code.
+- **The completion check** (`v6_rest.py <BomDD root>`; it reads, writes nothing, runs `git` and `bomdd-job.py`,
+  and imports `self-conformance.py` for C17's own detection — C17 itself reads only `verified` entries, so
+  `--quick` says nothing about the receipt's form while this ECO is `filed`).
+  - **U1** `bomdd-job.py ECO-129`: `skills_observed` holds `calibrate` and `skills_missing` does not. Before:
+    observed `preflight`, `converge`; missing `calibrate`.
+  - **U2** `c17_verdict("verified", the order, 129)` is ok: a heading C17 takes and its four labels in one body.
+  - **U3** in that body, a line for each of Q1-Q11 that holds `asked` or `NA`.
+  - **U4** the heading says trigger ③ and `receipt_author_role = producer`; the body names every instrument of
+    the four claims.
+  - **U5** a section 9.57 holds the review's record: "one start", "What it read", and a table of findings or
+    "no finding".
+  - **U6** nothing differs from `4795a03` but the order, the register, the brief and the check file; `method/`
+    and `.claude/` are as in `4795a03`; the survey folder is still untracked.
+  - **U7** the register's status of ECO-129 is still `filed`.
+  - **U8** the order: no CR, one line `required_gates:`, no line that starts with the block's heading.
+  - **Coarse, said here**: U3 and U4 find words, not whether a question was asked; U5 finds a section and three
+    phrases, not whether the review happened or what it found. The check cannot tell a careful receipt from a
+    careless one of the same form.
+  - **Its known-bad, on the tree as it is — seen with this section in the work tree, before its commit**: exit 1;
+    U1-U5 named, U6-U8 not. One run; not a request.
+- **What follows each result — fixed here**: a red of U1-U5 or U8 that the producer's own writing turns → that
+  writing is corrected and asked again (counted). A red of U6 or U7, or a red of `--quick` that only a change
+  outside the order would turn → the work stops at that request and comes back. The check file and the brief are
+  not changed after this commit.
+- **Not in this piece**: the correction of any finding; V1-V5; a change of the register's status or of its list of
+  allowed paths; a push; a word that V6 is closed — the return gives V6 clause by clause. After the pass nothing
+  is added.
+- **What the pass will not show**: that the tool is right — the review reads and the receipt judges evidence that
+  the producer made; that the review found what there is to find (one reader, one pass, nothing run); that any
+  product runs under R9.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
