@@ -4054,6 +4054,187 @@ same matter, seen from another side; the playbook sentence; and what 9.45 lists.
   the producer made; that the review found what there is to find (one reader, one pass, nothing run); that any
   product runs under R9.
 
+### 9.57 Piece 13 — the review of the tool, its selftest and the checks: twenty-seven findings, each checked against the lines it cites, none corrected; and the receipt of /calibrate (2026-12-06)
+
+**The start — one start, as fixed in 9.56.** One reviewer in a fresh context, about 16 minutes, 34 tool calls; the
+report came back whole. After it: the work tree clean, HEAD `5eba367` as before, no ledger folder in the git
+directory (none before). The report stays out of the repository; what it found is below.
+
+**What reached the reviewer before it read anything** (its own account): the titles of five recent commits, all of
+this ECO — they told it that the playbook sentence and the tracked item were recorded as passed and that this
+review is part of V6's remainder; the index of the session's notes, whose first line names the user's trouble and
+expectation and says the writer has three times proposed taking a stated expectation out of scope — "may have
+tilted me toward the user's side"; no line of it lists weak points of the code. And, as 9.56 said, the four given
+ranges hold the producer's own declarations. **So the reading is not blind.**
+
+**What it read**: the tool whole (lines 1-1851, the selftest's body included); C20c in `self-conformance.py` and
+the lines around it that say what a slow or missing tool does; `mutants.py`, `mutants_check.py` and the six check
+scripts whole; the playbook's item (1086-1098) and the two improvement items (10866-10876); the ten ranges of the
+order; the tool's `--help` and each subcommand's. Not opened: the kept outputs, the earlier brief, the register,
+`v6_rest.py`. **It ran nothing but `--help`** — every consequence below is inferred unless a run is named. It could
+not check the tool's blob id (not allowed to run `git hash-object`), and could not tell which findings the record
+already holds.
+
+**The findings, as the producer saw them in the cited lines.** "Seen" = the lines were read by the producer and
+say what the finding says; the consequence in a product is the reviewer's inference. W = the reviewer's weight
+(H: the work is not taken away, or a certificate is wrong; M: a wrong or missing measure; L: the rest). "New" = no
+section of this order holds it (searched by words).
+
+| # | W | the finding | where (the tool unless named) | seen? | held before? |
+|---|---|---|---|---|---|
+| G1 | H | The tool's own build, check and probe commands have no time bound, and the minutes are tested only before the build: a check that runs the deliverable can keep `run` or `request` going with nothing to end it | 390-398, 562-563; header 44 | seen | new |
+| G2 | H (Linux) | If the tool is killed while it waits, the worker lives on in its own session; on Windows the handle closes and the tree dies, with no `LIMIT` row | 733-740; 642, 714-730 | lines seen; cannot tell without a run | new |
+| G3 | M | The answer is decided outside the lock: two overlapping calls for one instruction both read "open" — two certificates, or a certificate after a `LIMIT`, or two workers on one tree | 533, 548, 335-340, 384-387, 767 | seen | new |
+| G4 | M | A deliverable folder that git ignores is recorded as `absent` and matches for ever: `verify` says `CERTIFIED MATCH` whatever is written there | 270-277, 872-873 | lines seen; git's answer not run | new |
+| G5 | M | A refusal can come after the worker has run (the block, the order or the copy touched by the worker), and at the minutes no `LIMIT` is written then; the header says every refusal comes before the start | header 41; 538-540, 574, 805-808 | seen | 9.33 holds the block case; the header's sentence is new |
+| G6 | M | A new ECO id starts from nothing: the same deliverables can be designated under another id with `first` — P5's stop holds inside one id | 113, 289-290, 491-498 | seen | new |
+| G7 | M | An empty list of check files is taken, and what is told to the user does not print the check files at all | 248, 572, 455-466 | seen | 9.13 records that the empty list is taken; that the user is not shown it is new |
+| G8 | M | A certificate needs no deliverable to differ from the designation, or to exist | 575-589 | seen | 9.5 declares the path scope; the rest is new |
+| G9 | M | A command that cannot start is `NOT YET` and spends a request; the n-th closes the instruction with `LIMIT` though nothing was measured | 390-398, 567-582 | seen | new |
+| G10 | M | `count`'s line CHANGED BETWEEN CERTIFICATE AND DESIGNATION misses a file added to or taken out of a folder | 992-1000 | seen | new |
+| G11 | M | The selftest: every arm has single-file deliverables and one check command — the folder branch of the ids and a second check command are run by no arm | 1118-1129, 1170-1176 | seen for the three blocks that name deliverables; not arm by arm | 9.37 holds the folder under `--commit`; the rest is new |
+| G12 | M | C20c: no timeout (a selftest that hangs hangs the check); the counts are only "above zero" (arms taken out still pass); the default place is outside it | `self-conformance.py` 207-209, 2006-2014 | seen | the clock arms in 9.39; the rest is new |
+| G13 | M | Windows: work handed to a process outside the Job Object is not ended | 636-646, 714-730 | lines seen; cannot tell without a run | the header declares only a worker that leaves on purpose |
+| G14 | L | `--selftest` is looked for anywhere in the arguments, before the `--` split: a worker command that holds the word runs the selftest and exits 0 | 1795, 1821 | seen | new |
+| G15 | L | A relative `--last-message` is read from the caller's folder while the worker runs at the root | 783-784, 806, 712 | seen | new |
+| G16 | L | The header says more than the code: "every command exits 2" (not `count`, not `--commit`); "nothing is recorded" (a `started_from_copy` or `run` line can be); "the Linux branch is written and not run" (9.39 and 9.41 ran it in WSL, and CI runs it) | header 51, 67, 103-104; 372, 928-943 | seen | 9.47 F19 holds the first two for the kit's text; the header is new |
+| G17 | L | The minutes read the wall clock against the ledger's times | 520-523 | seen | new |
+| G18 | L | RN17 leaves about six seconds for the tool and three Python starts; the scratch commits obey the machine's git settings | 1500-1511 | seen | 9.33, 9.39 |
+| G19 | L | `mutants.py` prints "every copy turns the selftest red" and exits 0 with M6 skipped on another system; the scratch folder need not be new | `mutants.py` 121, 132-134, 165 | seen | 9.38 says M6 is skipped; the closing line is new |
+| G20 | L | `mutants_check.py` exits 0 on a `RED ELSEWHERE` line whose sets agree, and for a copy missing from the printed file other than M4 and M9; its second reading is another pattern over the same output | `mutants_check.py` 22-24, 50-74 | seen | new |
+| G21 | L | `v1_kit.py`: K5 replaces every value of the block the text shows with its own, so a wrong form of a value passes; K4 takes an option of one subcommand for all | 136-158, 177-189 | seen | new |
+| G22 | L | `v2_kit.py`: C1 looks for two spellings of "do not commit" only, in a range that runs to the next `## ` | 126-138 | seen | new |
+| G23 | L | `v3_kit.py`: COPY passes on any five added lines that start with `> `; on the tree as it is the script cannot exit 0 | 419-426; `v4_kit.py` 36, 106 | seen | the second half is 9.51 |
+| G24 | L | `v4_kit.py`: the phrase it forbids is matched with full-width parentheses only | 64-68 | seen | new |
+| G25 | L | `v5_playbook.py`: P3 holds while `self-conformance.py` keeps "C20c" in a comment only; `direct` is a test on one signature | 98-105 | seen | new |
+| G26 | L | `v6_item.py`: T4 takes a name of a variable in `cmd_count` that is never printed, or any path that exists | 76-89 | seen | 9.54 says T4 is coarse; this case is new |
+| G27 | L | The method's items: the playbook's `by direct` is not the only request made without a worker — a `run` on a closed instruction is written `by run`, `worker_started: false`, which `count` does not print; "refuses the start" — the tool answers exit 3 and records it; EXP-20261204-06 names a number `count` does not print; EXP-20261204-07 does not list `count --commit`'s verdict lines | playbook 1094-1096; `improvements.md` 10869-10870; the tool 787, 979 | seen (line 10869 read in part) | 9.55 holds the two improvement items; the playbook's two are new |
+
+**What the reviewer looked for and did not find** (its part 4 — a reading, not a measurement): no path in a single
+call to `CERTIFIED` with a build or check that failed or was not run; no request taken after a certificate, a
+`LIMIT` or the minutes in a single process; the exit codes as the header states them; an unreadable ledger, a
+missing order, brief, check file or deliverable each ends in exit 2, "check altered" or `absent`, none in a pass;
+no fault read in the Job Object calls; no rule of 9.23, 9.26, 9.29, 9.32, 9.36 missing from the code beyond G5 and
+G16; in the selftest — every arm name fixed in 9.32 and 9.36 is there, its own recount gives 90 (74 and 16), no arm
+that cannot fail, none whose name and code disagree, no helper whose fault turns every arm green; no way for C20c
+to pass without exit 0 and the PASS line; no way for `mutants.py` to print RED for a copy whose own arm did not
+fail. **There was no known-bad arm in this review** — nothing planted for it to find — so "did not find" is not
+evidence that nothing is there (the skill's own limit 2).
+
+**What this says.** Two findings are about the thing this ECO is for, and are new: G1 — the minutes do not cover
+the check that the tool itself runs, so the hours can go into the check; and G3/G6 — a certificate or a `LIMIT`
+closes one instruction of one id in one process, not the work. G4 and G7 are places where a certificate says less
+than it reads. The checks of pieces 7-12 (G21-G26) each pass on a tree where something their header lists is
+false: their passes show forms and words, which 9.43-9.55 said, and no more.
+
+**Not done, as fixed in 9.56**: no finding is corrected; no second start; no message to the reviewer; nothing was
+run to confirm a finding. Which findings are corrected is the user's to name.
+
+**V6, clause by clause** (nothing here says V6 is closed):
+- the playbook sentence shown and the answer recorded before the playbook was touched — 9.52;
+- the tracked item registered — 9.55 (`EXP-20261204-07`);
+- one fresh-context review — this section (a reading, same equipment, not blind, nothing run);
+- a calibrate receipt — below (trigger ③, by the producer);
+- the diff inside `allowed_paths` — **measured: 31 of 32 inside; one outside**, the order of ECO-130 (9.56). Not
+  met as written; nothing is changed for it;
+- the full self-conformance before each push, CI green for each pushed commit — held for the three pushes made
+  (`3f8faf9`, `aa8d47d`, `4795a03`; the heads only); **open for the commits of this piece**, which are not pushed.
+
+#### 較正 receipt (/calibrate self-application - trigger ③: instruments new; receipt_author_role = producer; four instruments; nothing was run for it)
+
+- **The claims** are the four sentences fixed in 9.56 before the review; they are not reworded here.
+- **査定した主張と判定** (measurement × evidence). Specimens: the tool `work-certificate.py` is blob `948ff24`; the
+  copies were run on `aaf2db0`, which differs from it in two lines of the header text; `self-conformance.py`
+  `756804a`, `mutants.py` `5b50b6a`, `mutants_check.py` `674c334` — none changed since the runs cited.
+  - (1) `CERTIFIED` only on a build and check that the tool ran and that exit 0, the check files as designated:
+    **observed / conditionally eligible** — the selftest's arms (90: known-bad 74, known-good 16) on `948ff24`,
+    in the full run at `4795a03` and in CI on two systems; the copy M1 (the check's exit code not read) red at B1;
+    the review read no path to it in a single call. Not measured: two calls at once (G3), an empty list of check
+    files (G7), a folder as a deliverable and several check commands (G11), a pass that owes nothing to the
+    deliverable (G8).
+  - (1) a request refused after a certificate, the n-th request and the minutes: **observed / conditionally
+    eligible** — arms R3, RN8 (red under M2), R5, RN9 (M9), D10 (M3). Not measured: overlapping calls (G3),
+    another id (G6), a clock set back (G17). **The sentence says more than is measured in one place**: the minutes
+    are tested when a request begins, not while the tool's own build and check run (G1).
+  - (1) `run` ends a started worker with what it started: **observed / conditionally eligible** — on Windows RN17
+    and RN18 (RN18 red under M6), one Codex worker once (9.35); on Linux the selftest only (WSL twice, CI's
+    `ubuntu-latest`), with no copy for that branch. Not measured: the tool itself killed (G2), a process outside
+    the Job Object (G13), a worker that leaves on purpose.
+  - (1) `verify` names a deliverable changed after its certificate: **observed / conditionally eligible for a
+    file** — the VF arms, M8 red at VF4 and VF8. **For a folder: unknown (NOT_RUN — no arm names one), no
+    eligibility**; by reading, a folder git ignores matches for ever (G4).
+  - (1) `count` prints what the ledger holds: **observed / conditionally eligible** — the CT arms; no copy for
+    `count` or `export`. By reading it leaves out two things the ledger or the tree holds (G10, G27).
+  - (1) on a product, with a second factory CLI, or for a session that follows the kit's text: **unknown
+    (NOT_RUN), no eligibility**.
+  - (2) the selftest turns red when the tool loses an answer: **observed / conditionally eligible** — nine planted
+    copies, 19 of 19 named arms red; 38 of the 90 arms have been seen red and **52 have not**.
+  - (2) a missing selftest is a FAIL: **observed / eligible** — the tool moved away, the quick check exit 1 with
+    the C20c line, once, on Windows (9.39). **A red selftest through C20c: unknown (NOT_RUN), no eligibility** — by
+    reading it is a FAIL. On CI's two systems: the three jobs' conclusions were read; the C20c line in CI's log
+    was not — **conditionally eligible**. A selftest that hangs is not bounded (G12).
+  - (3) `mutants.py` reports RED only at a copy's own arm, and prints what the raw outputs hold: **observed /
+    conditionally eligible** — `mutants_check.py`, with its own known-bad on piece 5's outputs (9.41). A copy that
+    stays green has never been seen, so the line that reports it has not run. Its closing line says more than it
+    did on a system where a copy is skipped (G19); `mutants_check.py` passes two cases it should name (G20).
+  - (4) each check script exited 1 on the tree before its piece: **observed / eligible** — 9.43, 9.44, 9.48,
+    9.50, 9.52, 9.54 (the outputs of `v1_kit.py` to `v4_kit.py` are kept; those of `v5_playbook.py` and
+    `v6_item.py` are not). `v3_kit.py` exits 1 on the tree as it is, by design (9.51).
+  - (4) each exits 0 only when what its header lists holds: **observed by reading / not eligible** — for each of
+    `v1_kit.py`, `v2_kit.py`, `v3_kit.py`, `v4_kit.py`, `v5_playbook.py`, `v6_item.py` the review names a tree on
+    which it exits 0 while a thing its header lists is false (G21-G26; seen in the lines, none run).
+    **Consequence — the claim is narrowed, not the checks changed**: the passes of pieces 7-12 are evidence that
+    the forms and words they name were there after the piece and not before; they are not cited as evidence that
+    the text is right.
+- **検出した計器欠陥と帰属** (instrument defects found, and attribution): the tool — G1-G10, G13-G17; its selftest —
+  G11, G18; C20c — G12; `mutants.py` and `mutants_check.py` — G19, G20; the check scripts — G21-G26; the method's
+  items — G27. All are the producer's; none is attributed to a product or to a factory. **None is corrected**:
+  they are returned to the user, who names which are.
+- **宣言した検出力の限界** (declared limits of detection): nothing was run for this receipt — it cites runs of
+  2026-12-05 and 12-06 and reads. The author is the producer, blind to its own wrong premises: the review found
+  twenty-seven things, most of them new to this record. The reviewer is the same equipment, one pass, nothing
+  run, not blind, and had no planted defect to find. No copy for the Linux branch, for `count`, for `export`. A
+  folder as a deliverable, several check commands, overlapping calls, a killed tool: not measured. No product,
+  no second factory CLI, one Codex worker once per case. What a certificate means for work a user asked for has
+  not been seen once.
+- **Battery, row by row:**
+  - **Q1 asked.** The tool's header says more than the code in three places (G16) and `mutants.py`'s closing line in one (G19); the six scripts' headers say more than they check (G21-G26); two of the four claims were wider than the measurements and are narrowed above. None of the texts is corrected here.
+  - **Q2 asked.** Known-bad and known-good in pairs: the selftest's 74 and 16 arms; nine copies with one line changed, fixed in 9.38 before the run, so their label does not come from the selftest; each script's known-bad is the tree before its piece.
+  - **Q3 asked.** Nine clauses of the tool fall separately; for 52 arms nothing shows that they can fall, and why the "other" arms turn red was not read one by one.
+  - **Q4 asked.** The selftest's inputs are scratch repositories it makes itself — a stand-in worker, single files, one check; a product's blocks name folders and several checks (G11). One real worker, once.
+  - **Q5 asked.** Counted as unknown, not as a pass: a red selftest through C20c; a folder under `verify`; a product; a second CLI; the copies on Linux; `v1_kit.py` and `v2_kit.py` on the tree as it is (not run since their pieces).
+  - **Q6 asked.** Each commit of pieces 1-12 followed observed exits; each push followed a full run whose witness was the pushed tree; this receipt was written after the review's report and after the lines were read.
+  - **Q7 asked.** C20c runs the known-bad arms on every self-conformance, and a missing tool is a FAIL there; a selftest that hangs is silence, not a FAIL (G12).
+  - **Q8 asked.** The tool's refusals are a preventive gate: the way out is a new instruction that quotes the user, and it is counted in the ledger; `--place here` is recorded; there is no switch. A command that cannot start uses the requests up, and the way out then needs the user (G9).
+  - **Q9 asked.** The blob ids above; the copies' specimen differs from the tool by two header lines; `v3_kit.py`, `v5_playbook.py` and `v6_item.py` pin the tool's blob themselves.
+  - **Q10 asked.** The limits above, and the declared ones of the tool's header and of 9.5.
+  - **Q11 asked.** Classes kept apart: a file and a folder as a deliverable (the folder not measured, and wrong by reading when ignored); one and several check commands; Windows and Linux; one call and overlapping calls; a started worker and a direct request; a stand-in and a Codex worker.
+
+### 9.58 Piece 13 — V6's remainder: asked once, passed; what the pass shows and what it does not (2026-12-06)
+
+- **Asked once, of three.** Counted by hand from the commit of 9.56 (`5eba367`, 06:25:47Z). The review: started
+  right after it, back at about 06:42Z. Request 1, at 06:45:47Z, with 9.57 in the work tree: the build exit 0;
+  `v6_rest.py` exit 0 — U1-U8 hold; `--quick` exit 0 at 06:47:37Z. **1 of 3 requests, about 22 of 120 minutes.**
+  9.57 was not changed after the pass; the check file and the brief were not changed after 9.56.
+- **Made by**: the session itself (EQ-006) for the receipt and the record; one reviewer in a fresh context of the
+  same equipment for the reading.
+- **What reads differently now**: this order (9.56-9.58) and the register's note. Nothing under `method/` or
+  `.claude/`; no status.
+- **What the pass shows**: the order holds the record of one review and a receipt in the form that `bomdd-job.py`
+  and C17 look for (`skills_missing` of ECO-129: `calibrate` before, none now), with a line for each of Q1-Q11
+  and every instrument named.
+- **What it does not show**: that the tool is right; that the review found what there is to find; that the
+  receipt's judgments are sound — the check finds a form and words (9.56). C17 itself has not read this receipt:
+  it reads `verified` entries only.
+- **Seen while writing, not changed — returned to the user**: the twenty-seven findings of 9.57, G1 and G3/G6
+  first; the one file outside `allowed_paths`; two sentences of 9.56's claims that say more than is measured
+  (narrowed in the receipt, not reworded in 9.56).
+- **V6**: clause by clause in 9.57. Its two clauses on a push are open for `5eba367` and this commit.
+- **Open, each on the user's word**: which findings are corrected; the file outside `allowed_paths`; V1-V5; what
+  9.55 lists as still as it was; the full run and the push of this piece.
+
+**Not pushed.** `main` in the main work tree holds two commits beyond `origin/main` (`4795a03`) with this one.
+
 ### /preflight receipt (Revision 9; start path: manual — the user's 「この形で ECO-129 の設計を書き直して」)
 
 - **Classification**: continuation (the design of a filed ECO, written again in a form the user gave).
