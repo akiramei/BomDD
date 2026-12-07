@@ -243,3 +243,21 @@ required_gates: [V1, V2, V3, V4, V5]
 - Doubts, not verified — effects, which this procedure cannot verify: that an AI handed the file follows it (V1); that
   a fresh AI in a scaffold begins with Phase 0 (V2); that a red C21 gets the file read and not just the stamp renewed.
 - 未収束事項: the reading of W2; D3 (open until V2's baseline); how, and on whose word, the fresh AI is started.
+
+## 6. Piece 1 — the user's word, and the completion check before the first edit (2026-12-07)
+
+- **The user's word**: 「この設計で作る」, the first button under the return of the filing (`a96225a`). That return wrote
+  it out as: cut off without convergence and adopt the design; the reading of the second wish (the person need not
+  know a command — saying what is wanted is enough) is taken as written; made are the entry file, what the
+  initialisation prints, C21 and the pointing texts; three requests and 180 minutes; the work comes back before a
+  fresh AI is started. Beside it: "one more round" and, in words, "the reading is wrong" or "send it back".
+- **So**: 未収束 stands as recorded (3→0→1) and is adopted by the user's ruling, all of it. No round was added.
+- **The check** (`bomdd/reports/eco-131-entry/p1_check.py`, five lines F1-F5; its header lists them) was run on the
+  tree of `a96225a` before anything was made: **exit 1** — the file missing; none of the five pointing texts names
+  it; no C21; neither the lines before IQ/OQ nor the closing lines for an AI (the probe scaffold itself exit 0);
+  no output of V4.
+- **Counting**: by hand. The 180 minutes run from the commit of this section; a request = one run of `p1_check.py .`
+  followed by `--quick`. The check file is not changed after this commit.
+- **One thing the stamp reads beyond D4's list, decided here**: the lines the initialisation prints before IQ/OQ.
+  The entry file says the script itself tells how long it takes and what to do when cut off; if those lines went
+  away the sentence would be false, so they are part of what the stamp is computed from. Stricter, not looser.

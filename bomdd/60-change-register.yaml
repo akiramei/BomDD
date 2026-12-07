@@ -4179,7 +4179,7 @@ changes:
     title: one file that starts an AI on BomDD, and an initialisation that leaves an AI able to begin; a check that turns red when the entry goes stale
     date: 2026-12-07
     origin: improvement
-    status: filed   # 2026-12-07 filed on the user's two wishes and 「起票して進める」; the design did not converge in three rounds (3->0->1), so it is a filing only and manufacture waits for the user's word (order, converge receipt)
+    status: filed   # 2026-12-07 filed on the user's two wishes and 「起票して進める」; the design did not converge in three rounds (3->0->1), so it was a filing only (order, converge receipt); the user ruled to cut off and adopt the design as written (「この設計で作る」) and piece 1 began with its completion check red on the filing tree (order 6)
     receipt_author_role: producer   # ECO-077 observation field
     source: >
       The user's wish (2026-12-07): handing an AI one file is enough for it to develop by BomDD, and running the
