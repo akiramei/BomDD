@@ -301,6 +301,32 @@ def run_qualification(root: Path) -> bool:
     return p.returncode == 0
 
 
+# >>> entry-notices(ECO-131)— 入口ファイル method/onboarding/bomdd-start.md は「所要時間・途中で切れたときの手順・
+#     次にやることは、初期化スクリプト自身が表示する」と言う。その表示がこの塊と main の最後の案内で、self-conformance
+#     C21 が、入口ファイルの stamp と突合する(ここを変えたら、入口ファイルを読み直して stamp を直す)
+def _notice_before_qualify() -> list[str]:
+    """IQ/OQ の前に出す案内(IQ/OQ の出力は終わるまで増えないので、先に言う)"""
+    return [
+        "  この検査は 10 分を越えることがあります(2026-12 の計測で約 18 分)。出力は終わるまで増えません — 待ってください。",
+        "  途中でコマンドが切れても、製品リポは既にできています(初回 commit 済み・hook 有効)。初期化はやり直さず",
+        "  (既存フォルダは上書きしません)、製品リポの直下で次を実行して、結果を確かめてください:",
+        "    python bomdd/tools/process-qualification.py --root .",
+        "  時間を省くために --no-qualify を付けないでください(この検査が PASS するまで製造を始めない)。",
+    ]
+
+
+def _notice_for_ai(product_root: Path) -> list[str]:
+    """最後に出す、初期化を実行した AI 向けの案内"""
+    return [
+        "== この出力を読んでいる AI へ(初期化を実行した AI)" + "=" * 20,
+        f" 1. 以後の作業は {product_root} で行う(BomDD の写しと {KIT_DIRNAME}/ は編集しない)",
+        " 2. その直下の AGENTS.md を読む",
+        " 3. /bomdd-next から始める(スラッシュコマンドが無ければ .claude/skills/bomdd-next/SKILL.md を読んで実行)",
+        " 4. 人の依頼の文は、原文のまま bomdd/plm-intake/ に置く。Gate を通すまで製品のコードを書かない",
+    ]
+# <<< entry-notices
+
+
 def scaffold_product(root: Path, repl: dict[str, str]) -> None:
     bomdd = root / "bomdd"
     bomdd.mkdir(parents=True)
@@ -475,6 +501,9 @@ def main() -> int:
     if not args.no_git and not args.no_qualify:
         print()
         print("[process-core] 初回 IQ/OQ(line readiness)を実行します …")
+        for line in _notice_before_qualify():
+            print(line)
+        sys.stdout.flush()
         qualified = run_qualification(product_root)
         if not qualified:
             print()
@@ -512,6 +541,9 @@ def main() -> int:
     w(f" チェックリスト: {KIT_DIRNAME}/method/onboarding/new-project-checklist.md")
     w(f" フェーズ手順:   {KIT_DIRNAME}/method/prompts/  (phase0-charter.md 〜 phase7-change-order.md)")
     w(f" playbook:       {KIT_DIRNAME}/method/bomdd-playbook-v1.md")
+    w()
+    for line in _notice_for_ai(product_root):
+        w(line)
     return 0
 
 

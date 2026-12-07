@@ -1,6 +1,9 @@
 # AI Onboarding Pack - BomDD 新規プロジェクト開始用
 
-この文書は、新規開発プロジェクトの `bomdd/` を作り始める AI に最初に渡す入口パックである。目的は、AI が個体差少なく、仕様、UI、DB、BOM、工程、検査、保守の順で成果物を固め、BOM-DD PLM が読める状態にすること。
+> **AI に最初に渡す 1 ファイルは [bomdd-start.md](bomdd-start.md)**(初期化の実行と、その出力に従う所まで)。
+> この文書は、その後に成果物・ID・粒度の規約を確かめるための参照先である。
+
+この文書は、新規開発プロジェクトの `bomdd/` を埋めていく AI が参照する規約パックである(入口ではない)。目的は、AI が個体差少なく、仕様、UI、DB、BOM、工程、検査、保守の順で成果物を固め、BOM-DD PLM が読める状態にすること。
 
 既存実装や既存 `bomdd/` を持つプロジェクトを移行する場合は、この文書ではなく [existing-project-migration.md](existing-project-migration.md) を最初に読む。既存プロジェクトでは、まず実装を変更せず棚卸しと PLM-ready 化を行う。
 
@@ -195,7 +198,7 @@ AI は開始時に、最低限次を確認する。
 
 ## 10. 新規プロジェクト開始時の標準フロー
 
-1. `bomdd/` を作り、テンプレートを配置する。
+1. `bomdd/` とテンプレートは `bomdd-init` が生成する(手で作らない。実行のしかたは [bomdd-start.md](bomdd-start.md))。
 2. 人間が既存資料を `bomdd/plm-intake/`、UI 原典を `bomdd/ui/mock/`、DB 原典を `bomdd/db/` に置く。
 3. AI が `00-charter.md` を埋め、スコープ、境界、工場構成、Gate を固定する。
 4. AI が `10-requirements.yaml` を作る。曖昧な要求は `needs-refinement` にする。

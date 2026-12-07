@@ -1,5 +1,7 @@
 # 新規プロジェクト開始チェックリスト
 
+> **AI に始めさせるとき**: 渡すのは [bomdd-start.md](bomdd-start.md) の 1 ファイル(下のコマンドの実行と、その出力に従う所までを AI に案内する)。
+>
 > **スキャフォールド**: リポ骨格(bomdd/ テンプレ・CLAUDE.md・スキル・CAD リポ)は
 > `python method/tools/bomdd-init.py <Product> --dir <親dir> [--gui]` で生成できる。
 > 人間の協働作法は [working-with-ai.md](working-with-ai.md)、通しの流れの実例は

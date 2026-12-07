@@ -8,6 +8,10 @@
 (裁定: [ECO-025](bomdd/60-change-order-eco-025.md) — 変更管理は自己適用台帳と
 `self-conformance` が担っており、二重統治にしない)。
 
+**「BomDD に従って製品を開発して」という依頼は、本リポでの作業ではない。** その依頼を受けたら、
+下の作業規律ではなく [method/onboarding/bomdd-start.md](method/onboarding/bomdd-start.md) に従う
+(製品リポを初期化し、以後はその製品リポの `AGENTS.md` が入口になる。本リポの中に製品を作らない)。
+
 ## 作業規律(6 項目)
 
 1. **変更前に自己適用台帳と対象手順を確認する** — 変更状態の正本は

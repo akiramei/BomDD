@@ -261,3 +261,77 @@ required_gates: [V1, V2, V3, V4, V5]
 - **One thing the stamp reads beyond D4's list, decided here**: the lines the initialisation prints before IQ/OQ.
   The entry file says the script itself tells how long it takes and what to do when cut off; if those lines went
   away the sentence would be false, so they are part of what the stamp is computed from. Stricter, not looser.
+
+## 7. Piece 1 — made; the pass at the second request (2026-12-07)
+
+- **Made** (D1, D2, D4, D5; nothing of D3):
+  - `method/onboarding/bomdd-start.md` — the one file (63 lines, LF). It leads as far as the initialisation and its
+    output: five rules that hold before anything is read, three situations (new product / existing project / already
+    inside a product repository), getting BomDD, at most three things to confirm, the one command, "read the output
+    to the end and do what it says", then the product repository's `AGENTS.md`. It names four options and one skill.
+  - `method/tools/bomdd-init.py` — a marked block `entry-notices`: five lines printed after the line that announces
+    IQ/OQ (how long, that the output does not grow, what to run when cut off, not to initialise again, not to use
+    `--no-qualify`) and five closing lines for the AI that ran it. The closing lines for the person are as they were.
+  - `method/tools/self-conformance.py` — C21 (order 4, D4) with one synthetic good text and four planted failures on
+    every run.
+  - Five pointing texts name the file: `README.md` (two places), `AGENTS.md`, `ai-onboarding-pack.md` (head and
+    section 10 step 1), `working-with-ai.md`, `new-project-checklist.md`. The pack's first sentence no longer calls
+    itself the entry.
+- **Requests: 2 of 3; 28 of 180 minutes** (06:45:13Z to 07:13:24Z).
+  1. 07:08Z — `p1_check.py .` exit 0; `--quick` **exit 1**: C13 counted 7 links to the entry file as absent. C13
+     judges existence by the tracked set (`git ls-files`) and the new file was untracked. Corrected by `git add` of
+     that one file by name; no text was changed.
+  2. 07:10Z — `p1_check.py .` exit 0; `--quick` exit 0 at 07:13:24Z (C11 not run; no witness). Stopped there;
+     nothing was added after the pass.
+- **Before request 1** (not requests): the build; C21 called alone on the real file — red for the one reason
+  `stamp` on a placeholder, green once the value it printed was put in; a reading by the advisor, after which two
+  wordings were changed (the pack's first sentence; "not inside the copy of BomDD" at the parent folder).
+- **V4** (`bomdd/reports/eco-131-entry/v4-output.txt`; labels, exit codes and yes/no only): arm A — a scaffold with
+  `--no-qualify` exit 0, then the printed command in the product folder: `process-qualification: PASS — line ready`,
+  exit 0. Arm B — a full scaffold exit 0; the lines before IQ/OQ stand between the announcing line and the first
+  IQ result, and the closing lines for an AI are there. Both arms ran side by side, about 18 minutes each.
+- **What the pass shows**: the file exists in the fixed form; the five texts name it; C21 is wired in and falls for
+  each of its four reasons separately; the initialisation prints the new lines; a scaffold cut off before IQ/OQ can
+  be qualified afterwards by the command the script prints.
+- **What it does not show**:
+  - Whether an AI handed this one file does what it says — V1 and V2 are not run; **no fresh AI was started**.
+  - Whether the five rules and three situations are the right ones. They are the producer's choice from the product
+    `AGENTS.md` template; no reader other than the producer and the advisor has read the file.
+  - The full check (C11) and CI: six paths under `method/` are C11 inputs and changed. Not pushed.
+  - Arm B read the output after the run ended: the order of lines in the stream, not that a reader sees them before
+    the wait. Both scaffolds were cut before the entry file was in the tree; their kit copy does not hold it.
+  - The published repository does not hold the file before a push; "clone it" reaches the old tree until then.
+- **Seen, not changed**: the closing lines for the person and `CLAUDE.product.md` line 13 still say the person runs
+  `/bomdd-next` (D3, after V2). The other seven files of `method/onboarding/` are as old as section 0 counted.
+  `ai-onboarding-pack.md` below its head still describes the flow as before, except step 1 of section 10.
+
+### 較正 receipt — C21 (trigger ③ instrument-change; assessor = the producer)
+
+- **Claim assessed**: "C21 green means: the entry file names only options and skills the initialisation has, the
+  five texts name the file, and its stamp equals the hash of the sources as they are now." Not: the file is right,
+  or an AI follows it. 測定成立性 observed; 証拠資格 **条件付き適格** (unmeasured dimensions below).
+- **Instrument defects found**: none corrected. Two properties recorded as limits: `pointer` is the presence of the
+  file's name in a text, not that the text presents it as the entry (the pack contradicted itself and stayed green
+  until the advisor read it); any `--word` in the file is read as an option of the initialisation, so another
+  command's option would be a false red (measured: `git clone --depth` → `option`); the way out is rewording.
+- **Battery**: Q1 asked — the docstring lists the limits; the PASS line's "案内 5/5" says less than "names it as the
+  entry". Q2 asked — good 1/1 and planted 4/4 each run; on the real file red then green; the labels are planted
+  differences, not the instrument's own verdict. Q3 asked — each of the four reasons falls alone; not planted:
+  "no option at all", "no skill at all", a changed SKILLS list / option / notice / closing block (only a changed
+  source file is planted for `stamp`). Measured once by hand, outside the check: a missing pointing text →
+  `pointer`, a missing source → `unreadable`, no stamp line → `stamp`. Q4 asked — the planted cases use the real
+  script and sources; the four extracts were read: 14 skills, 8 options, the marked block (24 lines), main's
+  closing block (source lines 515-548, holding the AI lines and the `/bomdd-next` line). Q5 asked — a missing
+  file, an unreadable extract or source is FAIL, not PASS. Q6 asked — request 1's red was read before the
+  correction; each exit was read alone. Q7 asked — the planted four are the standing positive control. Q8 asked —
+  the way out of a red stamp is re-reading and re-stamping; **re-stamping without reading is not seen and not
+  counted**. Q9 NA — it reads the tree it stands in. Q10 asked — this list and the docstring. Q11 asked — use and
+  mention are not told apart (`--no-qualify` is named as "do not use" and counts as known); a CRLF checkout was not
+  run (the script is read in text mode and the stamp folds CRLF, by reading only).
+- **Limits**: the assessor made the instrument; no known-bad arm from history exists for a new check; the stamp
+  proves that someone changed the stamp after the sources changed, nothing about the reading.
+
+### Where the gates stand
+
+V3 — shown by C21 in `--quick` (not in a full run yet). V4 — shown by the output above, with the limits written
+there. V1, V2 — not run. V5 — open (full run, CI, the receipt at verification). The status stays `filed`.

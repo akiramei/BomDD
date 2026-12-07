@@ -1,0 +1,25 @@
+init blob 133ddd3469c7b0d4674a560daf04e5b56ece0e6f
+ECO-131 V4 - what the initialisation says, and a scaffold made without IQ/OQ qualified afterwards.
+Two runs outside the repository; labels, exit codes and yes/no only. Both scaffolds were cut before the
+entry file existed in the tree (their kit copy does not hold it); the initialisation script is the blob above.
+Arm B read the whole output after the run ended: it shows the order of the lines in the stream, not that a
+reader saw them before the wait.
+
+arm A
+started 2026-12-07 06:49:58Z
+scaffold: bomdd-init.py V4Probe --no-gui --no-qualify -> scaffold_exit=0
+printed 'python bomdd/tools/process-qualification.py --root .' as what to run before manufacture: yes
+printed the closing lines for an AI: yes
+then, in the product folder: python bomdd/tools/process-qualification.py --root .
+its last line: process-qualification: PASS — line ready
+qualify_exit=0
+ended 2026-12-07 07:07:50Z
+
+arm B
+started 2026-12-07 06:49:58Z
+scaffold: bomdd-init.py V4Full --no-gui -> scaffold_exit=0
+the lines before IQ/OQ are printed, after the line that announces IQ/OQ and before its first result: yes
+they name the recovery command and say not to initialise again and not to use --no-qualify: yes
+line readiness PASS is printed: yes
+the closing lines for an AI are printed, with the SKILL.md path and plm-intake: yes
+ended 2026-12-07 07:07:50Z

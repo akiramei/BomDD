@@ -1,6 +1,7 @@
 # AI との協働ガイド(人間向け)
 
-BomDD プロジェクトで **人間が AI をどう使うか** の作法。AI に渡す入口パックは
+BomDD プロジェクトで **人間が AI をどう使うか** の作法。新しい製品を始めるとき AI に渡す 1 ファイルは
+[bomdd-start.md](bomdd-start.md)、成果物・ID・粒度の規約は
 [ai-onboarding-pack.md](ai-onboarding-pack.md)、成果物の置き場所は
 [developer-navigation.md](developer-navigation.md) — 本書はその隙間、つまり
 「会話のしかた・任せ方・止まり方の読み方」を埋める。

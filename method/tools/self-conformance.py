@@ -69,6 +69,11 @@
                       --selftest(ECO-129・壊した写しでの測定とその結果は指示書 9.38・9.39)— 既知の良品と
                       既知の不良の腕がすべて期待どおり。C6c/d/e は ui-cad-gate の GU7(仮の決定の束)の腕。
                       限界= fixture の上の判定まで。実物の台帳・記録での判定は ECO-126 の V1〜V3 の記録
+  C21 entry-file    : 入口ファイル method/onboarding/bomdd-start.md が気づかれずに古くならないこと(ECO-131)—
+                      名指すオプション・スキルが bomdd-init.py に在る・入口を案内する 5 つの文がこのファイルを名指す・
+                      stamp が、照らし合わせた元(SKILLS・オプション・初期化の案内・製品側の入口の雛形)のいまの
+                      ハッシュと同じ。合成の良品 1 本と植込み 4 本を毎回実測。限界= 読まずに stamp だけ直すこと・
+                      AI がこのファイルに従うか・一覧に無い文・onboarding のほかのファイルは見ない
 
 検査(--dotnet tier — 任意):
   C9 loop-suites    : loops/expected-results.yaml の期待結果 manifest と実測を突合 —
@@ -2016,6 +2021,129 @@ def c20_loop_instruments() -> None:
               + (m.group(0) if m else f"件数行なし(exit {p.returncode}): {(p.stdout + p.stderr).strip()[-120:]}"))
 
 
+# --- C21 入口ファイル(ECO-131)---------------------------------------------------------------
+C21_START = "method/onboarding/bomdd-start.md"
+C21_POINTERS = ("README.md", "AGENTS.md", "method/onboarding/ai-onboarding-pack.md",
+                "method/onboarding/working-with-ai.md", "method/onboarding/new-project-checklist.md")
+C21_SOURCES = ("method/templates/product-profile/AGENTS.product.md",
+               "method/templates/product-profile/CLAUDE.product.md",
+               "method/templates/product-profile/skills/bomdd-next.md")
+_C21_STAMP_RE = re.compile(r"(?m)^<!-- entry-stamp: sha256:([0-9a-f]{64}) -->$")
+_C21_SYNTHETIC = ("python method/tools/bomdd-init.py X --dir . --no-gui\n`/bomdd-next`\n"
+                  "<!-- entry-stamp: sha256:{stamp} -->\n")
+
+
+def _c21_init_parts(init_src: str):
+    """bomdd-init.py から、入口ファイルが頼る 4 つを取り出す: SKILLS・オプション・IQ/OQ の前と AI 向けの案内の塊・
+    main の最後の案内。取り出せないものは None(呼び出し側が unreadable= FAIL にする)。"""
+    m = re.search(r"^SKILLS\s*=\s*\[(.*?)\]", init_src, re.S | re.M)
+    skills = re.findall(r'"([^"]+)"', m.group(1)) if m else None
+    options = sorted(set(re.findall(r'add_argument\(\s*"(--[a-z-]+)"', init_src))) or None
+    n = re.search(r"^# >>> entry-notices.*?^# <<< entry-notices", init_src, re.S | re.M)
+    c = re.search(r"\n    w = print\n.*?\n    return 0\n", init_src, re.S)
+    return skills or None, options, (n.group(0) if n else None), (c.group(0) if c else None)
+
+
+def _c21_stamp(skills, options, notices: str, closing: str, sources: dict) -> str:
+    import hashlib as _h
+    h = _h.sha256()
+    for name, part in (("SKILLS", "\n".join(skills)), ("options", "\n".join(options)),
+                       ("notices", notices), ("closing", closing)):
+        h.update(name.encode() + b"\0" + part.replace("\r\n", "\n").encode("utf-8") + b"\0")
+    for name in C21_SOURCES:
+        h.update(name.encode() + b"\0" + sources[name].replace(b"\r\n", b"\n") + b"\0")
+    return h.hexdigest()
+
+
+def c21_verdict(start: str, init_src: str, pointers: dict, sources: dict):
+    """(理由の集合, 数えたもの, いまの stamp)。理由= option / skill / pointer / stamp / unreadable。空集合が合格。
+
+    pointers= {案内する文の path: 本文 or None}・sources= {stamp の元の path: bytes or None}。
+    オプションもスキルも 1 つも名指さない入口ファイルは不合格(数えるものが 0 は合格ではない)。
+    """
+    counted = {}
+    skills, options, notices, closing = _c21_init_parts(init_src)
+    if None in (skills, options, notices, closing) or any(sources.get(n) is None for n in C21_SOURCES):
+        return {"unreadable"}, counted, None
+    reasons = set()
+    used = sorted(set(re.findall(r"(?<![\w-])--[a-z][a-z-]*", start)))
+    counted["options"] = len(used)
+    if not used or any(o not in options for o in used):
+        reasons.add("option")
+    named = sorted(set(re.findall(r"`/([a-z][a-z0-9-]*)`", start))
+                   | set(re.findall(r"\.claude/skills/([a-z0-9-]+)/SKILL\.md", start)))
+    counted["skills"] = len(named)
+    if not named or any(s not in skills for s in named):
+        reasons.add("skill")
+    lacking = [n for n in C21_POINTERS if "bomdd-start.md" not in (pointers.get(n) or "")]
+    counted["pointers"] = len(C21_POINTERS) - len(lacking)
+    counted["lacking"] = lacking
+    if lacking:
+        reasons.add("pointer")
+    now = _c21_stamp(skills, options, notices, closing, sources)
+    m = _C21_STAMP_RE.search(start)
+    if not m or m.group(1) != now:
+        reasons.add("stamp")
+    return reasons, counted, now
+
+
+def c21_entry_file() -> None:
+    """C21(ECO-131)= 入口ファイル method/onboarding/bomdd-start.md が、気づかれずに古くならないこと。
+
+    (a) 入口ファイルが名指すオプションは bomdd-init.py が受け取るもの (b) 名指すスキルは SKILLS に在る
+    (c) 入口を案内する 5 つの文が、このファイルを名指す (d) ファイルの stamp が、照らし合わせた元(SKILLS・オプション・
+    初期化の案内 2 つ・製品側の AGENTS/CLAUDE の雛形・bomdd-next の手順書)のいまのハッシュと同じ。
+    元を変えたら赤になる — 入口ファイルを読み直し、stamp を直すまで。
+
+    毎回、合成の良品 1 本と、植込み 4 本(受け取らないオプション・無いスキル・名指さない案内・元が変わった)を走らせる。
+    植込みは、それぞれ固有の理由 1 つだけで不合格にならなければならない。
+    限界= 読まずに stamp だけ直すこと・現行のファイルに AI が従うか(指示書 V1 で 1 回)・一覧に無い文が別の入口を
+    案内すること・onboarding のほかのファイル、は見ない。
+    """
+    def read(rel: str, binary: bool = False):
+        p = ROOT / rel
+        if not p.is_file():
+            return None
+        return p.read_bytes() if binary else p.read_text(encoding="utf-8")
+
+    start = read(C21_START)
+    init_src = read("method/tools/bomdd-init.py") or ""
+    pointers = {n: read(n) for n in C21_POINTERS}
+    sources = {n: read(n, binary=True) for n in C21_SOURCES}
+    if start is None:
+        check("C21", False, f"入口ファイル {C21_START} が無い")
+        return
+    reasons, counted, now = c21_verdict(start, init_src, pointers, sources)
+    if "unreadable" in reasons:
+        check("C21", False, "入口ファイルの検査が測定不能 — bomdd-init.py から SKILLS・オプション・案内の塊(entry-notices)・"
+              "最後の案内のどれかを取り出せない、または stamp の元のファイルが無い")
+        return
+    syn = _C21_SYNTHETIC.format(stamp=now)
+    full = {n: "bomdd-start.md" for n in C21_POINTERS}
+    good = c21_verdict(syn, init_src, full, sources)[0] == set()
+    planted = [
+        ("option", syn + "`--force`\n", init_src, full, sources),
+        ("skill", syn + "`/bomdd-nxt`\n", init_src, full, sources),
+        ("pointer", syn, init_src, {**full, "README.md": "README"}, sources),
+        ("stamp", syn, init_src, full, {**sources, C21_SOURCES[0]: sources[C21_SOURCES[0]] + b"\n"}),
+    ]
+    hits = sum(1 for want, *args in planted if c21_verdict(*args)[0] == {want})
+    why = []
+    if "option" in reasons:
+        why.append("bomdd-init.py が受け取らないオプションを名指している(または 1 つも名指していない)")
+    if "skill" in reasons:
+        why.append("SKILLS に無いスキルを名指している(または 1 つも名指していない)")
+    if "pointer" in reasons:
+        why.append(f"入口を案内する文がこのファイルを名指していない: {', '.join(counted['lacking'])}")
+    if "stamp" in reasons:
+        why.append(f"stamp が古い — 元が変わった。入口ファイルを読み直してから、stamp を sha256:{now} に直す")
+    ok = not reasons and good and hits == len(planted)
+    check("C21", ok, f"入口ファイル {C21_START}(オプション {counted['options']}・スキル {counted['skills']}・"
+          f"案内 {counted['pointers']}/{len(C21_POINTERS)}・stamp {'一致' if 'stamp' not in reasons else '不一致'})・"
+          f"合成の良品 {int(good)}/1・植込み {hits}/{len(planted)} が固有の理由で FAIL"
+          + ("" if not why else " — " + " / ".join(why)))
+
+
 def _quick_c11_inputs_notice() -> str:
     """ECO-125: C11 のファイル入力が上流ブランチから変わったか(yes / no / not determined)。
     kit は method/ の写しなので、method/ 配下(記録である method/improvements.md を除く)の変更を「変わった」と数える
@@ -2056,7 +2184,8 @@ def main() -> int:
                   ("C12", c12_entry_refs), ("C13", c13_link_integrity), ("C14", c14_kit_freshness),
                   ("C15", c15_deprecated_refs), ("C16", c16_converge_receipt),
                   ("C17", c17_calibrate_receipt), ("C18", c18_prepush_witness),
-                  ("C19", c19_bom_structure), ("C20", c20_loop_instruments)]
+                  ("C19", c19_bom_structure), ("C20", c20_loop_instruments),
+                  ("C21", c21_entry_file)]
         if a.dotnet:
             checks.append(("C9", c9_dotnet))
         if a.quick:
