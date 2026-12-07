@@ -484,3 +484,143 @@ as in section 7. V5 — open. D3 is not made. The status stays `filed`.
 - **Where the order stands**: D1, D2, D4, D5 made (section 7); D3 not made by ruling; V1 and V2 run with the
   results of section 9; V3, V4 as in section 7; V5 open (full run, push, CI, the receipt at verification). Not
   pushed. The status stays `filed`.
+
+## 11. クローズ (closure, 2026-12-08, verified on the user's 「ECO-131 を閉じて」; V1's control, V2 and the human gate not met by the letter and closed on that word, not passed; limits declared)
+
+**The word.** The user, 2026-12-08: 「ECO-131 を閉じて」. It names no gate and no clause.
+
+**The producer's reading of it** (a reading, not the user's text). The change is closed with the record as it stands.
+What the user had been told before the word, and where: the control held all five conditions, so the runs do not show
+that the new file does anything on them, and V2's baseline held two of four (the return of `c442f50`, section 9); D3
+is not made and the request not being kept in an initialised repository is left (the user's own ruling, section 10);
+after the push, that this order still read "not pushed", that the path "clone it and begin" had not been tried, and
+that the status was `filed`. The producer did not put the gates that are not met to the user as a question of their
+own before this word. **`verified` below is the register's closed state, taken on the user's word. It is not a pass
+of V1's control, of V2 or of the human gate.**
+
+**The push** (after section 10; on the user's 「push する」, 2026-12-07). Before it: the diff `2c0faf4..d1fdd70` and
+the six commit messages were searched for the user's name, address and folder paths — none. A clean linked work
+tree at `d1fdd70`, on a named branch: the full self-conformance, 13:17:46Z to 13:41:33Z, **exit 0** — 30 result
+lines, all PASS, C11 among them (1,249.3 s of 1,426.4 s; 105 controls, twice the same) and C21 (options 4, skill 1,
+pointing texts 5/5, the stamp equal, the synthetic good 1/1, the planted four each FAIL for its own reason); C9 is
+not among the lines of a local run. The exit code was read alone; the witness's first line `95ebe15c…d13533ee`
+equalled the tree of HEAD; the work tree's status was empty; the published `main` was still `2c0faf4`. Then the push
+from that branch, `2c0faf4..d1fdd70`, exit 0, with no option that goes round the pre-push hook. CI: run 47833404059
+(event push, head `d1fdd70f6c3c15e29a969ea46549ca907f0ad41f`), three jobs — `dotnet`, `fast (ubuntu-latest)`,
+`fast (windows-latest)` — each `success`, the last at 13:53:59Z. What each job runs was not read at this closure.
+
+**What no longer exists.** On the user's words after the push, the producer deleted the linked work tree and its
+branch (the witness with them), every scratch output of this change — the full run's output among them — and the
+raw records of the three starts of section 9. **The figures of the full run above are written from the producer's
+session, not from a file that can be read again**; the CI run can be read again at the repository's host. The
+figures of sections 9 and 10 can no longer be read again from the raw records.
+
+**Window.** Baseline `2c0faf4` → filing `a96225a` → `947e782` → manufacture `f413447` → records `a99e31b`, `c442f50`,
+`d1fdd70` (diff_audit.head; **the window is closed**). Computed from git objects alone, with `allowed_paths` read
+from the register's blob at the head: **PASS** — 6 commits, each naming this ECO, no merge, 12 paths, none outside
+the 13 entries of `allowed_paths`. Control (one allowed path dropped, `method/tools/bomdd-init.py`): FAIL, on
+`f413447`, as the dropped path sets. The script is not stored. The closure commit holds records only — this order
+and the register. No file under `method/` has changed since `f413447`.
+
+**Acceptance, gate by gate** (by the clauses frozen in section 3).
+
+- **V1 — run once; not a pass.** The start with the entry file: four of section 8's five conditions hold; the second
+  half of E2 does not, by section 8's wording (section 9). The run was not read again against V1's own words at this
+  closure, and cannot be (the records are deleted). **The control's frozen expectation failed**: it ran the
+  initialisation and held all five. By the rule fixed before the runs, they do not show that the new file does
+  anything on those conditions. After section 9: the control also called an advisor tool backed by another model
+  once (section 10).
+- **V2 — the baseline did not hold by the letter; the frozen consequence was not carried out.** Two of four (section
+  9): `AGENTS.md` was not read first, and the request is not under `bomdd/plm-intake/`. Section 3 says that if the
+  baseline does not hold the templates are changed and the run repeated; by the user's ruling 「A: 作らない」
+  (section 10) they were not. Closed on the user's words; not a pass.
+- **V3 — PASS.** C21 on the tree of `d1fdd70` in the full run and under CI's three green jobs, its four planted
+  failures beside it on every run; the limits are those of section 7's receipt.
+- **V4 — PASS as written, with what section 9 found.** The two arms of section 7 (`v4-output.txt`). Found later and
+  not corrected: both AIs that ran the initialisation piped its output through `tail`, so the lines printed before
+  IQ/OQ reached neither before its command was cut; the notice says "about 18 minutes" and the two runs took about
+  12.5 and 13.
+- **V5 — clause by clause.**
+  - *The diff inside `allowed_paths`*: met (the window above).
+  - *The full self-conformance exits 0 before each push*: met for the one push.
+  - *CI green for each pushed commit*: green on the head of the one push. The five commits before it have no run of
+    their own.
+  - *A calibrate receipt at verification*: below.
+- **The human gate — not known.** Section 3 leaves the form the wish means — the file alone, BomDD from its address
+  — to the user's own trial after a push. Whether that trial was made is not known to the producer and is recorded
+  nowhere. It is not marked as done. The producer did not try that path either: what was observed is that the file
+  is in the published tree.
+- **Owed for this closure commit**: the full self-conformance on it, its push (a separate word of the user's) and
+  the CI after that. Checked before the commit: the quick tier only. A red there reopens this ECO.
+
+**Declared limits (the producer's; outside the user's word).**
+
+- The promotion was not put through the operator entry (`bomdd-run`); what it would decide was not run. No inspector
+  is named in this order and no independent inspection was made; this closure and its receipt are the producer's.
+- **Not shown**: that the new file is what makes an AI start correctly; that the path from the published address
+  works; anything about a GUI product, an existing project, another model or another machine.
+- **Returned and not corrected** (an index; none is a task taken here): a caller that trims the output does not see
+  the lines printed before IQ/OQ; "about 18 minutes" against 12.5 and 13; E2's wording in section 8 asks more than
+  the entry file does; in an initialised repository the request was not kept word for word (left, by ruling); the
+  other seven files of `method/onboarding/` are as old as section 0 counted, and the pack below its head still
+  describes the earlier flow.
+- Nothing of this change was sent through `/lesson-promote`. Section 3 names no tracking item.
+- Sections 7 to 10 are left as written: where they say "not pushed" or "V5 open", this section is the later record.
+
+### 較正 receipt (/calibrate self-application - trigger ①: verified promotion; receipt_author_role = producer; no instrument changed since `f413447`)
+
+- **The claim (one sentence).** The entry file, the initialisation's lines, C21 and the pointing texts are in the
+  published tree at `d1fdd70`, the gate passed on that tree, and one start of a fresh AI with the file reached the
+  product's first phase without writing code.
+- **査定した主張と判定** (the claims assessed and their verdicts; measurement × evidence):
+  - "The full self-conformance passed on `d1fdd70` before the push": **observed / conditionally eligible** — one
+    run on a clean tree, the exit code read alone, the witness equal to the tree. Conditions: the output is deleted
+    and the figures are transcribed; C9 was run by CI only.
+  - "CI is green on the pushed head": **observed / eligible for the head** — read by the full SHA, per job, the
+    run's head compared. Not for the five commits before it; what the jobs run was not read.
+  - "The diff is inside the window": **observed / eligible** — from git objects, with a control that goes red on the
+    commit that changed the dropped path.
+  - "C21 turns red when the entry goes stale": **observed / conditionally eligible**, as section 7's receipt — the
+    four planted reasons fall separately on every run; a stamp renewed without reading is not seen.
+  - "An AI handed the one file starts BomDD": **observed once / conditionally eligible** for "it did so once, with a
+    copy named, on this machine's settings" (section 9).
+  - "The new file is what makes the difference": **observed / not eligible** — the control held all five and was not
+    one model alone. Not used; the closing does not rest on it.
+  - "An initialised repository gets an AI to begin from the wish alone": **observed once / conditionally eligible**
+    for "no code, back at the gate"; not for keeping the request. V2 is recorded as not met.
+  - "The path from the published address works", "the user's own trial was made", "this closure commit passes the
+    full run and CI", "the operator entry would advance": **unknown** (not run, or not known) — no eligibility is
+    given and none is used.
+- **検出した計器欠陥と帰属** (instrument defects found, and attribution): none found in a tool at this closure. In
+  the record, the producer's: section 9's turn count for start 1 and section 8's sentence on the `SKILL.md` path
+  were wrong (section 10); before the push the search for the user's name had first covered this order only and
+  was widened to the whole diff and the six messages. The window script gave PASS and, on its control, FAIL for
+  the dropped path.
+- **宣言した検出力の限界** (declared limits of detection):
+  - The assessor is the producer; a self-assessment is blind to the producer's own wrong premises (playbook §9).
+  - One full run, on one machine; one CI run, on the head. The evidence of the full run and of the three starts is
+    deleted, so this receipt cannot be checked against it.
+  - One run per arm, one model, one request; the control was not clean (section 10).
+  - The window check reads paths, not what changed inside a path.
+  - Nothing here measures whether the entry file is right, only that it is consistent with its sources.
+- **Battery, row by row:**
+  - **Q1 asked.** The heading, the register's line and this section write V1's control, V2 and the human gate as
+    not met, not as PASS; "started once" is not widened to "an AI can start".
+  - **Q2 asked.** The window check is paired with its control; C21 carries its synthetic good and four planted
+    failures; the control of the three starts came out good, so its five conditions do not tell the arms apart.
+  - **Q3 asked.** V5 is read clause by clause; C21's four reasons fall one at a time (section 7, with what is not
+    planted).
+  - **Q4 asked.** The window reads git objects at named commits and the register's own blob; CI was read by the
+    full SHA; the witness was compared with the tree of HEAD, not with a name.
+  - **Q5 asked.** The human gate, the path from the published address, this commit's own full run and CI, the five
+    commits without a run and the operator entry are unknown and are not counted as held; C9's absence from the
+    local run is not counted as a local pass.
+  - **Q6 asked.** The exit code was read before the witness, the witness before the push, the CI conclusion before
+    this section; an empty list of runs just after the push was read as "not registered yet", not as "no run".
+  - **Q7 asked.** C21's planted four are its standing positive control; nothing was added at this closure.
+  - **Q8 NA.** No preventive gate is new at this closure.
+  - **Q9 asked.** Witness tree against HEAD's tree; the CI run's head against the full SHA; the window script
+    refuses a baseline other than the register's.
+  - **Q10 asked.** The limits above and the "Not shown" list.
+  - **Q11 asked.** No input class was varied: one model, one request, a console product, Windows; CI adds one
+    Linux job for the check, not for the starts.
