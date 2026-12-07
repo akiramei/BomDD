@@ -4175,3 +4175,35 @@ changes:
       sub-agent's tool call. Not decided: watching manufacture inside the owner's session. No design is made in this
       filing; the text is 5.1 of ECO-129's order.
     producer: EQ-006
+  - id: ECO-131
+    title: one file that starts an AI on BomDD, and an initialisation that leaves an AI able to begin; a check that turns red when the entry goes stale
+    date: 2026-12-07
+    origin: improvement
+    status: filed   # 2026-12-07 filed on the user's two wishes and 「起票して進める」; the design did not converge in three rounds (3->0->1), so it is a filing only and manufacture waits for the user's word (order, converge receipt)
+    receipt_author_role: producer   # ECO-077 observation field
+    source: >
+      The user's wish (2026-12-07): handing an AI one file is enough for it to develop by BomDD, and running the
+      initialisation script of a BomDD project leaves a state in which an AI begins to work by BomDD. Behind it: asked
+      whether an AI pointed at this repository would keep the process, the producer answered no without reading the
+      onboarding material; the user said the material had been prepared so that an AI can start, and asked whether it is
+      not maintained. Counted the same day: method/onboarding/ has had no commit since 2026-09-02 while the playbook had
+      43, the product profile 32 and the tools 58; nothing in self-conformance names it; starting without an explainer
+      was measured in July on the kit of that time and not since, never with one file; the initialisation itself runs
+      and qualifies its equipment, and tells the person to run a command.
+    order_ref: bomdd/60-change-order-eco-131.md
+    affected_refs: [method/onboarding/bomdd-start.md, method/onboarding/ai-onboarding-pack.md, method/onboarding/working-with-ai.md, method/onboarding/new-project-checklist.md, README.md, AGENTS.md, method/tools/bomdd-init.py, method/tools/self-conformance.py, method/templates/product-profile/AGENTS.product.md, method/templates/product-profile/CLAUDE.product.md]
+    no_impact_prediction: "(before manufacture; frozen) inside allowed_paths only; nothing under method/templates/process-core/, no skill, no CI workflow, no playbook text, no product repository, no file of the user's own harness settings; the product's two templates only if the baseline of V2 fails."
+    diff_audit:
+      baseline: "2c0faf4"  # HEAD before this filing
+      allowed_paths: [method/onboarding/bomdd-start.md, method/onboarding/ai-onboarding-pack.md, method/onboarding/working-with-ai.md, method/onboarding/new-project-checklist.md, README.md, AGENTS.md, method/tools/bomdd-init.py, method/tools/self-conformance.py, method/templates/product-profile/AGENTS.product.md, method/templates/product-profile/CLAUDE.product.md, bomdd/60-change-order-eco-131.md, bomdd/60-change-register.yaml, bomdd/reports/eco-131-entry/]
+    required_gates: [V1, V2, V3, V4, V5]   # the order's machine copy (ECO-112 G1)
+    summary: >
+      W1 (measure): one file, method/onboarding/bomdd-start.md, leads an AI as far as the initialisation and the
+      product's own AGENTS.md; it is thin, and what ages (how long, what to do when cut off) is printed by the
+      initialisation itself. W2 (measure): in a fresh scaffold an AI told only what is wanted begins Phase 0; the
+      product's templates change only if a baseline run says so. W3 (stop): C21 fails when the file names an option or a
+      skill the initialisation does not have, when a pointing text no longer names the file, or when a source it was
+      read against has changed since its stamp. Not done: the rest of the onboarding folder; a self-contained method in
+      one file; anything in a product repository. Piece 1 makes the file, the messages, the check and the pointers
+      (three requests, 180 minutes) and comes back before any fresh AI is started.
+    producer: EQ-006

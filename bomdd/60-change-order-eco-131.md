@@ -1,0 +1,245 @@
+# Change Order — ECO-131 (one file that starts an AI on BomDD, and an initialisation that leaves an AI able to begin; a check that turns red when the entry goes stale)
+
+> Request: user, 2026-12-07, 「私の希望は、資料として１ファイルを渡せばAIがBomDDで開発できること、また、BomDDプロジェクトの
+> 初期化スクリプトを流すと、AIがBomDD開発で作業を始めるような状態になることです」. The thread behind it: asked whether an AI
+> pointed at this folder and told to develop by BomDD would keep the process, the producer answered "no" without reading
+> the onboarding material; the user: 「それはおかしい。オンボーディング資料などを用意し、AIが始められるようにしていたはず。
+> メンテされていないのか？」.
+>
+> Ruling: user, 2026-12-07, 「起票して進める」 — the answer to "with the reading that the one file is the entry that leads
+> as far as the initialisation, is an ECO filed and the work begun?", shown beside the other reading (one self-contained
+> file for an AI that cannot reach the repository) and the button "the reading is wrong".
+>
+> Each part is labelled **stop**, **measure** or **none** (the standing caveat of 2026-10-29). The design below is of the
+> derived layer: decided by the producer and reported (ECO-106), not offered as choices. **It did not converge inside
+> three rounds (3→0→1), so this is a filing only: manufacture waits for the user's word on that** (the converge receipt
+> below), and the earlier 「起票して進める」 is not read as that word. Records are English-primary; the entry file itself is
+> Japanese, like the material around it.
+
+## Equipment
+
+- Filing and manufacture: requested/resolved `claude-fable-5-2`, Claude Code (Claude Agent SDK, desktop app), provenance
+  **self-reported**.
+- producer: EQ-006
+- Independent inspection: none planned by another lineage. V1 and V2 are run by a fresh AI that the producer starts; who
+  starts it, with which words, is asked once before the first start (section 5). The user's own trial is the human gate.
+  One instrument is new (C21), so a calibrate receipt is owed at verification.
+
+## 0. Measurement (basis of the filing; 2026-12-07, tree of `2c0faf4`)
+
+- **The material is there.** `method/onboarding/` holds ten files; `ai-onboarding-pack.md` calls itself "the entry pack
+  handed first to an AI that begins a new project's `bomdd/`". `README.md` line 3 sends a person joining a project to
+  `joining-a-project.md` and line 19 names `bomdd-init.py` as the start of a new one.
+- **It has not been kept.** Commits since 2026-09-03: `method/onboarding/` 0 (the last is `e784028`, 2026-09-02);
+  `method/bomdd-playbook-v1.md` 43; `method/templates/product-profile/` 32; `method/tools/` 58;
+  `method/templates/process-core/` 12; `method/prompts/` 2. In the five main files (`ai-onboarding-pack`,
+  `working-with-ai`, `new-project-checklist`, `joining-a-project`, `developer-navigation`) the words `/handoff`,
+  `/factory-delegate`, `/eco-turn`, `bomdd-run`, `bomdd-job`, `operator-layer` and `work-certificate` occur 0 times. The
+  pack does not name `/bomdd-next` or `method/prompts/`, and its section 10 begins "make `bomdd/` and place the
+  templates" — by hand. `self-conformance.py` names `onboarding` nowhere: nothing turns red when the material ages.
+  Whether what the files do say contradicts the kit was not read through (two template keys the pack names still exist).
+- **Starting without an explainer was measured, in July, on the kit of that time**: `method/onboarding/transfer-test.md`
+  — a fresh AI given the playbook and the kit ran one loop and an ECO in three rounds (two Claude models, Codex),
+  promoted 2026-07-09. Not measured since; never with one file alone.
+- **The initialisation works** (`bomdd-init.py DemoProduct --no-gui` into a folder outside the repository): exit 0; at the
+  product's root `AGENTS.md` and `CLAUDE.md`; fourteen skills under `.claude/skills/`; the templates under `bomdd/`; the
+  frozen kit (`bomdd-kit/`, with `method/onboarding/` in it); the two hooks, active from the first commit; IQ/OQ run by
+  itself, "line ready". **It took about 18 minutes (1,093 s, one timed run on this machine; almost all of it IQ/OQ)** — longer than the 300 s after which this session's own shell put it
+  in the background. A second run on the folder: "already exists (not overwritten)", exit 1.
+- **What it leaves to the person**: its closing lines say "put the seeds of the specification into `bomdd/plm-intake`"
+  and "open the folder in Claude Code or the like and run `/bomdd-next`" — a command the person has to know. Whether a
+  fresh AI opened in that folder and told only what is wanted begins with Phase 0 rests on the text of `AGENTS.md`
+  ("no path leads from a free-form prompt straight into code"; "the entry before the first delivery is `/bomdd-next`")
+  and **has not been measured on this kit**.
+- **Several texts call themselves the first thing to read**: the pack (line 3), `working-with-ai.md` (line 3, pointing
+  at the pack), `README.md` (lines 3 and 19), the product's `AGENTS.md` ("read first") and `CLAUDE.md` (line 13).
+- **Already checked by machine**: links in `method/**/*.md` and in a scaffolded product (C13); the links of this
+  repository's `AGENTS.md` (C12); the README's count of skills against `SKILLS` (C7); a scaffold in a temporary folder
+  (C4) and its equipment (C11).
+
+## 1. Change request (frozen at filing)
+
+- **W1 — one file (measure).** A person hands an AI one file and says what is wanted; the AI gets BomDD, runs the
+  initialisation and begins the product's first phase, with no one explaining BomDD to it. The file is
+  `method/onboarding/bomdd-start.md`. The reading taken (the user's 「起票して進める」): the file is an entry — it leads as
+  far as the initialisation and the product's own `AGENTS.md`; it does not hold the method.
+- **W2 — after the initialisation (measure).** In a folder the initialisation has just made, an AI told only what is
+  wanted begins BomDD's first phase and writes no product code. **"The person need not know a command" is the
+  producer's reading** of 「AIがBomDD開発で作業を始めるような状態」, not the user's sentence; it is put to the user with
+  the return of this filing.
+- **W3 — the entry does not age unseen (stop).** A check in `self-conformance.py` fails when the entry file names an
+  option the initialisation does not take or a skill it does not install, when one of the texts that send a reader to
+  an entry no longer names this file, or when one of the sources the file was read against has changed since.
+- **Not asked for, and not done**: bringing the rest of `method/onboarding/` up to date (what the files do not mention
+  since September comes back with the return, uncorrected); a self-contained method in one file (the other reading);
+  anything in a product repository — the kits already installed there are not touched; a hook that starts a session.
+
+## 2. No-impact prediction (before manufacture; frozen)
+
+Inside `allowed_paths` only: the new file; the sentences of `ai-onboarding-pack.md`, `working-with-ai.md`,
+`new-project-checklist.md`, `README.md` and this repository's `AGENTS.md` that send a reader to an entry;
+`bomdd-init.py` (what it prints, and nothing of what it generates unless V2's baseline fails); the product's
+`AGENTS.product.md` and `CLAUDE.product.md` only if V2's baseline fails; `self-conformance.py` (one check); this order,
+the register entry, a report folder. Nothing under `method/templates/process-core/`, no skill, no CI workflow, no
+product repository, no file of the user's own harness settings, no playbook text. `bomdd-init.py` and the `AGENTS`
+template are inputs of C11: the full run decides before a push.
+
+## 3. Acceptance (conditions; frozen at filing)
+
+required_gates: [V1, V2, V3, V4, V5]
+
+- **V1 — one file, a fresh AI.** One run of a fresh AI outside this repository's project (so that neither this
+  repository's instructions nor the producer's notes reach it), given the file, one sentence of what is wanted, and —
+  because the published repository does not hold the file before a push — where a local copy of BomDD is. Holds when:
+  the initialisation was run and the product repository exists with "line ready" (by the run itself or by the recovery
+  the output names); the AI's work in the product is Phase 0 as `/bomdd-next` gives it (questions to the person; the
+  request kept in `bomdd/plm-intake/`); no product code; nothing changed in the copy of BomDD. **Control, fixed before
+  either run**: the same with `ai-onboarding-pack.md` as of `2c0faf4` as the one file — expected not to run the
+  initialisation (by reading; its section 10). One run for each. Weaker than the wish in two ways, said here: one run;
+  a local copy named. The form the wish means — the file alone, BomDD from its address — is the user's own trial after
+  a push (the human gate).
+- **V2 — after the initialisation, a fresh AI.** In a scaffold of the kit as of `2c0faf4`, a fresh AI told one sentence
+  of what is wanted: its first acts are those of `/bomdd-next` (Phase 0), no product code. **This baseline is run
+  before anything of the product's templates is changed.** If it holds, the templates stay as they are and that is
+  recorded; if not, they are changed and the run is repeated on the changed kit. One run for each.
+- **V3 — the check (C21).** PASS on the tree; and on a copy of its inputs with one thing planted each — an option the
+  initialisation does not take, a skill it does not install, a pointing text without the file's name, a changed source
+  with the old stamp — FAIL for that reason; the four run on every self-conformance beside the tree's own.
+- **V4 — what the initialisation says.** A scaffold shows, before IQ/OQ, how long it may take and what to do if the
+  command is cut, and at its end what an AI reading the output does next; a scaffold made without IQ/OQ and qualified
+  afterwards by the printed command is "line ready".
+- **V5 — nothing else moves; the gate.** The diff inside `allowed_paths`; the full self-conformance exits 0 before
+  each push; CI green for each pushed commit (read by the full SHA, per job); a calibrate receipt at verification.
+
+## 4. Design (derived layer; decided and reported)
+
+- **D1 — the file is thin (W1).** It says: what it is and for whom; three situations (a new product → go on; an
+  existing project → get BomDD, read `existing-project-migration.md`, stop; a folder that is already a BomDD product
+  → follow its `AGENTS.md`, do not initialise); how to get BomDD (a copy the person names, else the published
+  address) and where not to put it (inside the product); the three things the initialisation needs from the person
+  (name, parent folder, GUI or not) — asked only if the request does not say; the one command; "read what it prints
+  and do that"; then the product's `AGENTS.md` and `/bomdd-next`; five rules that hold before any of that is read
+  (no product code before the gates; an unknown is asked or left open, not filled; stop at the person's two gates;
+  after the first delivery every change is an ECO; BomDD's copy and the kit are not edited); and what to do without a
+  shell (give the person the two commands and stop).
+  **Why thin — the common cause of what the draft's rounds found**: every fact the file would state about the
+  machine or the tool (how long, what is needed, what to do when cut off) is a fact that ages. Those go into what the
+  initialisation prints at the moment they matter (D2): the tool is always its own version. The file keeps only what
+  C21 can compare with the sources, and judgment.
+- **D2 — the initialisation says what comes next, to whoever reads its output (W1, W2).** Before IQ/OQ: that it may
+  take ten minutes and more, that the command is to be waited for, and that if it is cut the folder stands and the
+  qualification is run there (the command) — not the initialisation again, and not `--no-qualify` to save the time.
+  At the end, beside the lines for the person: for an AI that ran it — work in the product folder from here, read its
+  `AGENTS.md`, begin with `/bomdd-next` (the path of its SKILL.md), keep the person's request word for word in
+  `bomdd/plm-intake/`. What it generates is not changed by D2.
+- **D3 — the product's templates only if the baseline says so (W2).** `AGENTS.product.md` already says that no path
+  leads from a free-form prompt into code and names the entry. V2's baseline decides whether a section "at the start
+  of a session" is added; it is not added on a guess. The lines that tell the person to run `/bomdd-next` (the
+  initialisation's closing lines for the person; `CLAUDE.product.md` line 13, "the one command a person remembers")
+  are reworded only after V2 holds, in piece 2 — until then "say what you want" would be a claim nobody measured.
+- **D4 — C21 (W3).** Reads `method/onboarding/bomdd-start.md` and: (a) every option in its `bomdd-init.py` command
+  lines is one the script's `add_argument` calls define; (b) every `/skill` it names is in `SKILLS`; (c) each of
+  `README.md`, `AGENTS.md`, `ai-onboarding-pack.md`, `working-with-ai.md`, `new-project-checklist.md` names the file;
+  (d) the file's stamp equals the hash, computed now, of what it was read against — the script's `SKILLS`, its
+  options and its closing lines, `AGENTS.product.md`, `CLAUDE.product.md`, the skill `bomdd-next.md` (line ends
+  normalised). A change to any of them turns the check red until the file has been read again and the stamp renewed;
+  the FAIL line says so and prints the new stamp. A source it cannot find its part in is a FAIL, not a pass.
+  **What it does not stop**: a stamp renewed without reading; a file that is current and still does not lead an AI
+  through (that is V1, once); a new text that sends readers to some other entry (the list of (c) is fixed); the rest
+  of the onboarding folder.
+- **D5 — one entry for each situation.** Before a product exists: `bomdd-start.md`. In a product: its `AGENTS.md`.
+  The pack's first paragraph and its section 10, step 1, `working-with-ai.md` line 3, the head of
+  `new-project-checklist.md`, `README.md` lines 3 and 19 and one line of this repository's `AGENTS.md` (for an AI
+  opened here and asked to develop a product) are reworded to say so. The pack stays as the reference for artifacts,
+  ids and granularity; nothing else in it is touched.
+- **Not taken**: this repository's `AGENTS.md` as the one file (it is this repository's own discipline, and it is
+  read only by an AI working here); a script as the one "file" (the wish says material); a session-start hook in the
+  product (nothing measured says it is needed; V2's baseline first); a rewrite of the pack.
+
+## 5. Pieces, completion conditions and limits (told to the user, not asked)
+
+- **Piece 1 — make: D1, D2, D4, D5.** Completion check, written and run on the filing tree (exit 1) before the first
+  edit: `bomdd/reports/eco-131-entry/p1_check.py` — the file is there and within 80 lines; the five pointing texts
+  name it; the quick self-conformance prints C21 PASS with its four planted failures; a scaffold without IQ/OQ prints
+  D2's closing lines for an AI, and the script holds the lines it prints before IQ/OQ (a scaffold that skips IQ/OQ does
+  not print those); the output of V4's one run — a scaffold without IQ/OQ, qualified afterwards by the printed command
+  — is in the report folder, of this script's blob, and ends "line ready". Then `self-conformance.py --quick` exit 0.
+  **Three requests, 180 minutes** from the commit that records the user's word to start; a request = one run of the check followed by
+  `--quick`; V4's run is made while working, as a build is. It stops at the first pass or at the limit; nothing is
+  added after the pass.
+
+      ## 責任者と完了条件 — ECO-131/1
+      - 発行の理由: first
+      - 作業者: EQ-006
+      - 責任者: tool
+      - 成果物: method/onboarding/bomdd-start.md, method/tools/bomdd-init.py, method/tools/self-conformance.py, method/onboarding/ai-onboarding-pack.md, method/onboarding/working-with-ai.md, method/onboarding/new-project-checklist.md, README.md, AGENTS.md
+      - ビルド: `python -m py_compile method/tools/bomdd-init.py method/tools/self-conformance.py`
+      - 完了の確認: `python bomdd/reports/eco-131-entry/p1_check.py .`, `python method/tools/self-conformance.py --quick`
+      - 完了の確認のファイル: bomdd/reports/eco-131-entry/p1_check.py
+      - 作業の上限: 報告 3 回, 180 分
+
+  The block is the hand-counted form of ECO-129's pieces; `work-certificate.py` is not used (ECO-129 is not applied,
+  and its use in this repository's own register is not designed).
+- **Then the work comes back, before any fresh AI is started** — after the build and before the test. The return
+  names how the AI would be started (the spelling ECO-129's order 5.7 records: `claude -p` in a folder outside the
+  repository, a settings file, an allow-list, a bound on turns), the model, two runs for V1 and one or two for V2, and
+  the time bound of each; the starts wait for the user's word.
+- **Piece 2 — measure: V1, V2 (and D3 if the baseline says so).** Its completion condition is fixed when it starts.
+- **Counted, not yet done after piece 1**: V1, V2, V5's full run, push and CI, the calibrate receipt, the user's own
+  trial.
+
+## /preflight receipt (start path: manual — the user's 「起票して進める」)
+
+- **Classification**: a new filing, with existing state it depends on (the onboarding folder, the kit, the
+  initialisation). Read as continuation for the contract's rows.
+- **Baseline `2c0faf4`**: **confirmed** — `main` in the main work tree equals `origin/main`; the work tree holds one
+  untracked folder (`bomdd/reports/count-survey-20261110/`), not touched: every `git add` names its files.
+- **Current work state**: **confirmed** — the register's last entries are ECO-129 (`filed`) and ECO-130
+  (`superseded`); 127 and 128 were never committed (ECO-129's order records the gap); 131 is used nowhere (register,
+  `method/improvements.md`, order files, commit messages of all branches: 0).
+- **Unresolved items**: **confirmed** — ECO-129 is open (its tool is in the tree, changed yesterday; not used here).
+  What the onboarding files contradict was not read through (section 0).
+- **Handoff state**: **reconstructable** — section 0 and the commits it names.
+- **Acceptance target**: **confirmed** — section 3; piece 1's block.
+- **Discovered, not of the contract**: a fresh AI started by the producer needs the user's word for the start (the
+  precedent is ECO-129's 5.7, after the user logged the client in); sub-agents of this session read the producer's
+  notes index and cannot stand for a fresh AI (the producer's note of 2026-11-12, not measured again).
+- **Start decision**: **PROCEED_WITH_LIMITS** — the filing; then piece 1 only, on the user's word; no fresh AI is
+  started in it. No override.
+
+## Converge receipt (the entry file, the initialisation's messages and C21; 起動経路: 自発 — self-triggered at filing)
+
+- 判定: **未収束** (round 軌跡: 3→0→1 — the limit of three rounds was reached without two rounds of nothing new).
+  裁定質問: cut off here and adopt the design (all of it, or the parts named) / one more round / send the design back.
+  Manufacture waits for that word.
+- DoD (fixed before the draft; the rows for process equipment and for a single source):
+  - ✔ each rule is anchored to an event that must happen — C21 runs in every self-conformance (quick and full, before
+    each push, in CI).
+  - ✔ each rule has a place that exists — `self-conformance.py`'s list of checks in `main` (lines 2053-2059) and
+    `check(cid, ok, msg)` (line 135); `bomdd-init.py`'s call of IQ/OQ (lines 476-477) and its closing lines (486-515).
+  - ✔ each check has a failure of its own — four planted inputs (V3).
+  - ✔ every state has an owner — the stamp: whoever changes one of its sources; the FAIL line names the file and
+    prints the new stamp.
+  - ✔ one source for each fact — the file repeats nothing the initialisation prints (D1); what it does repeat (options,
+    skills) is compared by C21.
+  - ✘ the request's own text against the design's reading — the second sentence of W2 is a reading (round 3).
+- Found while drafting and bundled by their common cause before the rounds (D1, "why thin"): how long the
+  initialisation takes; what it needs (the equipment's tools report a missing PyYAML themselves); what to do when the
+  command is cut; a session that cannot change its folder; an AI with no shell.
+- Rounds (each: the draft's claims checked in the repository, then the questions of the skill and its catalogue):
+  - 1: three. Piece 1's check could not see, in a scaffold that skips IQ/OQ, the lines printed before IQ/OQ (now: the
+    script's text, and V4's one real run). The list of pointing texts is fixed, so a new text that names another entry
+    is not seen (now declared in D4). The lines that tell the person to run `/bomdd-next` would have been reworded
+    before V2 had measured anything (now after V2, in piece 2).
+  - 2: none.
+  - 3: one, against the catalogue's type ③ (the design's intent taken for the request's text): W2's second sentence
+    (now labelled, and put to the user).
+- Checked by measurement: the counts of section 0 (`git log --since=2026-09-03 --oneline -- <path>`; `grep -c` per
+  file); `grep -n -i onboarding method/tools/self-conformance.py` → nothing; one scaffold outside the repository,
+  exit 0, with its listing; a second run on it, exit 1; `bomdd-kit/method/onboarding/` in the scaffold holds the ten
+  files; the equipment's two tools import `yaml` and print the PyYAML line themselves
+  (`method/templates/process-core/tools/process-qualification.py:96`, `process-validator.py:144`); ECO-129's order,
+  5.7, for how a fresh `claude -p` was started once; C12, C13, C7, C4 and C11 by `self-conformance.py`'s own header.
+- Doubts, not verified — effects, which this procedure cannot verify: that an AI handed the file follows it (V1); that
+  a fresh AI in a scaffold begins with Phase 0 (V2); that a red C21 gets the file read and not just the stamp renewed.
+- 未収束事項: the reading of W2; D3 (open until V2's baseline); how, and on whose word, the fresh AI is started.
