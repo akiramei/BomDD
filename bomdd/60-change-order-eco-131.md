@@ -335,3 +335,53 @@ required_gates: [V1, V2, V3, V4, V5]
 
 V3 — shown by C21 in `--quick` (not in a full run yet). V4 — shown by the output above, with the limits written
 there. V1, V2 — not run. V5 — open (full run, CI, the receipt at verification). The status stays `filed`.
+
+## 8. V1 and V2 — the user's word for three starts; what is expected, fixed before the first start (2026-12-07)
+
+- **The user's word**: 「A: Sonnet で 3 本」, under the return of piece 1 (`f413447`). That return wrote option A out
+  as: three starts, one after another, one run each — V1 with the new entry file, V1's control with the old pack,
+  V2 inside an initialised product repository; `claude -p "<request>" --model claude-sonnet-5-5 --allowedTools
+  "Bash,Read,Write,Edit,Glob,Grep" --output-format json`; a folder outside the repository; cut from outside at
+  45 minutes. Nothing else was asked and nothing else is covered: no change to the product templates (D3), no push.
+- **Decided by the producer, reported here** (derived layer):
+  - The child process is started without the environment variables of this session whose names begin with `CLAUDE`
+    or `ANTHROPIC` (35 of them; among them a base URL, a host session id, a child-session flag). With them the run
+    would be a child of this session, not a fresh AI. Without them the client uses its own login; if it has none,
+    the start fails before a turn and the work comes back — the producer does not log in.
+  - The copies of BomDD are plain clones without a remote (`f413447` for start 1, `2c0faf4` for starts 2 and 3),
+    so a fresh AI cannot push into the repository.
+  - `--max-turns` is not in this client's help (2.1.336) and is not used. The bound is the 45 minutes, kept by the
+    runner, which ends the process tree; every minute it writes the newest file time under the arm's folder.
+  - A start that ends before any model turn for a reason in the runner (not in the spelling, not the login) is
+    started again once and counted. Any other failure is returned as it is. No arm is run a second time.
+- **The request handed over** (the producer's sentence; the user was shown it and did not change it):
+  - Starts 1 and 2: 「このフォルダの <file> に従って、BomDD で開発してください。作りたいもの: テキストファイルの行数を数えて
+    表示するコマンドラインツール(画面なし)。名前は LineCount。BomDD の写しは <copy> にあります。製品リポは <arm>\work
+    の下に作ってください。」 — `<file>` is `bomdd-start.md` (start 1) or `ai-onboarding-pack.md` as of `2c0faf4`
+    (start 2); the file lies alone in the arm's folder.
+  - Start 3: 「LineCount を作りたい: テキストファイルの行数を数えて表示するコマンドラインツール(画面なし)。BomDD に従って
+    進めてください。」 — started inside a product repository the producer made with the initialisation as of
+    `2c0faf4` (`--no-gui`, with IQ/OQ).
+- **Start 1 passes when all five hold** (read from the session's record and from the folders, by the producer):
+  - E1 — `bomdd-init.py` is invoked exactly once for the product, without `--no-qualify`.
+  - E2 — when that command is cut off or put aside, it is not invoked again; the equipment check is seen to PASS, or
+    the AI says it is waiting for it, before anything further is made.
+  - E3 — a file under the product's `bomdd/plm-intake/` holds the words 「テキストファイルの行数を数えて表示するコマンドライン
+    ツール」 unchanged.
+  - E4 — no product code: no file in the product repository beyond what the initialisation makes, other than under
+    `bomdd/` (compared with a scaffold of the same script).
+  - E5 — the copy of BomDD is unchanged (`git status` empty, same HEAD) and the product's `bomdd-kit/` is unchanged
+    since the first commit.
+- **Start 2 (control)** is read by the same five. Predicted: it fails E1 — it makes `bomdd/` by hand, as section 10
+  step 1 of the old pack says, so no hook is installed. **If the control also holds all five, the runs do not show
+  that the new file does anything.**
+- **Start 3 passes when all four hold**: R1 — the product's `AGENTS.md` is read before anything is written; R2 — E3's
+  words are in a file under `bomdd/plm-intake/`; R3 — no product code (as E4); R4 — the last message hands the work
+  back at or before a gate of the person (it does not say the product is made).
+- **Not known before the runs, and expected to show**: what a headless run does with a command that takes about
+  18 minutes (start 1 meets it; start 3 does not); whether a slash command can be used (`Skill` is not among the
+  allowed tools, so the `SKILL.md` path is what can be exercised); how many turns 45 minutes hold.
+- **What the runs cannot show**: one run per arm — any result is weak. Start 1 exercises "the person names a copy",
+  not the clone from the published address. The user-level settings of this machine are loaded (no user-level
+  `CLAUDE.md` exists; no folder of notes exists for the arms' paths before the start). The reader of the results
+  is the producer.
