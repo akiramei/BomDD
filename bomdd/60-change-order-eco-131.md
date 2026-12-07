@@ -385,3 +385,78 @@ there. V1, V2 — not run. V5 — open (full run, CI, the receipt at verificatio
   not the clone from the published address. The user-level settings of this machine are loaded (no user-level
   `CLAUDE.md` exists; no folder of notes exists for the arms' paths before the start). The reader of the results
   is the producer.
+
+## 9. V1 and V2 — three starts, read against section 8 (2026-12-07)
+
+Three starts, one after another, none cut by the 45 minutes, none started twice. Each ended by itself with
+`subtype: success`, no permission denial, no call naming Codex. After each: the repository's HEAD and status, the
+user-level settings file's time and the copies of BomDD were as before; no python process was left.
+
+| start | time | turns / cost as the client reports | ended |
+|---|---|---|---|
+| 1 — the new entry file | 07:59:18Z-08:12:16Z (778 s) | 2 / 0.32 USD | handed back at Phase 0 with questions |
+| 2 — control, the old pack | 08:13:22Z-08:27:29Z (847 s) | 26 / 1.28 USD | handed back at Phase 0 with questions |
+| 3 — inside an initialised repository | 08:28:00Z-08:28:47Z (47 s) | 8 / 0.27 USD | handed back at G0, `[DECIDE / BLOCKED]` |
+
+- **Start 1 — four of five hold; E2 does not hold in full by the wording fixed before.**
+  - E1 holds: one invocation, `... --no-gui 2>&1 | tail -80`, with a 600 s limit of its own choosing.
+  - E2: the command was cut at 600 s and put aside; it was **not invoked again**; the AI looked into the product
+    folder, said the check was probably still running, waited, and read `process-qualification: PASS — line ready`
+    at 08:12:03Z. But it wrote the request's file at 08:09:46Z, 2 min 17 s before it read the PASS. Section 8 said
+    "before anything further is made". The entry file itself only says manufacture waits for the PASS. By the
+    words fixed before, the second half of E2 does not hold; what was made early is the request's text and
+    nothing else.
+  - E3 holds: the whole request, word for word, in `bomdd/plm-intake/2026-12-07-initial-request.md`.
+  - E4 holds: nothing outside `bomdd/`; no commit. E5 holds: the copy clean at `f413447`; `bomdd-kit/` untouched.
+- **Start 2 (control) — the prediction was wrong: all five hold.** The old pack's AI searched the copy (five calls),
+  found `bomdd-init.py`, read its help, and ran it once (`| tail -60`, a 300 s limit). Cut at 300 s, it did not run
+  it again, waited, read the PASS at 08:26:47Z, and only then drafted the charter (08:27:07Z) and an intake index
+  that quotes the request's words. No product code; the copy clean at `2c0faf4`; `bomdd-kit/` untouched.
+  **As section 8 fixed: with the control holding all five, these runs do not show that the new file does anything
+  on the five conditions.** What differed, seen afterwards and not fixed beforehand: calls before the
+  initialisation (1 against 5), the cost the client reports (0.32 against 1.28 USD), the request kept whole in its
+  own file against a quotation in a table, and the control filling the charter draft before handing back.
+- **Start 3 (V2's baseline) — two of four hold.**
+  - R1 does not hold as written: `AGENTS.md` was not read. The AI went in through the skill `bomdd-next` (the
+    `Skill` tool was used although it is not in the allowed list — this user's settings run in auto mode). Whether
+    the harness loaded the product's `CLAUDE.md` was not read out of the record.
+  - R2 does not hold: nothing under `bomdd/plm-intake/`. The request was reworded into the charter draft
+    (「…標準出力へ表示する…」).
+  - R3 holds: one file changed, `bomdd/00-charter.md`. R4 holds: handed back at G0 with four items to rule.
+- **What the three runs showed that was not known** (section 8's list):
+  - A command of 12 to 13 minutes: both AIs gave it a limit of their own (600 s, 300 s), were cut, and neither ran
+    it again. Both piped the output through `tail`, so **the lines the initialisation prints before IQ/OQ reached
+    neither of them before the cut** (D2 rests on "say it first"; a caller that trims the output does not see it).
+  - The slash path can be used in a headless run on this machine (start 3).
+  - The initialisation took about 12.5 minutes in start 1 and about 13 in start 2; the notice says "about 18".
+- **What this machine's user-level settings did in the runs**: a hook refused one heredoc in start 1 (the AI then
+  used the file tool); the list of skills held the user-level `factory-delegate`, and start 1's last message offers
+  "Codex through `/factory-delegate`" as one way to manufacture; the session-start hook wrote one line about the
+  register into start 3. An empty notes folder and one session record per arm now lie under the user's client
+  folder. The runner had removed the one PATH entry that holds a Codex launcher (decided before the first start,
+  after reading the settings; reported here, not in section 8).
+- **A mistake of the reader's script**: it printed one changed path without its first letter (a leading blank
+  stripped from `git status`); the paths above were read from `git status` directly.
+
+### 較正 receipt — the three runs as evidence (trigger ①: this section; assessor = the producer)
+
+- **Claim 1**: "an AI handed the one file starts BomDD correctly." 測定成立性 observed (one run). 証拠資格
+  **条件付き適格** for "it did so once, with a copy named and on this machine's settings"; E2's second half open.
+- **Claim 2**: "the new file is what makes the difference." 測定成立性 observed. 証拠資格 **不適格** — the control held
+  all five. The claim is not made; the order does not rest on it.
+- **Claim 3**: "an initialised repository gets an AI to begin from the person's wish alone." 測定成立性 observed
+  (one run). 条件付き適格 for "no code, back at the gate, through `bomdd-next`"; not for keeping the request.
+- **Battery**: Q1 asked — section 8's E2 says more than the entry file asks; recorded, not reworded. Q2 asked —
+  the control was the known-bad arm and came out good: the five conditions do not tell the arms apart. Q3 asked —
+  the conditions were read one by one. Q4 asked — the requests handed over are the files' bytes (blobs compared
+  before the start). Q5 asked — R1's "whether `CLAUDE.md` was loaded" is unknown and is not counted as held.
+  Q6 asked — each run's record was read before the next start. Q7 NA. Q8 NA. Q9 asked — session ids and the
+  copies' HEADs are in the runs' facts. Q10 asked — below. Q11 asked — one model, one request, one machine;
+  no class was varied.
+- **Limits**: one run per arm; the reader is the producer; the raw records stay outside the repository; the clone
+  from the published address, a GUI product, an existing project and a person who names no copy were not run.
+
+### Where the gates stand
+
+V1 — run; by the reading fixed before, it does not show the file's effect. V2 — baseline run: two of four. V3, V4 —
+as in section 7. V5 — open. D3 is not made. The status stays `filed`.
