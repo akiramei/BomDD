@@ -460,3 +460,27 @@ user-level settings file's time and the copies of BomDD were as before; no pytho
 
 V1 — run; by the reading fixed before, it does not show the file's effect. V2 — baseline run: two of four. V3, V4 —
 as in section 7. V5 — open. D3 is not made. The status stays `filed`.
+
+## 10. D3 — the user's ruling: not made (2026-12-07)
+
+- **The user's word**: 「A: 作らない」, the first button under the return of the three starts (`c442f50`). That return
+  wrote option A out as: D3 is not made — on one run each, both wishes showed as behaviour (the AI handed the one
+  file initialised and stopped at the gate; the AI inside an initialised repository began from the wish alone and
+  stopped at the gate), and the design rewords the person's lines only after V2 holds, which held two of four.
+  Beside it: B, make D3 for the one missing point only (the request kept under `bomdd/plm-intake/`); C, measure
+  again before deciding.
+- **So**: the product's templates and the closing lines for the person stay as they are. The request not being
+  kept word for word in an initialised repository (section 9, R2) is known and left.
+- **What the user was told in that return and section 9 does not hold** (written here as the ground of the ruling,
+  not as a correction of section 9):
+  - Start 2, the control, was not Sonnet alone. This machine's settings give a headless run an advisor tool backed
+    by another model; start 2 called it once at 08:19:07Z, just after the initialisation was cut. The advice
+    cannot be read. Of the 1.28 USD the client reports for start 2, 0.69 is that model's. Starts 1 and 3 did not
+    call it.
+  - Start 1's "2 turns" in section 9's table counts the last leg only (16 assistant messages in the record); its
+    cost covers the whole run.
+  - Section 8 said only the `SKILL.md` path could be exercised. That was wrong: under auto mode the allowed list
+    does not bound the tools, and start 3 used the skill tool twice.
+- **Where the order stands**: D1, D2, D4, D5 made (section 7); D3 not made by ruling; V1 and V2 run with the
+  results of section 9; V3, V4 as in section 7; V5 open (full run, push, CI, the receipt at verification). Not
+  pushed. The status stays `filed`.
