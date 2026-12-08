@@ -18,6 +18,9 @@
 > **Ruled 2026-12-09 (section 7)**: 「問一打ち切り採用」 — the design is adopted as it stands, all of it; D5 in the
 > user's words 「削除はせずに削除可能なファイルを報告する」, and D3's DECIDE line is worded to it. Manufacture is cleared;
 > piece 1 starts after the user has seen that rewording.
+>
+> **Piece 1 made 2026-12-09 (section 8)** on the user's 「部品 1 を作る」: the tool, C22 and the `AGENTS.md` section;
+> the completion check 5/5 on the second of three requests. V3, V4 and V5 are not done.
 
 ## Equipment
 
@@ -280,6 +283,56 @@ The user's answer to the three questions, word for word: 「問一打ち切り�
   the filing as it was. This record is a fifth commit; it adds the user's words above and the counts of ViewTube's
   folder — no new kind of public content.
 - **Manufacture**: cleared by Q1. Piece 1 starts after the user has seen D3's rewording.
+
+## 8. Manufacture — piece 1 (2026-12-09)
+
+Started on the user's 「部品 1 を作る」 — the answer to 「ECO-132 の部品 1 を作り始めますか?」, asked after section 7 was shown.
+
+- **/preflight receipt** (start path: 自発 — the continuation of a filed ECO): classification continuation. Baseline
+  `eae6107` **confirmed** (`main` equal to `origin/main`; the untracked `bomdd/reports/count-survey-20261110/` not
+  touched — every `git add` names its files). Current work state **confirmed** (ECO-132 `filed`, the rulings in
+  section 7). Unresolved items **confirmed** (round 3's finding; V4's choice between `ask` and `deny`). Acceptance target
+  **confirmed** (section 5's check). Discovered: the session's folder had moved into the push worktree; it was moved
+  back to the main folder before the first edit. Start decision **PROCEED**; no override.
+- **The completion check on the filing tree** (`eae6107`, 08:43 +09:00): `p1_check.py` 0/5, exit 1. Its first run ended
+  in a `UnicodeEncodeError` (the cp932 console) — an exit 1 that was not a red; the check's output was set to UTF-8 and
+  it was run again, before the first edit.
+- **Request 1** (08:45-08:48): 4/5. Item 5: `--quick` exit 1 with C22 PASS — C13 failed on `AGENTS.md`'s link to the
+  new tool, because C13 reads the tracked set (`git ls-files`) and the tool was not yet added. Not a defect of the tool.
+- **Request 2** (08:51-08:53), after `git add` of the named files: **5/5, exit 0**. Two of three requests; about 10 of
+  the 120 minutes.
+- **Made**:
+  - `method/tools/disk-floor-hook.py` (D1-D3): the hook (the event from the input; the working folder's drive and
+    `tempfile.gettempdir()`'s, one per distinct drive; `--warn-gib` / `--floor-gib`), `--check [--settings PATH]` and
+    `--selftest`. The two settings entries are in its head comment, for V3. It reads only free space and deletes nothing.
+  - `method/tools/self-conformance.py`: `c22_disk_floor` (D4) — the tool's `--selftest`, read as C20 reads its tools;
+    never `--check`.
+  - `AGENTS.md`: the section 空き容量の表示と下限(ECO-132), after ECO-124's.
+- **V1 — met.** `--selftest` PASS, 28 arms. Known-bad 11: under the floor → `ask`; the temporary folder's drive under
+  the floor → `ask`; just under the floor (29.99) → `ask`; a floor from the command line → `ask`; under the warning
+  level → the disk and DECIDE lines, no floor line; under the floor → disk, DECIDE and floor lines; two drives with the
+  temporary one under the floor → two disk lines and its floor line; an unreadable drive → not measured; a broken
+  command line → not measured; no PreToolUse entry → the line says "no"; `--check` with no PreToolUse entry / another
+  matcher / an unreadable file → 1, 1, 2. Known-good 17: PreToolUse prints nothing above the warning level, between
+  the two levels, exactly at the floor, on an unreadable drive, on an unexpected error, on a broken command line, and
+  on four inputs that are not a SessionStart or PreToolUse payload; above the warning level the start prints one line
+  with the values in effect; thresholds from the command line are printed; one drive named twice → one line; an entry
+  under another matcher is named so; `--check` with both entries → 0; the real drive of a folder and of a path inside
+  it are one; by default the real temporary folder's drive is watched. The three planted defects (the comparison
+  turned, `allow` printed above the floor, the temporary folder's drive dropped) each make it exit 1 (`p1_check.py`
+  item 2). C22 PASS in `--quick`.
+- **V2 — met** (`bomdd/reports/eco-132-disk-floor/v2-real-machine.json`): one drive, because the working folder and
+  the temporary folder are both on C:. Printed 120.6 GiB free of 951.6; `shutil.disk_usage` 120.561 of 951.646.
+  `--floor-gib 221` → `ask`; the defaults → nothing. 20 PreToolUse calls, median 74.6 ms (section 0's estimate was
+  about 128 ms, from five bare starts). Free space was 130.3 GiB at the filing (section 0) and 120.6 here; the 9.7 GiB
+  is not investigated.
+- **Differences from section 4, decided in manufacture**:
+  - The start line's entry state has four values, not D3's two: yes / yes, other matcher / no / unreadable — a "no"
+    for an entry under another matcher would mislead.
+  - The DECIDE line also appears under the floor when the floor is set above the warning level.
+  - `--check` exits 0 / 1 / 2 (installed / not / unreadable), as the dwell hook's does.
+- **Not done** (counted): V3 (installation, on the user's word), V4 (two short interactive sessions with the user at
+  the prompt), V5 (the full run, the push and CI, the diff audit), the calibrate receipt. Round 3's finding stays open.
 
 ## /preflight receipt (start path: manual — the user's 「段 2 に進む」)
 

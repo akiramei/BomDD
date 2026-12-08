@@ -1,0 +1,47 @@
+{
+  "measured_at": "2026-12-08T23:51:07+00:00",
+  "session_start_stdout": "disk: C:\\ 120.6 GiB free of 951.6 GiB (warn under 50, floor 30; PreToolUse entry in ~/.claude/settings.json: no)\n",
+  "session_start_exit": 0,
+  "compared": [
+    {
+      "drive": "C:\\",
+      "printed_free_gib": 120.6,
+      "disk_usage_free_gib": 120.561,
+      "printed_total_gib": 951.6,
+      "disk_usage_total_gib": 951.646
+    }
+  ],
+  "pretool_floor_above_free": {
+    "floor_gib": 221.0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"ask\", \"permissionDecisionReason\": \"Disk floor (ECO-132): C:\\\\ has 120.6 GiB free, under the floor of 221 GiB. Free space first: a cleanup command may be allowed here, or free space in your own terminal.\"}}",
+    "exit": 0,
+    "decision": "ask"
+  },
+  "pretool_defaults": {
+    "stdout": "",
+    "exit": 0
+  },
+  "pretool_20_calls_ms": [
+    81.0,
+    87.3,
+    71.6,
+    67.4,
+    70.3,
+    75.7,
+    78.9,
+    69.7,
+    73.7,
+    70.3,
+    70.4,
+    80.2,
+    82.1,
+    76.2,
+    72.8,
+    72.5,
+    69.7,
+    75.4,
+    75.6,
+    83.1
+  ],
+  "pretool_median_ms": 74.6
+}

@@ -65,6 +65,19 @@
 `DECIDE` 行に載った項目は、そのセッションの最初の handoff で人に尋ねる(再開 / 待ちの理由を書く / 一時停止 /
 取り下げ・置き換え — 後の 3 つは人の判断)。`backlog` 行はセッションごとには尋ねない(規則の正本= playbook §8)。
 
+## 空き容量の表示と下限(ECO-132)
+
+Claude Code では、ユーザー設定に入れた hook([method/tools/disk-floor-hook.py](method/tools/disk-floor-hook.py))が、
+セッションの開始・再開・clear・compact・fork のたびに、作業フォルダと一時フォルダのドライブの空きを文脈に出す
+(既定は警告 50・下限 30。単位は GiB で、Windows が「GB」と表示するもの)。
+`DECIDE` 行が出たら、そのセッションの最初の handoff で、消してよい作業の出力を、置き場(消してよいと決めたフォルダの直下)か
+commit 済みの判定で挙げて報告する — 大きさを測るためにファイルを歩かない。この道具は何も消さない。
+下限を切ると、書き込みのできる道具(Bash・PowerShell・Write・Edit・NotebookEdit・filesystem と terminal の MCP)の呼び出しごとに、
+許可の確認で人の「はい」を待つ(`ask`。`allow` は出さない。道具自身の失敗は呼び出しを通す)。
+入れ方は道具の先頭のコメント、入っているかは `python method/tools/disk-floor-hook.py --check`、自己テストは C22。
+限界: hook を入れた機械の Claude Code だけに届く(他のハーネス・すでに走っている処理・人のコマンドには届かない)。
+auto モードで `ask` が呼び出しを止めるかは未測定(ECO-132 V4)。
+
 ## 正本の所在
 
 | 対象 | 正本 |

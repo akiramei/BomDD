@@ -2021,6 +2021,22 @@ def c20_loop_instruments() -> None:
               + (m.group(0) if m else f"件数行なし(exit {p.returncode}): {(p.stdout + p.stderr).strip()[-120:]}"))
 
 
+def c22_disk_floor() -> None:
+    """C22(ECO-132)— disk-floor-hook.py の selftest を毎回走らせる(C20 と同じ決まり)。
+
+    `--check` は走らせない: ユーザー設定(リポの外の状態)を読むため、CI と手元で結果が分かれる(ECO-020 の理由)。
+    """
+    tool = ROOT / "method" / "tools" / "disk-floor-hook.py"
+    if not tool.is_file():
+        check("C22", False, f"道具がない: {tool.relative_to(ROOT)}(欠測は FAIL)")
+        return
+    p = run([sys.executable, str(tool), "--selftest"])
+    m = re.search(r"selftest PASS.(\d+) 腕: known-bad (\d+)・known-good (\d+)", p.stdout)
+    ok = p.returncode == 0 and bool(m) and int(m.group(2)) > 0 and int(m.group(3)) > 0
+    check("C22", ok, "disk-floor-hook.py selftest(既知の良品+既知の不良・腕 0 本は合格ではない)— "
+          + (m.group(0) if m else f"件数行なし(exit {p.returncode}): {(p.stdout + p.stderr).strip()[-120:]}"))
+
+
 # --- C21 入口ファイル(ECO-131)---------------------------------------------------------------
 C21_START = "method/onboarding/bomdd-start.md"
 C21_POINTERS = ("README.md", "AGENTS.md", "method/onboarding/ai-onboarding-pack.md",
@@ -2185,7 +2201,7 @@ def main() -> int:
                   ("C15", c15_deprecated_refs), ("C16", c16_converge_receipt),
                   ("C17", c17_calibrate_receipt), ("C18", c18_prepush_witness),
                   ("C19", c19_bom_structure), ("C20", c20_loop_instruments),
-                  ("C21", c21_entry_file)]
+                  ("C21", c21_entry_file), ("C22", c22_disk_floor)]
         if a.dotnet:
             checks.append(("C9", c9_dotnet))
         if a.quick:
