@@ -4227,7 +4227,7 @@ changes:
     title: free disk space shown at every session start, and a floor under which Claude Code's writing tools wait for the human; deleting working outputs stays the human's word
     date: 2026-12-09
     origin: improvement
-    status: filed   # 2026-12-09 filed on the user's 「段 2 に進む」; filing only - the design is not converged (13 -> 4 -> 1) and manufacture waits for the user's word on that and on D5 (deletion)
+    status: filed   # 2026-12-09 filed on the user's 「段 2 に進む」; not converged (13 -> 4 -> 1); ruled 2026-12-09 (order section 7): 「問一打ち切り採用」 (all of it) and D5 「削除はせずに削除可能なファイルを報告する」; piece 1 not started
     receipt_author_role: producer   # ECO-077 observation field
     source: >
       The user's prompt of 2026-12-08: pixel comparison of captures uses a great deal of disk and verification time, and
@@ -4252,10 +4252,10 @@ changes:
       (Bash, PowerShell, Write, Edit, NotebookEdit, the filesystem and terminal MCP tools), prints "ask" under the floor
       (30) so that each call waits for the human's yes; it never prints "allow"; its own failure lets the call proceed. If
       V4 shows that "ask" does not hold a call, it turns to "deny". C22 runs its selftest. W3 (none): nothing is deleted;
-      whether deletion stays the human's word each time (B1; new under it are only the display and the floor) or a
-      product's declared-disposable folder gets a standing word (B2; no machine anchor until a product's ECO wires it) is
-      the user's; neither is recommended. Not done: a capture script's own check (the products' part);
+      D5 ruled 2026-12-09 in the user's words 「削除はせずに削除可能なファイルを報告する」 - no standing word deletes (B2 not
+      taken), and the DECIDE line asks for the deletable outputs to be reported by place or by a committed verdict,
+      without walking them for sizes. Not done: a capture script's own check (the products' part);
       folder sizes; R7's volume of images; the dwell hook. Shares the mechanism and the reach limits of ECO-103 proposal 3
       (declined) and differs in what it binds (a resource, every session) and in having three cases; that proposal is not
-      reopened. Not converged (13 -> 4 -> 1).
+      reopened. Not converged (13 -> 4 -> 1); adopted as it stands on the user's 打ち切り採用 (2026-12-09).
     producer: EQ-006

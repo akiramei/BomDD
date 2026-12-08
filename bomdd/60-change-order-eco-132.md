@@ -14,6 +14,10 @@
 > (13→4→1), so this is a filing only**: manufacture waits for the user's word on that (the converge receipt), and
 > 「段 2 に進む」 is not read as that word. Each part is labelled **stop**, **measure** or **none** (the standing caveat of
 > 2026-10-29). Records are English-primary.
+>
+> **Ruled 2026-12-09 (section 7)**: 「問一打ち切り採用」 — the design is adopted as it stands, all of it; D5 in the
+> user's words 「削除はせずに削除可能なファイルを報告する」, and D3's DECIDE line is worded to it. Manufacture is cleared;
+> piece 1 starts after the user has seen that rewording.
 
 ## Equipment
 
@@ -145,8 +149,10 @@ required_gates: [V1, V2, V3, V4, V5]
   session (no shell tool runs, so not even Clear's dry run); `ask` is not measured here and V4 decides between them.
 - **D3 — the display (W1).** SessionStart prints, per drive, `disk: C:\ 130.3 GiB free of 951.6 GiB (warn under 50,
   floor 30; PreToolUse entry in ~/.claude/settings.json: yes|no)`; under the warning level a `DECIDE:` line — in this
-  session's first handoff, list the working outputs this session or its product left (folders and sizes) and ask which
-  may go; deleting is the human's word; under the floor also `floor:` — writing tools wait for a yes until free space
+  session's first handoff, report the working outputs that may be deleted, named by place (a folder declared
+  deletable, listed by its direct entries) or by a committed verdict that no longer needs them, without walking them for
+  sizes; this ECO deletes nothing (worded 2026-12-09 to the user's answer to D5 — it read "list ... (folders and
+  sizes) and ask which may go"; section 7); under the floor also `floor:` — writing tools wait for a yes until free space
   is above it. A failure prints `disk: not measured — <reason>`. It always exits 0. The "entry: yes|no" reads the user
   settings only (an entry in project or managed settings reads as "no").
 - **D4 — the gauge (C22) and the entry text.** C22 runs `--selftest` (the C19/C20 pattern; never `--check`, which reads
@@ -166,6 +172,9 @@ required_gates: [V1, V2, V3, V4, V5]
   - **B3 — delete automatically in a product's commit hook: not offered.** Clear stops build servers machine-wide and
     refuses while a capture runs (parallel sessions share the folder), its dry run walks every file (minutes), and its
     deletion-safety claims fell three times under review.
+  - **Ruled 2026-12-09, in the user's words: 「削除はせずに削除可能なファイルを報告する」.** Read by the producer:
+    nothing is deleted by this ECO's tool or under a standing word (B2 is not taken); what may be deleted is reported
+    (D3). Section 7.
 - **Not taken**: the disk line inside the dwell brief (D1); `deny` before V4 (D2); a matcher of all tools with a
   read-only allow-list (every call would pay about 128 ms, and the ccd and question tools would be caught); `onFailure`
   that blocks (a broken hook would stop every write); Windows Storage Sense (a machine setting of the user's; it deletes
@@ -229,7 +238,47 @@ documented); `-p` runs, where `ask` becomes a refusal (a stop, but no one sees w
 - R-1, ViewTube: the capture harness checks free space before a run and between captures, and refuses under the floor
   (reaches Codex and the human too). A ViewTube ECO, if the user wants it.
 - R-2, MoviePad-Remake's mutant runner (K1's source): the same.
-- With B2: ViewTube's standing clear after a verdict commit.
+- With B2: ViewTube's standing clear after a verdict commit — **not taken** (D5 ruled 2026-12-09).
+- R-3, ViewTube (from the user's question of 2026-12-09, section 7): working outputs written into the declared folder
+  from the start, and the bytes a run wrote recorded by that run when it ends, so that a report names them and their
+  sizes without a walk; images a verdict uses are named deletable at the verdict's commit, not by place. A ViewTube
+  ECO, if the user wants it.
+
+## 7. Rulings (2026-12-09) and the answer to the user's question
+
+The user's answer to the three questions, word for word: 「問一打ち切り採用、問２　削除はせずに削除可能なファイルを報告する。下見の段階で全ファイルを歩くので何分もかかります、とあるが、最初から残す必要がないファイルは下見しないでもわかるようにできないのか？問３ 問１問２がpushに影響しないのならpushしてもよい。問１問２の結果次第なら問３の設問はナンセンスかもしれない」
+
+- **Q1 — 打ち切り採用**: the design is adopted as it stands, all of it, without a fourth round. Round 3's finding (an
+  `ask`'s reason is shown to the user, not to the model) stays open; V4 records what the model sees.
+- **Q2 — D5**: in the user's words above. Read by the producer: this ECO deletes nothing and no standing word deletes
+  (B2 is not taken); what may be deleted is reported. D3's DECIDE line is reworded to it: "folders and sizes" asked
+  for exactly the walk that did not finish in 280 s.
+- **The question — can what need not be kept be known without the dry run's walk?** Read and measured 2026-12-09
+  (read only):
+  - **Which entries may go is already known without a walk where the place declares it.** ViewTube
+    `tools/agent-disposable.ps1` line 9: only things that may be deleted at any moment go in `.agent-disposable`;
+    evidence goes under `test-results/`. Listing its direct entries, as line 163 does: 105 entries (63 folders) in
+    0.4 ms (Python `os.listdir` / `os.scandir`). Section 0's "97 folders" of 2026-12-08 is not reconciled with this.
+  - **The dry run walks in two places**, both before the `-Delete` gate (line 176): the size of each entry (line 173),
+    and, for each registered worktree under the folder, a search for links inside it (line 159 → line 76), which
+    guards the hand-over to git when deleting. Neither is needed to say which entries may go. Which of the two costs
+    the minutes is not measured (section 0 named only the first).
+  - **Limits.** (1) Only outputs that never become evidence are known by place: images or raw outputs a verdict uses
+    are needed until the verdict is committed, so for those it is the commit, not the place, that makes them
+    deletable. (2) The known cases were outside any declared place: K1 in a session scratchpad; K2 directly under
+    `%TEMP%` (the declared folder came the day after, OBS-20261010-02); K3's folder is not known. (3) The method has
+    no declared-deletable place of its own: `grep` of `method/` for `disposable|使い捨て` finds none in that sense;
+    ViewTube's folder is the only one.
+  - **Sizes without a walk** only if the process that wrote the outputs records the bytes when it ends (R-3).
+    Otherwise the free space (W1) is the size signal.
+- **What changes here**: D3's wording and D5's ruling; section 6 gains R-3. **What does not**: sections 1-3 (frozen;
+  W1 already reads "put to the human", W3 "nothing is deleted"); the tool's events, thresholds and arms. A hook that
+  lists a declared folder found by a name convention, or a declared place in the kit (`method/templates/`), would be
+  new design outside `allowed_paths` and section 2's prediction: not folded in.
+- **Q3 — push**: the rulings do not change the four commits (`dca835e`, `917939e`, `35eb2ec`, `e24dd98`); they record
+  the filing as it was. This record is a fifth commit; it adds the user's words above and the counts of ViewTube's
+  folder — no new kind of public content.
+- **Manufacture**: cleared by Q1. Piece 1 starts after the user has seen D3's rewording.
 
 ## /preflight receipt (start path: manual — the user's 「段 2 に進む」)
 
@@ -252,7 +301,7 @@ documented); `-p` runs, where `ask` becomes a refusal (a stop, but no one sees w
 
 - 判定: **未収束** (round 軌跡: 13→4→1 — the limit of three rounds was reached without two rounds of nothing new).
   裁定質問: adopt the design as it stands, cut off here (all of it, or the parts named) / one more round / send it back.
-  Manufacture waits for that word.
+  Manufacture waits for that word. **Ruled 2026-12-09: 打ち切り採用, all of it** (section 7).
 - DoD:
   - ✔ 1 anchors — every session start/resume/clear/compact/fork; every write-capable tool call; every self-conformance.
   - ✔ 2 places — the new tool (made in piece 1); `self-conformance.py` lines 1993-2021 (the C19/C20 pattern);
@@ -291,4 +340,4 @@ documented); `-p` runs, where `ask` becomes a refusal (a stop, but no one sees w
   what `ask` and `deny` do under `bypassPermissions`; that a DECIDE line at a session start gets the folders put to the
   human; that the floor's prompts get space freed rather than clicked through; whether an allow rule the user adds
   ("don't ask again") overrides the hook's `ask`.
-- 未収束事項: round 3's finding; D5 (the user's); V4's choice between `ask` and `deny`.
+- 未収束事項: round 3's finding; D5 (the user's — ruled 2026-12-09, section 7); V4's choice between `ask` and `deny`.
