@@ -10942,6 +10942,9 @@ CHEAT-D10-038 から取った。数の一部は BomDD 作業ツリーの未 comm
    - 2026-10-25: セッションの作業フォルダが 169 GB(MoviePad-Remake EXP-20261024-01 の変異の実行の出力)、空きは 23.9 GB。user の「A」で
      消した。この事実は producer の記憶の記録にだけ在り、BomDD の記録には無い。
    - 2026-12-08: 上の user の報告。日時とフォルダは無い。10-25 と別の事象と読んだのは producer(空き 23.9 GB 対 数 GB・動画 対 画像)。
+   - 関連(数えない・2026-12-09 に足した — 記帳のときに見落としていた): ViewTube の ECO-VT-245(2026-10-09)。4 つの ECO の使い捨て物が
+     %TEMP% の直下に残り、user が 198 項目・約 15.2 GB を削除した(ECO-VT-245.md:11)。その日の空きは記録に無い。判定の後に残った点は
+     同じ型だが、空きを使い切りかけた記録ではないので件数に入れない。同じ出来事が OBS-20261010-02(削除の範囲)の 1 例目。
    - 同じ日の計数(ViewTube `298f70d2`): 追跡されている PNG は 5,395 経路・1.00 GB で、中身の違う画像は 1,342・0.25 GB。図面の側
      (`bomdd/ui/captures`)は 1,866 経路のうち 1,308、`test-results` は 3,528 経路のうち 2,497 が、同じ側の別の経路と同じ中身。作業ツリーの
      `test-results` は 1.77 GB。`.agent-disposable`(97 フォルダ)と `ViewTube-worktrees-recovered-20260803` は `du` が 280 秒で終わらず未測定。
@@ -10950,7 +10953,9 @@ CHEAT-D10-038 から取った。数の一部は BomDD 作業ツリーの未 comm
      (遡って回復できない観測データは 1 例でも保存を本文化してよい)。消す時点・空きの確認は書かれていない(「ディスク」「空き容量」は
      `method/` の本文に 0 件。retention は scenarios の企業向けテンプレートにだけ在る)。
    - 一般化: 成立する。
-   - 機械面: 止める= なし / 測る= なし。user が選んだ段 2 で、仕組みを ECO として起票する(まだ起票していない)。→ OBS-20261208-03。
+   - 機械面: 止める= なし / 測る= なし。user が選んだ段 2 で、仕組みを ECO として起票する(2026-12-09 に ECO-132 として起票・filed・未製造)。
+     製品の側には ViewTube の作業フォルダの道具(`tools/agent-disposable.ps1` の Root/Run/Clear・ECO-VT-245)が在り、置き場と削除の範囲を
+     限るが、空きは測らない。→ OBS-20261208-03。
 5. **比べ方を変えるときに、失ってはならないもの(照合の材料。新しい教訓ではない)。**
    - playbook のセルフゴールデンの根拠: 答えがすべて原器に在る転写漏れが 4 面連鎖し、R7 の後は golden 一発合格・所見 0。golden の CAD 並置の
      根拠: 逸脱 6 点が歴代 golden を 18 日超素通しした。
@@ -10987,7 +10992,8 @@ open と watch は語(golden・capture・並置・原器・視覚・画像・moc
   source: ViewTube ECO-VT-275
   evidence: ViewTube `8e3bc4ca` の `bomdd/eco/ECO-VT-275.md` §1・§8・Lesson、BomDD 作業ツリーの未 commit の調査 `bomdd/reports/count-survey-20261110/mock-reconcile/units/RESULT.md`
 - [watch 2/3] OBS-20261208-03 — **判定の後も作業の画像・生出力が残り続け、ドライブの空きを使い切りかけた。方法論は判定の前の保存を義務にしているが、消す時点と空きの確認を持たない**(2 回。2 回目は user の報告で日時とフォルダが無く、1 回目と別の事象かは producer の読み)
-  - Machine face: なし。user が選んだ段 2 で、仕組みを ECO として起票する。
+  - Machine face: なし(キット)。ECO-132 を起票した(2026-12-09・filed・未製造 — 空きの表示と下限)。製品の側は ViewTube の
+    `tools/agent-disposable.ps1`(置き場の限定と削除・OBS-20261010-02)で、空きは測らない。
   - 3 例目の条件: 作業の出力が空きを下限まで減らした別の記録、または起票した仕組みが止めた記録。
   source: 2026-10-25 のセッション(MoviePad-Remake EXP-20261024-01 の出力)、user の報告(2026-12-08)
-  evidence: 本節・教訓 4、BomDD `method/bomdd-playbook-v1.md` の生出力の保存と §13 の運用規則
+  evidence: 本節・教訓 4、BomDD `method/bomdd-playbook-v1.md` の生出力の保存と §13 の運用規則。関連(数えない): ViewTube `bomdd/eco/ECO-VT-245.md:11`
