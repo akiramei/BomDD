@@ -266,7 +266,8 @@ The user's answer to the three questions, word for word: 「問一打ち切り�
   - **Limits.** (1) Only outputs that never become evidence are known by place: images or raw outputs a verdict uses
     are needed until the verdict is committed, so for those it is the commit, not the place, that makes them
     deletable. (2) The known cases were outside any declared place: K1 in a session scratchpad; K2 directly under
-    `%TEMP%` (the declared folder came the day after, OBS-20261010-02); K3's folder is not known. (3) The method has
+    `%TEMP%` — the leftovers that made ViewTube create the declared folder (ECO-VT-245 itself, the same day: `70a27ebe`,
+    2026-10-09); K3's folder is not known. (3) The method has
     no declared-deletable place of its own: `grep` of `method/` for `disposable|使い捨て` finds none in that sense;
     ViewTube's folder is the only one.
   - **Sizes without a walk** only if the process that wrote the outputs records the bytes when it ends (R-3).
