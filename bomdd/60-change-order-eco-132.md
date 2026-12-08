@@ -117,7 +117,8 @@ required_gates: [V1, V2, V3, V4, V5]
   the next session start shows the disk line in its context.
 - **V4 — the stop, end to end.** A Claude Code session started with a test settings file whose floor is above today's
   free space, asked to run one harmless Bash command: in the default mode and in auto mode the command does not run
-  without a yes at the prompt. **If `ask` does not hold the call in either mode, D2 turns to `deny` and V4 is run
+  without a yes at the prompt. A headless start cannot show this (under `-p` an `ask` becomes a refusal, which does not
+  tell "waited for a yes" from "refused"), so V4 is two short interactive sessions with the user at the prompt. **If `ask` does not hold the call in either mode, D2 turns to `deny` and V4 is run
   again** (fixed now). The start waits for the user's word; the spelling of the start is shown before it.
 - **V5 — nothing else moves; the gate.** The diff inside `allowed_paths`; the full self-conformance exits 0 before each
   push; CI green for each pushed commit (read by the full SHA, per job); a calibrate receipt at verification.
@@ -152,11 +153,16 @@ required_gates: [V1, V2, V3, V4, V5]
   state outside the repository — the ECO-020 reasoning). `AGENTS.md`: a short section beside the dwell hook's — what it
   shows and stops, the two settings entries, `--check`, the limits.
 - **D5 — deletion: the user's choice (W3).** Options:
-  - **B1 — on the human's word, each time (recommended).** D3's DECIDE line and D2's prompts bring the moment to the
-    human; the AI lists folders and sizes and asks. Nothing else is built.
+  - **B1 — on the human's word, each time.** D3's DECIDE line and D2's prompts bring the moment to the human; the AI
+    lists folders and sizes and asks. Nothing else is built. **What is new under B1 is only the display and the floor**:
+    the deletion itself goes the way the producer's standing note already prescribed (report, propose deletion), and
+    that note did not prevent the second case (K3). B1 does not deliver "delete promptly".
   - **B2 — a standing word for folders a product declares deletable at any moment** (ViewTube's `.agent-disposable`):
     after a verdict is committed, the worker clears that folder without asking and reports what went. The anchor would
     be a product's own procedure or hook — a ViewTube ECO, not this one; BomDD has no commit hook of its own (ECO-025).
+    **Until that ECO wires it, B2 has no machine anchor either** (a standing word read by the worker).
+  - Neither is recommended over the other: the user's words ask for prompt deletion, and the producer does not propose
+    taking a stated expectation out of scope on its own reading.
   - **B3 — delete automatically in a product's commit hook: not offered.** Clear stops build servers machine-wide and
     refuses while a capture runs (parallel sessions share the folder), its dry run walks every file (minutes), and its
     deletion-safety claims fell three times under review.
@@ -236,12 +242,13 @@ documented); `-p` runs, where `ask` becomes a refusal (a stop, but no one sees w
 - **Unresolved items**: **confirmed** — OBS-20261208-03 lacks ECO-VT-245 as a related case (a separate record commit).
 - **Handoff state**: **reconstructable** — section 0 and `dca835e`.
 - **Acceptance target**: **confirmed** — the text 「段 2 に進む」 answered (quoted at the head): file, converge, show, stop.
-- **Discovered, not of the contract**: the dwell hook is installed on this machine (`--check` earlier this session); a
+- **Discovered, not of the contract**: the dwell hook is in the user settings (read, not changed) and printed its lines
+  at this session's compact; `--check` was not run; a
   Claude Code start with a test settings file (V4) needs the user's word; the hook semantics come from an extraction of
   the docs, not the docs' text.
 - **Start decision**: **PROCEED_WITH_LIMITS** — the filing only; no manufacture. No override.
 
-## Converge receipt (disk-floor-hook, C22 and the deletion question; 起動経路: 人間呼び出し — the producer's plan named `/converge`, which the user's 「段 2 に進む」 accepted)
+## Converge receipt (disk-floor-hook, C22 and the deletion question; 起動経路: 自発 — named in the producer's plan, which the user's 「段 2 に進む」 accepted; the user did not call it)
 
 - 判定: **未収束** (round 軌跡: 13→4→1 — the limit of three rounds was reached without two rounds of nothing new).
   裁定質問: adopt the design as it stands, cut off here (all of it, or the parts named) / one more round / send it back.

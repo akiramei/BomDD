@@ -4252,8 +4252,9 @@ changes:
       (Bash, PowerShell, Write, Edit, NotebookEdit, the filesystem and terminal MCP tools), prints "ask" under the floor
       (30) so that each call waits for the human's yes; it never prints "allow"; its own failure lets the call proceed. If
       V4 shows that "ask" does not hold a call, it turns to "deny". C22 runs its selftest. W3 (none): nothing is deleted;
-      whether deletion stays the human's word each time (B1, recommended) or a product's declared-disposable folder gets a
-      standing word (B2, a product's ECO) is the user's. Not done: a capture script's own check (the products' part);
+      whether deletion stays the human's word each time (B1; new under it are only the display and the floor) or a
+      product's declared-disposable folder gets a standing word (B2; no machine anchor until a product's ECO wires it) is
+      the user's; neither is recommended. Not done: a capture script's own check (the products' part);
       folder sizes; R7's volume of images; the dwell hook. Shares the mechanism and the reach limits of ECO-103 proposal 3
       (declined) and differs in what it binds (a resource, every session) and in having three cases; that proposal is not
       reopened. Not converged (13 -> 4 -> 1).
