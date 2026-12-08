@@ -4223,3 +4223,38 @@ changes:
       records of the three starts and of the full run were deleted on the user's words; owed for the closure commit - its own
       full run, push and CI.
     producer: EQ-006
+  - id: ECO-132
+    title: free disk space shown at every session start, and a floor under which Claude Code's writing tools wait for the human; deleting working outputs stays the human's word
+    date: 2026-12-09
+    origin: improvement
+    status: filed   # 2026-12-09 filed on the user's 「段 2 に進む」; filing only - the design is not converged (13 -> 4 -> 1) and manufacture waits for the user's word on that and on D5 (deletion)
+    receipt_author_role: producer   # ECO-077 observation field
+    source: >
+      The user's prompt of 2026-12-08: pixel comparison of captures uses a great deal of disk and verification time, and
+      working images that were not deleted promptly once left a few GB free on the drive. Recorded by lesson-promote in
+      dca835e as OBS-20261208-03 (watch 2/3): the method asks for raw outputs to be saved before the verdict and names no
+      point of deletion and no free-space check. Known cases: a session scratchpad of 169 GB with 23.9 free (2026-10-25);
+      ViewTube ECO-VT-245's leftovers under %TEMP%, 15.2 GB, the day's free space not recorded; the user's "a few GB".
+      Free space is the one signal readable at once (0.49 ms); folder sizes are not (du did not finish in 280 s).
+    order_ref: bomdd/60-change-order-eco-132.md
+    affected_refs: [method/tools/disk-floor-hook.py, method/tools/self-conformance.py, AGENTS.md]
+    no_impact_prediction: "(before manufacture; frozen) inside allowed_paths only; nothing under method/templates/, no skill, no playbook text, no CI workflow, no product repository; dwell-session-hook.py and bomdd-job.py unchanged; the user's ~/.claude/settings.json is outside allowed_paths and is installed on the user's word."
+    diff_audit:
+      baseline: "dca835e"  # HEAD before this filing
+      allowed_paths: [method/tools/disk-floor-hook.py, method/tools/self-conformance.py, AGENTS.md, bomdd/60-change-order-eco-132.md, bomdd/60-change-register.yaml, bomdd/reports/eco-132-disk-floor/]
+    required_gates: [V1, V2, V3, V4, V5]   # the order's machine copy (ECO-112 G1)
+    summary: >
+      W1 (measure): a new tool, method/tools/disk-floor-hook.py, run by its own SessionStart entry in the user settings,
+      prints at every start, resume, clear, compact and fork the free space of the working folder's drive and the
+      temporary folder's drive, the thresholds in effect and whether its PreToolUse entry is in the user settings; under
+      the warning level (50, Windows' GB) a DECIDE line asks for the working outputs to be put to the human in the first
+      handoff. W2 (stop once V4 fires it end to end; measure until then): its PreToolUse entry, on the write-capable tools
+      (Bash, PowerShell, Write, Edit, NotebookEdit, the filesystem and terminal MCP tools), prints "ask" under the floor
+      (30) so that each call waits for the human's yes; it never prints "allow"; its own failure lets the call proceed. If
+      V4 shows that "ask" does not hold a call, it turns to "deny". C22 runs its selftest. W3 (none): nothing is deleted;
+      whether deletion stays the human's word each time (B1, recommended) or a product's declared-disposable folder gets a
+      standing word (B2, a product's ECO) is the user's. Not done: a capture script's own check (the products' part);
+      folder sizes; R7's volume of images; the dwell hook. Shares the mechanism and the reach limits of ECO-103 proposal 3
+      (declined) and differs in what it binds (a resource, every session) and in having three cases; that proposal is not
+      reopened. Not converged (13 -> 4 -> 1).
+    producer: EQ-006
