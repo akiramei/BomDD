@@ -536,7 +536,10 @@ closure commit are not pushed.
     DECIDE line gets working outputs reported (one model, once, named two by place — section 9).
 - **Battery, row by row:**
   - **Q1 asked.** C22's line claims the selftest's arms on both sides and that zero arms is not a pass; it does not
-    claim the installation (`--check` is never run by it). AGENTS.md now claims what V4 measured, no more.
+    claim the installation (`--check` is never run by it). **Found after the closure commit** (`e9a9c23`, which said
+    "no more"): `AGENTS.md`'s sentence 「`ask` は manual モードでも auto モードでも呼び出しを止める」 is broader than V4's
+    measurement — one Bash call per mode, Claude Code 2.1.340, this machine. Not narrowed here (the window is closed);
+    it is narrowed when `AGENTS.md` is next changed under an ECO.
   - **Q2 asked.** Known-bad and known-good paired, labels from section 3's frozen clauses and from three planted defects
     — not from the tool's own output.
   - **Q3 asked.** The three planted defects fall one at a time; the other contract items are not planted one by one
