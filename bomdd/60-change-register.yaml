@@ -4227,7 +4227,7 @@ changes:
     title: free disk space shown at every session start, and a floor under which Claude Code's writing tools wait for the human; deleting working outputs stays the human's word
     date: 2026-12-09
     origin: improvement
-    status: implemented   # 2026-12-09 piece 1 made on the user's 「部品 1 を作る」 (order section 8): disk-floor-hook.py, C22, the AGENTS.md section; completion check 5/5 on the second of three requests; V4 met 2026-12-09 (section 9: manual and auto mode, the hook's ask held the call; the model sees no reason); V3 installed 2026-12-09 on 「組み込んで」 and met (section 10: --check exit 0; the line seen in this producer's session after a compact); V5 and the calibrate receipt not done. Filed on 「段 2 に進む」; not converged (13 -> 4 -> 1); ruled 2026-12-09 (section 7): 「問一打ち切り採用」 (all of it) and D5 「削除はせずに削除可能なファイルを報告する」
+    status: verified   # 2026-12-10 closed after the user's 「例外で記録」 (order section 11): V1-V5 met; 35eb2ec (method/improvements.md) recorded as an exception to allowed_paths on that word; owed for f2e9046 and the closure commit - the full run, the push and CI. Before: 2026-12-09 piece 1 made on the user's 「部品 1 を作る」 (order section 8): disk-floor-hook.py, C22, the AGENTS.md section; completion check 5/5 on the second of three requests; V4 met 2026-12-09 (section 9: manual and auto mode, the hook's ask held the call; the model sees no reason); V3 installed 2026-12-09 on 「組み込んで」 and met (section 10: --check exit 0; the line seen in this producer's session after a compact); V5 and the calibrate receipt not done. Filed on 「段 2 に進む」; not converged (13 -> 4 -> 1); ruled 2026-12-09 (section 7): 「問一打ち切り採用」 (all of it) and D5 「削除はせずに削除可能なファイルを報告する」
     receipt_author_role: producer   # ECO-077 observation field
     source: >
       The user's prompt of 2026-12-08: pixel comparison of captures uses a great deal of disk and verification time, and
@@ -4242,6 +4242,7 @@ changes:
     diff_audit:
       baseline: "dca835e"  # HEAD before this filing
       allowed_paths: [method/tools/disk-floor-hook.py, method/tools/self-conformance.py, AGENTS.md, bomdd/60-change-order-eco-132.md, bomdd/60-change-register.yaml, bomdd/reports/eco-132-disk-floor/]
+      head: "f2e9046"  # last record commit; the window is closed (10 commits, 8 paths; one outside allowed_paths - 35eb2ec, method/improvements.md - recorded as an exception on the user's 「例外で記録」; the closure commit holds records only)
     required_gates: [V1, V2, V3, V4, V5]   # the order's machine copy (ECO-112 G1)
     summary: >
       W1 (measure): a new tool, method/tools/disk-floor-hook.py, run by its own SessionStart entry in the user settings,
@@ -4258,4 +4259,18 @@ changes:
       folder sizes; R7's volume of images; the dwell hook. Shares the mechanism and the reach limits of ECO-103 proposal 3
       (declined) and differs in what it binds (a resource, every session) and in having three cases; that proposal is not
       reopened. Not converged (13 -> 4 -> 1); adopted as it stands on the user's 打ち切り採用 (2026-12-09).
+    verification: >
+      Verified 2026-12-10 after the user's 「例外で記録」 (order section 11) - the answer to whether 35eb2ec may be recorded
+      as an exception; the closure is the producer's, on the gates. V1 PASS: --selftest 28 arms (known-bad 11, known-good
+      17) under C22 in every self-conformance, on Windows and on Ubuntu in CI; three planted defects each exit 1. V2 PASS
+      (v2-real-machine.json). V3 PASS: installed on 「組み込んで」, --check exit 0, the line seen in the producer's session
+      after a compact (a fresh startup not seen). V4 PASS: in manual and in auto mode one echo waited at the prompt with
+      the hook's reason and did not run; D2 stays ask; the model receives only a refusal (round 3's finding, open). V5:
+      the window dca835e..f2e9046 (10 commits, 8 paths) is inside allowed_paths with one exception recorded on the
+      user's word - 35eb2ec, method/improvements.md; controls FAIL; the full self-conformance exited 0 before each of the
+      three pushes (eae6107, 602b196, c05a6f3) and CI 48136599592, 48198947489, 48316323531 are green on their three jobs;
+      six commits have no run of their own; the calibrate receipt is in section 11. Declared: the other modes, -p,
+      sub-agents and the other tools end to end not measured; the installed command runs the working tree's file;
+      free space moved unexplained; the bomdd-oq leak found outside the paths; no independent inspection; owed for
+      f2e9046 and the closure commit - the full run, the push and CI.
     producer: EQ-006

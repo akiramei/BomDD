@@ -27,6 +27,9 @@
 >
 > **V3 installed 2026-12-09 (section 10)** on the user's 「組み込んで」: `--check` exit 0; **V3 met** when this
 > producer's own session was compacted and its new context opened with the hook's line.
+>
+> **Closed 2026-12-10 (section 11)**, verified after the user's 「例外で記録」: V1-V5 met; `35eb2ec` recorded as an
+> exception to `allowed_paths`; round 3's finding and the modes not measured are declared limits.
 
 ## Equipment
 
@@ -412,6 +415,148 @@ path of this repository's tool, each beside the groups already there (the dwell 
 - Free space rose from 97.7 GiB (at the install) to 114.9 GiB (at the compact). This session deleted nothing; the
   rise is not investigated, as the fall was not.
 - AGENTS.md's limit line, which said V4 was unmeasured, now says what V4 measured (same commit as this note).
+
+## 11. クローズ (closure, 2026-12-10, verified after the user's 「例外で記録」; V1-V5 met, V5 with one recorded exception and its CI per pushed head; limits declared)
+
+**The word.** The user, 2026-12-10: 「例外で記録」 — the answer to 「35eb2ec(improvements.md の OBS 更新)を、範囲外の
+例外として記録してよいですか?」. Before that question the producer had told the user the order that follows the answer:
+the calibrate receipt, this closure record with the quick tier run alone, then a separate question for the push. The
+user did not say 「閉じて」; **this closure is the producer's, on the gates below, after that word.** The push of this
+commit is not covered by it.
+
+**The exception.** `35eb2ec` (2026-12-09 00:33, `method: OBS-20261208-03 - ...`) changed `method/improvements.md`, outside
+`allowed_paths`: it added ViewTube ECO-VT-245 to OBS-20261208-03 as a related case (not counted; stays 2/3) and named
+ECO-132 (filed) and the product's work-folder tool in the machine face (9 lines added, 3 removed). A record of the
+filing, made the same day; no instrument and no rule. **Recorded as an exception on the user's word; `allowed_paths` is
+not widened.** Left as it was: that OBS still says ECO-132 is filed and not made — updated when the OBS is next
+touched (step 3, R7), not here.
+
+**Window.** Baseline `dca835e` → filing `917939e` → `35eb2ec` → `e24dd98` → `255d816` → `eae6107` → manufacture `0feb8f2`
+→ records `602b196`, `6149e9e`, `c05a6f3`, `f2e9046` (diff_audit.head; **the window is closed**). Computed from git
+objects alone, with `allowed_paths` and the baseline read from the register's blob at the head: 10 commits, each naming
+ECO-132, no merge, 8 paths. **PASS with the one recorded exception** (`35eb2ec`, `method/improvements.md`). Control 1
+(no exception): FAIL on `35eb2ec`. Control 2 (`method/tools/disk-floor-hook.py` dropped): FAIL on `0feb8f2`. The
+script is not stored. Under `method/`, only `0feb8f2` and `35eb2ec` changed; **no instrument has changed since
+`0feb8f2`**. The diff and the ten messages were searched for the home folder's path, the user's address and `@gmail`:
+none.
+
+**The pushes** (each on the user's word; each from a clean linked work tree on the branch `push-255d816`, after the full
+self-conformance on that tree; the pre-push hook let each through, which it does only with a PASS witness equal to the
+tree):
+
+| Push | Range | Full run before it | CI (read by the full SHA, per job) |
+|---|---|---|---|
+| 1 (Q3, section 7) | `331bfea..eae6107` | exit 0 on `eae6107` (C11 929.0 s; `[cleanup] 残置 0 件`) | 48136599592 on `eae6107`: dotnet, fast (windows-latest), fast (ubuntu-latest) — success |
+| 2 (「push する」, after piece 1) | `eae6107..602b196` | exit 0 on `602b196` (C11 1,034.7 s; C22 PASS) | 48198947489 on `602b196`: the three jobs — success |
+| 3 (「push する」, 2026-12-09) | `602b196..c05a6f3` | exit 0 on `c05a6f3`, 22:26:36 to 22:47:41 +09:00 (1,264.8 s; C11 1,078.0 s; C22 PASS) | 48316323531 on `c05a6f3`: the three jobs — success; C22's line PASS in both `fast` jobs' logs |
+
+The outputs of the three full runs are in this session's scratchpad, not in the repository; the figures are transcribed
+from them. Push 1 also carried the baseline `dca835e` (the lesson-promote record, outside the window). The commits
+`917939e`, `35eb2ec`, `e24dd98`, `255d816`, `0feb8f2` and `6149e9e` have no CI run of their own; `f2e9046` and this
+closure commit are not pushed.
+
+**Acceptance, gate by gate** (by the clauses frozen in section 3).
+
+- **V1 — PASS.** `--selftest` 28 arms (known-bad 11, known-good 17; section 8), in `--quick` on each record commit, in
+  the full runs on `602b196` and `c05a6f3`, and under CI on Windows and on Ubuntu (C22 on Linux, unknown in section 8,
+  is now observed — the selftest only). The three planted defects each made it exit 1 (`p1_check.py` item 2; exit codes
+  only, not which arm).
+- **V2 — PASS** (`v2-real-machine.json`; section 8). This machine, one drive.
+- **V3 — PASS** (section 10). `--check` exit 0 on the real file; the line seen in this producer's session context after
+  a compact. The clause says "the next session start"; a compact is a SessionStart source in the same group. A fresh
+  `startup` has not been seen.
+- **V4 — PASS** (section 9). Section 3 says "the default mode"; this CLI's list of modes names `manual` and no
+  `default`, and the session was started with `--permission-mode manual`. In both modes one `echo` waited at the prompt
+  with the hook's reason shown, and did not run on the user's No. D2 stays `ask`; V4 is not run again.
+- **V5 — clause by clause.**
+  - *The diff inside `allowed_paths`*: met, with the one exception recorded on the user's word (above).
+  - *The full self-conformance exits 0 before each push*: met for the three pushes.
+  - *CI green for each pushed commit*: green on the head of each push; six commits of the window have no run of their
+    own.
+  - *A calibrate receipt at verification*: below.
+- **Owed for `f2e9046` and this closure commit**: the full self-conformance, the push (a separate word of the user's)
+  and the CI after it. Checked before this commit: the quick tier only. A red there reopens this ECO.
+
+**Declared limits (the producer's).**
+
+- **Round 3's finding stays open, now measured**: the model receives only a refusal, not the hook's reason. Both V4
+  sessions guessed the reason from the start's `floor:` line; a floor crossed in the middle of a session has no such
+  line. Not in this design; not a task taken here.
+- **Not measured**: `bypassPermissions`, `acceptEdits`, `dontAsk` and `plan` modes; `-p`; sub-agents; tools other than
+  Bash end to end (Write, Edit, PowerShell, the MCP tools: the matcher only, in the selftest); a floor crossed mid-session;
+  macOS; any machine but this one; the hook on Linux outside its selftest.
+- **The installed command runs the tool from this repository's working tree** (`method/tools/disk-floor-hook.py` in the
+  main checkout), not a pinned copy: a checkout of another branch or an edit there changes what every session runs.
+- **Free space** moved without an explanation: 130.3 GiB at the filing, 120.6 (V2), 99.2 and 97.4 (the V4 sessions),
+  97.7 (the install), 114.9 (the compact). This session deleted nothing. Not investigated.
+- **Found, outside this ECO's paths, not changed**: the full run leaves `bomdd-oq-*` folders under `%TEMP%`
+  (`process-qualification.py` line 1737, `ignore_errors=True`; section 8). A separate proposal was put to the user.
+- **The user's settings file as it was before V3** is in this session's scratchpad, not in the repository.
+- Not put through the operator entry (`bomdd-run`); no independent inspection; this closure and its receipt are the
+  producer's.
+- Sections 1 to 10 are left as written; where they say "not done", "unknown" or "not pushed", this section is the later
+  record.
+
+### 較正 receipt (/calibrate self-application - trigger ①: verified promotion; receipt_author_role = producer; one instrument new (C22), unchanged since `0feb8f2`)
+
+- **The claim (one sentence).** On a machine where it is installed, Claude Code sessions get the free space at each
+  start, resume, clear, compact and fork, and under the floor a write-capable call waits for the human's yes in manual
+  and in auto mode; C22 turns red when the hook's decisions go wrong in the ways its arms name.
+- **査定した主張と判定** (the claims assessed and their verdicts; measurement × evidence):
+  - "C22 turns red when a decision goes wrong": **observed / conditionally eligible** — 28 arms on both sides, the labels
+    from section 3's clauses frozen before manufacture; the three planted defects each exit 1. Not measured: which arm
+    each planted defect tripped; defects other than the three.
+  - "The printed free space is the real one" (V2): **observed / eligible** for this machine, one drive, one moment.
+  - "`ask` holds a write call in manual and in auto mode" (V4): **observed / conditionally eligible** — seen by the user
+    at the prompt, transcribed from the user's pasted screens; the auto session's terminal still shows its exchange,
+    the manual session's only its start command. One Bash call per mode, one CLI version (2.1.340), Windows.
+  - "The model receives no reason" (V4): **observed / eligible** for this version — both sessions' own answers.
+  - "Installed, and its line reaches a session's context" (V3): **observed / eligible** — `--check` on the real file;
+    the line in this session after a compact. Not for a fresh `startup`.
+  - "The full run passed before each push": **observed / conditionally eligible** — three runs on clean trees; the
+    pre-push hook's witness; the outputs are outside the repository.
+  - "CI is green on each pushed head": **observed / eligible for the three heads** — full SHA, per job, the run's head
+    compared. Not for the six commits without a run.
+  - "The diff is inside the window, with one exception": **observed / eligible** — from git objects; both controls red
+    on the commit that sets them.
+  - "A fresh `startup` shows the line", "`ask` holds the call in the other modes, in `-p` or in sub-agents", "this
+    closure commit passes the full run and CI": **unknown** (not run) — no eligibility given, none used.
+- **検出した計器欠陥と帰属** (instrument defects found, and attribution): none in C22 or the tool. Outside them:
+  `process-qualification.py` leaves its OQ folders behind (process-core; it does not change a verdict). In the record,
+  the producer's: section 7 said K2's declared folder came the day after (corrected in `eae6107`); `p1_check.py`'s first
+  run ended in a `UnicodeEncodeError` — an exit 1 that was not a red, fixed before the first edit. The start line's
+  "entry: no", true under `--settings`, was misread by a model as "the hook may not be active" (section 9) — a wording
+  observation, not a defect; left as designed.
+- **宣言した検出力の限界** (declared limits of detection):
+  - The assessor is the producer; a self-assessment is blind to the producer's own wrong premises (playbook §9).
+  - The selftest injects free space and drives; only V2 reads a real drive, and only this one.
+  - V4 is one call per mode, observed by the user and transcribed; the producer did not see the prompts.
+  - The window check reads paths, not what changed inside a path.
+  - Nothing here measures whether the floor of 30 and the warning level of 50 are the right values, or whether the
+    DECIDE line gets working outputs reported (one model, once, named two by place — section 9).
+- **Battery, row by row:**
+  - **Q1 asked.** C22's line claims the selftest's arms on both sides and that zero arms is not a pass; it does not
+    claim the installation (`--check` is never run by it). AGENTS.md now claims what V4 measured, no more.
+  - **Q2 asked.** Known-bad and known-good paired, labels from section 3's frozen clauses and from three planted defects
+    — not from the tool's own output.
+  - **Q3 asked.** The three planted defects fall one at a time; the other contract items are not planted one by one
+    (declared above).
+  - **Q4 asked.** The selftest's inputs are injected; V2 is the real-input check; the installed command names the
+    same file the selftest runs.
+  - **Q5 asked.** The fresh `startup`, the other modes, `-p`, sub-agents, the other tools end to end, macOS, the
+    commits without a CI run and this commit's own run are unknown and not counted as held.
+  - **Q6 asked.** Each full run's exit code was read before its push; each quick run's exit code was read alone
+    before its commit; CI was read before this section.
+  - **Q7 asked.** C22's known-bad arms run on every self-conformance; a selftest with zero arms fails C22.
+  - **Q8 asked.** The floor is a preventive gate. Its exits: the human's yes at the prompt, a cleanup command allowed
+    there, or the user's own terminal; the hook never prints `allow`, and its own failure lets the call proceed. The
+    yeses given under the floor are not counted or shown anywhere — declared, not built.
+  - **Q9 asked.** CI runs read by the full SHA and the run's head compared; the window script refuses a baseline other
+    than the register's; the witness equals the tree (the pre-push hook). The installed hook runs the working tree's
+    file, not a pinned one (declared above).
+  - **Q10 asked.** The limits above and the "Not measured" list.
+  - **Q11 asked.** Classes separated: Windows and Linux for the selftest; manual and auto for V4; one drive and two
+    injected drives. Not separated: the other modes, the other tools end to end, other machines.
 - Undo: remove the two groups that run `disk-floor-hook.py` from `~/.claude/settings.json`.
 
 ## /preflight receipt (start path: manual — the user's 「段 2 に進む」)
