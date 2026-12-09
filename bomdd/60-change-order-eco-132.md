@@ -333,6 +333,26 @@ Started on the user's 「部品 1 を作る」 — the answer to 「ECO-132 の�
   - `--check` exits 0 / 1 / 2 (installed / not / unreadable), as the dwell hook's does.
 - **Not done** (counted): V3 (installation, on the user's word), V4 (two short interactive sessions with the user at
   the prompt), V5 (the full run, the push and CI, the diff audit), the calibrate receipt. Round 3's finding stays open.
+- **V5's diff window, noted now**: from the baseline `dca835e` the window also holds `35eb2ec`, which changed
+  `method/improvements.md` (OBS-20261208-03's related case, a separate record of the same day) — outside
+  `allowed_paths`. At close it needs the user's word or a recorded exception; every other path in the window is inside.
+- **C22 on Linux is unknown**: the selftest has run only on this Windows machine; its first `ubuntu-latest` run is CI
+  after a push. The planted defects' record is exit codes only (each 1), not which arm each one tripped.
+- **This session's leftovers, by place** (about 09:05 +09:00; read only — the names and times of direct entries, no
+  size walk; nothing deleted):
+  - `%TEMP%`: `bomdd-selfconf-c11-tedvx55_` and `bomdd-oq-tj0j3r7z` (03:37 — the full run stopped at about 03:39,
+    before its cleanup); `bomdd-oq-60xq37vk`, `bomdd-oq-7qv1a9um`, `bomdd-oq-7bf_p1bp`, `bomdd-oq-5dvmpdh8` (03:48-03:56 —
+    the full run that passed and printed "[cleanup] 残置 0 件").
+  - The push worktree `.claude/worktrees/push-255d816` and its branch (at `eae6107`, pushed).
+  - The scratchpad: 28 small files.
+  - Older entries of the same kinds under `%TEMP%`: 130 more `bomdd-oq-*` (since 08-10), 8 `bomdd-selfconf-c11-*`, 6
+    `bomdd-selfconf-c14-*`, 40 `bomdd-brief-*` (10-18 to 10-26). Also 20 `ViewTubeEcoVt*` (12-07 to 12-08) from
+    ViewTube's sessions, outside its declared folder. `%TEMP%` holds 9,640 direct entries, 9,331 written in December.
+  - **Found**: the full run leaves `bomdd-oq-*` behind. `process-qualification.py` (process-core; C11 runs it) removes
+    its OQ folder with `shutil.rmtree(base, ignore_errors=True)` (line 1737) — the mechanism `self-conformance.py`
+    lines 147-152 record for its own folders (git's read-only objects on Windows, silenced by `ignore_errors`) and
+    fixed there on 2026-09-11. Its `[cleanup]` line covers only its own folders. Outside this ECO's paths; not changed.
+  - The fall of 9.7 GiB is **unexplained**: no size was walked, and nothing above is tied to it.
 
 ## /preflight receipt (start path: manual — the user's 「段 2 に進む」)
 
