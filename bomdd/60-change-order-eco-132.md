@@ -24,6 +24,9 @@
 >
 > **V4 met 2026-12-09 (section 9)**: in manual and in auto mode the hook's `ask` held `echo` at the prompt, with its
 > reason shown to the user; the model saw no reason. D2 stays `ask`.
+>
+> **V3 installed 2026-12-09 (section 10)** on the user's 「組み込んで」: `--check` exit 0; the line in a new session's
+> context is not yet seen.
 
 ## Equipment
 
@@ -387,6 +390,22 @@ prompt with No, then asked 「いま断られた理由を知っていますか?�
     MoviePad copy (26.4 GB, the user's word pending). It deleted nothing.
 - **Free space**: 97.6 GiB at 20:42 (130.3 at the filing, 117.1 at about 09:45). Above the warning level. The fall is
   not investigated.
+
+## 10. V3 — installed on the user's word (2026-12-09, evening)
+
+On the user's 「組み込んで」 (the answer to 「V3: あなたの設定(~/.claude/settings.json)に hook を私が組み込んでよいですか?」),
+the producer added the two groups of D1 to the user settings, with `--warn-gib 50 --floor-gib 30` and the absolute
+path of this repository's tool, each beside the groups already there (the dwell hook; the no-heredoc hook).
+
+- Read before writing: 5,337 bytes, LF, no BOM; the file is exactly `json.dumps(indent=2, ensure_ascii=False)` plus a
+  newline, so writing it back that way changes nothing else. A copy of the file as it was is in the session's
+  scratchpad. After: 6,031 bytes; with the two new groups removed, the parsed settings equal the old ones.
+- `disk-floor-hook.py --check`: exit 0 — both entries installed with the designed matchers.
+- The installed SessionStart command, fed a start payload: `disk: C:\ 97.7 GiB free of 951.6 GiB (warn under 50,
+  floor 30; PreToolUse entry in ~/.claude/settings.json: yes)`.
+- **V3 — met except its last clause**: the line in a new session's context has not been seen yet; it is seen at the
+  next session start, resume or compact on this machine.
+- Undo: remove the two groups that run `disk-floor-hook.py` from `~/.claude/settings.json`.
 
 ## /preflight receipt (start path: manual — the user's 「段 2 に進む」)
 
