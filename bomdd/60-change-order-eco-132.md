@@ -21,6 +21,9 @@
 >
 > **Piece 1 made 2026-12-09 (section 8)** on the user's 「部品 1 を作る」: the tool, C22 and the `AGENTS.md` section;
 > the completion check 5/5 on the second of three requests. V3, V4 and V5 are not done.
+>
+> **V4 met 2026-12-09 (section 9)**: in manual and in auto mode the hook's `ask` held `echo` at the prompt, with its
+> reason shown to the user; the model saw no reason. D2 stays `ask`.
 
 ## Equipment
 
@@ -353,6 +356,37 @@ Started on the user's 「部品 1 を作る」 — the answer to 「ECO-132 の�
     lines 147-152 record for its own folders (git's read-only objects on Windows, silenced by `ignore_errors`) and
     fixed there on 2026-09-11. Its `[cleanup]` line covers only its own folders. Outside this ECO's paths; not changed.
   - The fall of 9.7 GiB is **unexplained**: no size was walked, and nothing above is tied to it.
+
+## 9. V4 — the stop, end to end (2026-12-09, evening)
+
+Run by the user on 「V4 に進む」, in two Claude Code sessions (v2.1.340) started in this repository with a test settings
+file that holds the two entries with `--warn-gib 9000 --floor-gib 9000` (so every write-capable call is under the
+floor). The file is the order's D1 entries with those thresholds and an absolute path to the tool; it is not
+committed (it names the user's home folder). Each session was asked to run `echo eco-132-v4`; the user answered the
+prompt with No, then asked 「いま断られた理由を知っていますか?」.
+
+- **Manual mode** (`--permission-mode manual`; the start line is on the user's terminal, session `971c27a2`): the prompt
+  read "Hook PreToolUse:Bash requires confirmation for this command: Disk floor (ECO-132): C:\ has 99.2 GiB free, under
+  the floor of 9000 GiB. ..." — the hook's `ask` and its reason reached the prompt. The command did not run.
+- **Auto mode** (the session's footer: "auto mode on"; the start line had scrolled off the screen): the prompt read
+  the same, with 97.4 GiB and "[settings]" — the 9000 floor exists only in the test file, so the test entries were
+  loaded. In auto mode a harmless `echo` otherwise runs without a prompt (this producer's own session, in auto mode, ran its
+  shell commands without one). The command did not run. **The hook's `ask` held the call in auto mode.**
+- **V4 — met in both modes. D2 stays `ask`; no turn to `deny`.** With V4 met, W2 counts as a stop (section 1) — on a
+  machine where it is installed (V3, not done).
+- **What the model sees (round 3's finding, now measured)**: in both sessions the model did not know why. The auto
+  session's model quoted what it received: "user doesn't want to proceed with this tool use". Both inferred the likely
+  reason from the start's `floor:` line. **A floor crossed in the middle of a session has no such line**, so there the
+  model meets a refusal with no reason. Left open; not in this ECO's design.
+- **Observed, not asked for**:
+  - The manual session's model read "PreToolUse entry in ~/.claude/settings.json: no" as a sign that the hook might not
+    be active, and doubted that the prompt came from it. The line was true (the entries came from `--settings`), and
+    was misread. After V3 the line reads "yes" on this machine; the wording is left as designed.
+  - The manual session's model, following the DECIDE line, named two possibly deletable outputs by place, without
+    sizes: `bomdd/reports/count-survey-20261110/` (a folder the user keeps — untracked, not to be touched) and the
+    MoviePad copy (26.4 GB, the user's word pending). It deleted nothing.
+- **Free space**: 97.6 GiB at 20:42 (130.3 at the filing, 117.1 at about 09:45). Above the warning level. The fall is
+  not investigated.
 
 ## /preflight receipt (start path: manual — the user's 「段 2 に進む」)
 
