@@ -25,8 +25,8 @@
 > **V4 met 2026-12-09 (section 9)**: in manual and in auto mode the hook's `ask` held `echo` at the prompt, with its
 > reason shown to the user; the model saw no reason. D2 stays `ask`.
 >
-> **V3 installed 2026-12-09 (section 10)** on the user's 「組み込んで」: `--check` exit 0; the line in a new session's
-> context is not yet seen.
+> **V3 installed 2026-12-09 (section 10)** on the user's 「組み込んで」: `--check` exit 0; **V3 met** when this
+> producer's own session was compacted and its new context opened with the hook's line.
 
 ## Equipment
 
@@ -403,8 +403,15 @@ path of this repository's tool, each beside the groups already there (the dwell 
 - `disk-floor-hook.py --check`: exit 0 — both entries installed with the designed matchers.
 - The installed SessionStart command, fed a start payload: `disk: C:\ 97.7 GiB free of 951.6 GiB (warn under 50,
   floor 30; PreToolUse entry in ~/.claude/settings.json: yes)`.
-- **V3 — met except its last clause**: the line in a new session's context has not been seen yet; it is seen at the
-  next session start, resume or compact on this machine.
+- **V3 — met except its last clause** (as written at c05a6f3): the line in a new session's context has not been seen
+  yet; it is seen at the next session start, resume or compact on this machine.
+- **The last clause — seen on a compact (2026-12-09, after c05a6f3 at 20:59)**: this producer's session was compacted,
+  and its new context held `SessionStart:compact hook success: disk: C:\ 114.9 GiB free of 951.6 GiB (warn under 50,
+  floor 30; PreToolUse entry in ~/.claude/settings.json: yes)`, beside the dwell hook's line. **V3 met.** A fresh
+  `startup` has not been seen; it goes through the same group (the matcher names all five sources).
+- Free space rose from 97.7 GiB (at the install) to 114.9 GiB (at the compact). This session deleted nothing; the
+  rise is not investigated, as the fall was not.
+- AGENTS.md's limit line, which said V4 was unmeasured, now says what V4 measured (same commit as this note).
 - Undo: remove the two groups that run `disk-floor-hook.py` from `~/.claude/settings.json`.
 
 ## /preflight receipt (start path: manual — the user's 「段 2 に進む」)

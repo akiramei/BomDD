@@ -4227,7 +4227,7 @@ changes:
     title: free disk space shown at every session start, and a floor under which Claude Code's writing tools wait for the human; deleting working outputs stays the human's word
     date: 2026-12-09
     origin: improvement
-    status: implemented   # 2026-12-09 piece 1 made on the user's 「部品 1 を作る」 (order section 8): disk-floor-hook.py, C22, the AGENTS.md section; completion check 5/5 on the second of three requests; V4 met 2026-12-09 (section 9: manual and auto mode, the hook's ask held the call; the model sees no reason); V3 installed 2026-12-09 on 「組み込んで」 (section 10: --check exit 0; the line in a new session's context not yet seen); V5 and the calibrate receipt not done. Filed on 「段 2 に進む」; not converged (13 -> 4 -> 1); ruled 2026-12-09 (section 7): 「問一打ち切り採用」 (all of it) and D5 「削除はせずに削除可能なファイルを報告する」
+    status: implemented   # 2026-12-09 piece 1 made on the user's 「部品 1 を作る」 (order section 8): disk-floor-hook.py, C22, the AGENTS.md section; completion check 5/5 on the second of three requests; V4 met 2026-12-09 (section 9: manual and auto mode, the hook's ask held the call; the model sees no reason); V3 installed 2026-12-09 on 「組み込んで」 and met (section 10: --check exit 0; the line seen in this producer's session after a compact); V5 and the calibrate receipt not done. Filed on 「段 2 に進む」; not converged (13 -> 4 -> 1); ruled 2026-12-09 (section 7): 「問一打ち切り採用」 (all of it) and D5 「削除はせずに削除可能なファイルを報告する」
     receipt_author_role: producer   # ECO-077 observation field
     source: >
       The user's prompt of 2026-12-08: pixel comparison of captures uses a great deal of disk and verification time, and
