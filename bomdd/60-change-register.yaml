@@ -4274,3 +4274,34 @@ changes:
       free space moved unexplained; the bomdd-oq leak found outside the paths; no independent inspection; owed for
       f2e9046 and the closure commit - the full run, the push and CI.
     producer: EQ-006
+  - id: ECO-133
+    title: a change is one piece of work - the screen once before it, only the changed part's tests during it, the heavy tests and the evidence once on the final form; replies to the user within minutes
+    date: 2026-12-16
+    origin: improvement
+    status: filed   # 2026-12-16 on the user's 「起票して始める」
+    receipt_author_role: producer   # ECO-077 observation field
+    source: >
+      The user's prompts of 2026-12-16 after ViewTube Issue #24 (adding search conditions) took a week: BomDD has grown
+      too heavy; Contract First and its sibling projects are the reference. Measured from ViewTube's transcripts: 12,943
+      minutes elapsed - waiting for the user 46%, the AI's work and background runs 38% (83 hours), held tool calls 16%.
+      The user: the waits come from the AI running tens of minutes at a time; a fix in parts voids the evidence and it is
+      taken again; heavy end-to-end runs follow small fixes; A, B and C are one set with the screen made once before them;
+      comment errors in several places were fixed one at a time with a capture after each. In the record: build 65 changed
+      comments only and still ran R8 twice, completion reviews 19-22, a distribution, a real-window check and a 28-plan
+      capture sweep in its commit hook.
+    order_ref: bomdd/60-change-order-eco-133.md
+    affected_refs: [method/bomdd-playbook-v1.md, method/templates/product-profile/, method/onboarding/, method/tools/]
+    no_impact_prediction: "(at filing; frozen) inside allowed_paths only; no product repository - ViewTube's commit hook and process profile are a separate ECO in ViewTube."
+    diff_audit:
+      baseline: "577bea0"  # HEAD before this filing
+      allowed_paths: [method/bomdd-playbook-v1.md, method/templates/product-profile/, method/onboarding/, method/tools/, bomdd/60-change-order-eco-133.md, bomdd/60-change-register.yaml, bomdd/reports/eco-133-one-piece-of-work/]
+    required_gates: [V1, V2, V3]   # the order's machine copy (ECO-112 G1)
+    summary: >
+      W1 one change is one piece of work (steps collected first; a finding is not a boundary - the same kind of error is
+      fixed everywhere at once; no new ECO, build or delivery per finding). W2 the screen once before the steps, compared
+      once at the end. W3 only the changed part's tests during the work; the full suite, the real-window build and captures
+      once on the final form; a comment-only change takes no capture, distribution or acceptance run. W4 the final passing
+      run is the evidence; none for intermediate states. W5 R8, R9 and completion reviews not run by default; on the user's
+      request or when existing behaviour changes. W6 no message of the user waits more than 5 minutes for a reply; long
+      runs in the background; questions before long runs. W7 no transcription to ledgers.
+    producer: EQ-006
