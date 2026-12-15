@@ -83,3 +83,28 @@ required_gates: [V1, V2, V3]
   (AI plus background) and the elapsed time are recorded beside #24's.
 - **V3 — the gate.** The full self-conformance exits 0 before each push; CI is green for each pushed commit (read by the
   full SHA).
+
+## 4. Manufacture — piece 1 (2026-12-16)
+
+- **Where the heavy rules live.** R7 (side-by-side with the drawing's captures before golden, per UI-touching fix) and R8
+  (an independent review of every ECO touching `src/` or `test/`, up to two rounds, before golden) are in the product
+  profile's `change-management.md` §2 and in `/eco-fix` steps 3.5 and 3.6. The playbook names them only in history.
+  ViewTube's completion review is its own rule (R10, ECO-VT-284) and its commit hook's capture sweep is its own — both go
+  to the products' part.
+- **Checks in `method/tools/`.** None requires R7 or R8: the R7/R8 labels found in `bomdd-run.py`, `work-certificate.py`
+  and `bom-structure-check.py` are those tools' own rule or finding numbers; no script under `method/templates/` reads
+  "R8 対象外", "セルフゴールデン" or an independent-review record. **V1's second half has nothing to change** (by grep of
+  those words; not by running a change made the new way).
+- **Changed:**
+  - `method/templates/product-profile/change-management.md` §2: a new first item, 「作業の単位と重さ」 — W1 to W7 in the
+    profile's words, with R1 to R9 applied inside it; R7 runs once on the final form and not for a change that does not
+    change behaviour; R8 runs once on the final form, for a change of existing behaviour or on request, and its
+    exemption now covers comments, documents, mechanical changes and additions that do not change existing behaviour.
+  - `method/templates/product-profile/skills/eco-fix.md` steps 3.5 and 3.6: the same triggers; one line saying 3.5, 3.6
+    and the full suite run once on the final form, only the changed part's tests during the work.
+  - `method/bomdd-playbook-v1.md` §8: one paragraph after step 6 (candidate), with #24's numbers and a link to the
+    profile.
+- **Not changed:** R9 (the worker and the certificate) — its own cost line already says a one-line change costs one
+  worker launch; whether R9 stays the default is left to V2's measurement. Products already initialised keep their copy
+  of the kit until they take a new one.
+- `--quick` exit 0 after the change.
