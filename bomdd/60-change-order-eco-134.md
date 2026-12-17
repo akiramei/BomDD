@@ -83,3 +83,43 @@ required_gates: [V1, V2, V3]
 - **V1** — piece 1 is in the kit; `--quick` exits 0.
 - **V2** — the measurement of §3 is run and reported whole.
 - **V3** — the full self-conformance exits 0 before a push; CI is green for the pushed commit.
+
+## 5. Result of the measurement (2026-12-17, all four runs)
+
+Old basis of §3, minutes and seconds. No run failed as an instrument; the judge accepted all four changes.
+
+| Run | Installation (wall) | Change | Made again, first version | Contract and repair | Total | Old compatibility, first version | Wall clock of the total |
+|---|---|---|---|---|---|---|---|
+| 1 E | 2:05 | 6:24 | 11:22 | none | **17:46** | **43/43** | 18:22 |
+| 2 C | - | 3:49 | 10:45 | 9:30 | **24:03** | 1/43 | 24:51 |
+| 3 E | 2:32 | 6:53 | 13:30 | 5:55 | **26:18** | 41/43 | 27:12 |
+| 4 C | - | 3:21 | 13:37 | 10:06 | **27:03** | 3/43 | 27:54 |
+
+Read with §3's limits, as written before the runs:
+
+- **Better than before: not reached.** Both totals of E are over 16:50. (Not over 1.2 times C's: held; means 22:02 and 25:33.)
+- **P8 works: reached** (43 and 41, over 14). **Fully: once in two.**
+- **Level with the shortest, 5:26: not reached.**
+
+Facts beside it; they do not replace the limits:
+
+- C itself took 12:04 in the earlier comparison and 24:03 and 27:03 now. The model, its effort and the tokens written per second
+  are about the same; the same request now makes the model write 2.6 to 2.9 times as many tokens for the product made again
+  (14,615 before; 38,044 and 42,930 now). The program's version and the way it is started differ; which of them does it was not looked for.
+  So 16:50 and 5:26 cannot be set side by side with these totals as speeds. The other methods were not run again.
+- The change took E 3 minutes longer than C in both pairs (6:24 and 6:53 against 3:49 and 3:21): reading the standard,
+  filing, the specification. E got it back where the product was made again.
+- Run 3 lost two checks for one cause: the specification it wrote does not mention the member look-up, an interface the product has and the
+  change did not touch. Run 1 wrote it down. The standard asks for the promises the change touches; whether the untouched
+  ones are written is left to the session. This is the gap between 41 and 43.
+- Run 4's first judging holds about 60 seconds of the outside checks waiting for a stop, as C's and B's did before.
+
+Checks on the measurement: no command of the product-making sessions named a path outside their own folder except the clock and the browser's
+program; the judge, the earlier trials and the other folders of the run are not named in any of them. The installation qualification passes
+on a copy of both installed products; in run 1 the first attempt failed on three items because the box's user owned the
+files. The operational part passed in run 1 and was not run in run 3 (the copy failed on a folder only the box's user can read).
+An unrelated session of the same model, not started here, ran during the second half of run 3 and all of run 4.
+The box was slow at first on this version (12 seconds for each command); an empty `LOCALAPPDATA` for the program alone removed
+that before run 1, the same for both arms.
+
+V1: `--quick` exit 0. V2: run and reported whole. V3: not done. P4 (a machine check for what was not reported) is not built.
