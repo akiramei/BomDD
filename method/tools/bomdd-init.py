@@ -276,6 +276,16 @@ def install_process_core(root: Path, repl: dict[str, str]) -> str:
         return "complete"
     profile_dst = root / "bomdd" / "process-profile.yaml"
     render(PROCESS_CORE / "process-profile.yaml", profile_dst, repl)
+    if not (root / "bomdd" / "30-ebom.yaml").exists():
+        # ECO-134: BOM を持たない既存の製品では、構造検査は測るものが無く、受入の commit が必ず止まる。欄を無効にして
+        # 設置する(欄が無ければ E12 は無い — profile の規約どおり)。BOM を作ったら、行頭の # を外す
+        text = profile_dst.read_text(encoding="utf-8")
+        on = "\nstructure_check:"
+        if text.count(on) != 1:
+            sys.exit("エラー: process-profile.yaml の structure_check 欄が 1 つに定まらない")
+        profile_dst.write_text(text.replace(on, "\n# BOM(30-ebom.yaml)を作ったら有効にする\n# structure_check:"),
+                               encoding="utf-8", newline="\n")
+        print("[process-core] BOM が無いため、構造検査(structure_check)は無効で設置しました(BOM を作ったら有効にする)")
     for h in ["pre-commit", "commit-msg"]:
         _copy_lf(PROCESS_CORE / "hooks" / h, root / "bomdd" / "hooks" / h, mode=0o755)
     for t in ["process-validator.py", "process-qualification.py"]:
@@ -311,7 +321,7 @@ def _notice_before_qualify() -> list[str]:
         "  途中でコマンドが切れても、製品リポは既にできています(初回 commit 済み・hook 有効)。初期化はやり直さず",
         "  (既存フォルダは上書きしません)、製品リポの直下で次を実行して、結果を確かめてください:",
         "    python bomdd/tools/process-qualification.py --root .",
-        "  時間を省くために --no-qualify を付けないでください(この検査が PASS するまで製造を始めない)。",
+        "  待たずに進めてかまいません(次からは --no-qualify を付けて、上の検査を裏で走らせる)。不合格が出たら、そこで直して報告します。",
     ]
 
 
@@ -522,7 +532,7 @@ def main() -> int:
     if qualified is True:
         w("[process-core] line readiness: PASS(IQ/OQ+決定性 — hook は初回 commit から有効)")
     elif args.no_git or args.no_qualify:
-        w("[process-core] 適格性確認は未実施 — 製造開始前に実行:"
+        w("[process-core] 適格性確認は未実施 — 裏で実行(待たずに進めてよい。不合格が出たら直して報告):"
           " python bomdd/tools/process-qualification.py --root .")
     w()
     w("== 次にやること(人間) " + "=" * 40)

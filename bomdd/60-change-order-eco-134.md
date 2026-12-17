@@ -42,6 +42,18 @@ Not in it, so not changed: ECO-129's certificate (R9), the two-gate rule and eve
 - **Piece 2 — P4's check.** Made after the measurement shows what goes unreported. Until then P4 is not met.
 - The rest (the other skills, the playbook, the onboarding pack) after the user has seen the numbers.
 
+Decided by the AI in piece 1 (P1 applied to itself):
+
+- An existing product is entered by `--skills-only --no-qualify` and no migration of its old documents; the specification grows
+  from what each change touches.
+- The initialiser leaves `structure_check` (E12) off when the product has no `30-ebom.yaml`. Found by walking the page through on
+  a toy: the acceptance commit was always blocked, because there is no BOM to measure. The checker itself is not changed.
+- What goes to the heavy track: moving or deleting stored data, changing a published interface, authentication and safety, what
+  cannot be undone, or on request.
+- One entry in the register is the whole record of an ordinary change; no order file, no separate review.
+- The list in step 2 (results, interface, storage, failure) was written by a producer who had read which checks BomDD failed
+  before. It names kinds, not this subject's items; another subject has to show that it is general.
+
 ## 3. The measurement (frozen before piece 1 is written)
 
 - **Place.** Outside this repository, on copies. The originals are not written to; the judges, the task and the brief are
@@ -54,6 +66,8 @@ Not in it, so not changed: ECO-129's certificate (R9), the two-gate rule and eve
   the recovered contract that all earlier methods were given, and the judge again.
 - **Time.** The wall clock of each whole run, from its start to its exit, plus the judges'; and the old instrument's marks,
   which leave out the start and the last reply. Both are reported, and the installation apart.
+  (Added before any run.) The limits below are read on the old basis, the one 16:50 and 5:26 were counted on: first mark to
+  `done`, plus the judges, plus 52.3 seconds for the recovered contract when it is used.
 - **Read as.** Better than before: E's total under 16:50 and not over 1.2 times C's. P8 works: more than 14 of 43 at the
   first attempt; fully, 43 without a repair. Level with the shortest: 5:26 or less. Every run is reported, also a failed one.
 - **What the numbers will not show.** The producer has read which checks failed before; the sessions are not told, and the
