@@ -78,7 +78,7 @@ Decided by the AI in piece 1 (P1 applied to itself):
 
 ## 4. Acceptance
 
-required_gates: [V1, V2, V3]
+required_gates: [V1, V2, V3, V4]   # V4 added with piece 2 (§6)
 
 - **V1** — piece 1 is in the kit; `--quick` exits 0.
 - **V2** — the measurement of §3 is run and reported whole.
@@ -123,3 +123,24 @@ The box was slow at first on this version (12 seconds for each command); an empt
 that before run 1, the same for both arms.
 
 V1: `--quick` exit 0. V2: run and reported whole. V3: not done. P4 (a machine check for what was not reported) is not built.
+
+## 6. Piece 2, on the user's words of 2026-12-17
+
+The user, on §5: the aim is the part where BomDD is so far behind that its merits cannot justify it. 「BomDDが2日だが、メリットとして〇〇が
+ある、主張出来ればよいのです。…ベンチマーク勝負に陥らないように気を付けて。」 So the subject is not measured again, and 43 of 43 is not pursued.
+
+What the record of a product showed when it was read for that merit: an independent look found, before the user did, that saving after leaving a
+search erased a stored note, and that a long keyword pushed the search button out of reach. Piece 1 had removed the independent
+look from the ordinary change. To 「1 回だけ戻す」 (one look, on the final form, behind the user's own trial, for harm and for
+decisions not reported, without a document) the user answered: 「1 回だけ戻す」.
+
+- **P4 is now held by this look**, not by a machine: a script cannot tell which line of a difference was a decision.
+- **Which changes.** The proposal said "a change of existing behaviour". Read literally it leaves out an added function, and the erased
+  note was found in one. The page says: a change that touches operation, behaviour or data; not one of wording or appearance alone.
+- **Decided by the AI:** 30 minutes at most; harm is reported with the steps that reproduce it; after a repair only those steps are run again,
+  no second look; one line `second_look:` in the entry, so that a look not taken shows; `applied` waits for it.
+- **Not enforced.** No validator reads `second_look:`. Process-core is not changed (§1).
+- **Limit.** Looks do not add up: a change of nine days in the same product had many and still left eleven issues.
+
+**V4** — the look is run once, as the page words it, on a real change delivered without one; what it found and how long it took are
+written here, also when it found nothing.

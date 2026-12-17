@@ -4322,7 +4322,7 @@ changes:
     diff_audit:
       baseline: "75505d5"  # HEAD before this filing
       allowed_paths: [method/templates/product-profile/, method/onboarding/, method/tools/, method/improvements.md, bomdd/60-change-order-eco-134.md, bomdd/60-change-register.yaml, bomdd/reports/eco-134-one-page-standard/]
-    required_gates: [V1, V2, V3]   # the order's machine copy (ECO-112 G1)
+    required_gates: [V1, V2, V3, V4]   # the order's machine copy (ECO-112 G1)
     summary: >
       P1 the AI fills gaps and reports. P2 one approval, on the real thing. P3 asked first: the purpose, what was agreed,
       what cannot be undone. P4 machine checks look for the unreported. P5 ordinary words start the work. P6 the purpose is
