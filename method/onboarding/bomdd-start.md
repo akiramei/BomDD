@@ -74,4 +74,4 @@ BomDD(BOM-Driven Development)そのものの説明ではない — 方法の本�
 - 入口は状況ごとに 1 つ: 製品を始める前はこのファイル、製品リポの中ではその `AGENTS.md`。
   成果物・ID・粒度の規約は [ai-onboarding-pack.md](ai-onboarding-pack.md) が参照先である(入口ではない)。
 
-<!-- entry-stamp: sha256:d49b8253898a4ba5a39b06ca62bfab91ee7f4a56f8fdd6f4daa171f0e4c98275 -->
+<!-- entry-stamp: sha256:c2fc795fe1161d0ef53489ea63d7d54213441b5bc1adbd650b12d2ba116d33de -->
