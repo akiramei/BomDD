@@ -144,3 +144,20 @@ decisions not reported, without a document) the user answered: 「1 回だけ戻
 
 **V4** — the look is run once, as the page words it, on a real change delivered without one; what it found and how long it took are
 written here, also when it found nothing.
+
+## 7. Piece 2 made, and the look run once (V4, 2026-12-17)
+
+`AGENTS.product.md` has the look as step 8 and the acceptance as step 9; the first product that uses a light track has the same step.
+
+Run once on a small change that product had received the day before without a look (one dialog; 29 lines of code). A fresh agent, 24
+minutes, on copies since deleted. It found no lasting loss and nothing stuck, and it found, reproduced by running the version before and after:
+
+- **Two small harms the change had brought in.** Text a person wrote is gone when they have to leave the dialog to set something up first,
+  and the specification says two opposite things about it; and, rarely, a notice with its retry button disappears. Read again in the code by the
+  maker: both hold. The maker's own tests, the full suite and the user's acceptance had passed both.
+- **Three decisions not reported**, one of them the line that causes the second harm.
+
+So the look is worth its place on this one case. One case is not a rate, and the whole cost in a change that also repairs what the look finds is not
+yet seen; it ran here after the acceptance, not behind the user's trial. Whether the product repairs the two is its user's decision.
+
+V1 to V4: V1 `--quick` exit 0 again; V2 done; V4 done; V3 not done.
