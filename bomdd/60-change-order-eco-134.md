@@ -70,6 +70,8 @@ Decided by the AI in piece 1 (P1 applied to itself):
   `done`, plus the judges, plus 52.3 seconds for the recovered contract when it is used.
 - **Read as.** Better than before: E's total under 16:50 and not over 1.2 times C's. P8 works: more than 14 of 43 at the
   first attempt; fully, 43 without a repair. Level with the shortest: 5:26 or less. Every run is reported, also a failed one.
+  When the instrument fails, not the product, the run is undecided; it is repaired, run again in the same place in the order,
+  and reported as such. The total of a run whose change the judge refused is not set beside 16:50.
 - **What the numbers will not show.** The producer has read which checks failed before; the sessions are not told, and the
   standard's text names no item of the subject. Two runs are not a distribution. The subject is one small function. All the methods
   wrote down their assumptions when told to, so this subject does not show P1's or P4's difference.
