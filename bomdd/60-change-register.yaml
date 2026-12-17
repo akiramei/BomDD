@@ -4305,3 +4305,27 @@ changes:
       request or when existing behaviour changes. W6 no message of the user waits more than 5 minutes for a reply; long
       runs in the background; questions before long runs. W7 no transcription to ledgers.
     producer: EQ-006
+
+  - id: ECO-134
+    title: the product's standard is one page - the AI fills what the specification leaves open and reports it, people approve once on the real thing, and the subject BomDD lost on is measured again
+    date: 2026-12-17
+    origin: improvement
+    status: filed   # 2026-12-17 on the user's 「作り直して再戦」
+    receipt_author_role: producer   # ECO-077 observation field
+    source: >
+      The user, 2026-12-17: the manager rates a rival harness highly and asks what became of BomDD; its policy is not to
+      enforce but not to allow silence - the AI fills what the specification leaves open, reports it, and people may agree
+      afterwards. A comparison of 2026-12-13 outside this repository: BomDD 16:50, the longest of four methods.
+    order_ref: bomdd/60-change-order-eco-134.md
+    affected_refs: [method/templates/product-profile/, method/onboarding/bomdd-start.md, method/tools/bomdd-init.py]
+    no_impact_prediction: "(at filing; frozen) inside allowed_paths only; process-core, the certificate (R9) and the rules of the heavy track are not changed; no product repository."
+    diff_audit:
+      baseline: "75505d5"  # HEAD before this filing
+      allowed_paths: [method/templates/product-profile/, method/onboarding/, method/tools/, method/improvements.md, bomdd/60-change-order-eco-134.md, bomdd/60-change-register.yaml, bomdd/reports/eco-134-one-page-standard/]
+    required_gates: [V1, V2, V3]   # the order's machine copy (ECO-112 G1)
+    summary: >
+      P1 the AI fills gaps and reports. P2 one approval, on the real thing. P3 asked first: the purpose, what was agreed,
+      what cannot be undone. P4 machine checks look for the unreported. P5 ordinary words start the work. P6 the purpose is
+      written once and read again at the end. P7 only lessons that change a later decision. P8 the promises touched stand in
+      the specification as concrete examples. Piece 1 is the smallest form, measured before anything more is written.
+    producer: EQ-006
