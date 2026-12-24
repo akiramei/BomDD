@@ -4311,7 +4311,7 @@ changes:
     title: the product's standard is one page - the AI fills what the specification leaves open and reports it, people approve once on the real thing, and the subject BomDD lost on is measured again
     date: 2026-12-17
     origin: improvement
-    status: filed   # 2026-12-17 on the user's 「作り直して再戦」
+    status: verified   # 2026-12-25 closed on the user's 「閉じる」 (order section 8): V1-V4 met; the measurement's time limit not met (17:46 and 26:18 against 16:50), the compatibility limit met (43 and 41 of 43 against 14); owed for the closure commit - the full run, the push and CI. Before: 2026-12-17 filed on the user's 「作り直して再戦」
     receipt_author_role: producer   # ECO-077 observation field
     source: >
       The user, 2026-12-17: the manager rates a rival harness highly and asks what became of BomDD; its policy is not to
@@ -4323,10 +4323,23 @@ changes:
     diff_audit:
       baseline: "75505d5"  # HEAD before this filing
       allowed_paths: [method/templates/product-profile/, method/onboarding/, method/tools/, method/improvements.md, bomdd/60-change-order-eco-134.md, bomdd/60-change-register.yaml, bomdd/reports/eco-134-one-page-standard/]
+      head: "54599c4"  # last commit of the window; the window is closed (8 commits, 8 paths, none outside allowed_paths; the closure commit holds records only)
     required_gates: [V1, V2, V3, V4]   # the order's machine copy (ECO-112 G1)
     summary: >
       P1 the AI fills gaps and reports. P2 one approval, on the real thing. P3 asked first: the purpose, what was agreed,
       what cannot be undone. P4 machine checks look for the unreported. P5 ordinary words start the work. P6 the purpose is
       written once and read again at the end. P7 only lessons that change a later decision. P8 the promises touched stand in
       the specification as concrete examples. Piece 1 is the smallest form, measured before anything more is written.
+    verification: >
+      Verified 2026-12-25 on the user's 「閉じる」 (order section 8), asked with the time limit recorded as not met. V1 PASS:
+      pieces 1 and 2 in the kit, --quick exit 0. V2 PASS: four runs reported whole (section 5) - BomDD 17:46 and 26:18,
+      not under 16:50; 43 and 41 of 43 at the first attempt, over 14; the direct arm 24:03 and 27:03 with 1 and 3 of 43.
+      V3 PASS for 54599c4: the full self-conformance exit 0 on a clean linked work tree, pushed on the user's 「両方 push」,
+      CI 51649949447 green on its three jobs. V4 PASS: the look run once on a delivered change, 24 minutes, two small
+      harms and three unreported decisions (section 7); used again as written on that product's next change, 10
+      minutes, one omission found before delivery. Declared: the two days' times are not comparable as speed; the
+      producer knew the earlier failures; one small subject; the part the user named after the measurement - an
+      ordinary change of middle size, days against a day or two - is not measured; the look's cost behind a trial is
+      not measured; second_look is read by no tool; no independent inspection; owed for the closure commit - the full
+      run, the push and CI.
     producer: EQ-006

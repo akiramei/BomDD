@@ -161,3 +161,98 @@ So the look is worth its place on this one case. One case is not a rate, and the
 yet seen; it ran here after the acceptance, not behind the user's trial. Whether the product repairs the two is its user's decision.
 
 V1 to V4: V1 `--quick` exit 0 again; V2 done; V4 done; V3 not done.
+
+## 8. クローズ (closure, 2026-12-25, verified on the user's 「閉じる」; V1-V4 met; the time limit of §3 not met; limits declared)
+
+**The word.** The user, 2026-12-25: 「閉じる」 — the answer to 「ECO-134(作り直して再戦)を、時間は未達と記録したうえで閉じますか?」, asked
+with the three results below and with the push of this closure commit named.
+
+**What is recorded as the result** (§3's own reading, §5's figures):
+
+- Under 16:50: **not met** (17:46 and 26:18). Level with 5:26: not met.
+- More than 14 of 43 at the first attempt: **met** (43 and 41). Fully, 43 without a repair: once in two.
+- One independent look is back in the ordinary change (piece 2). Used twice, it found something twice: §7's two small harms after a
+  delivery, 24 minutes; and, on that product's next change, where the step was used as written, one omission of the maker's own
+  repair, 10 minutes, before the build was handed over. That product's user accepted the step as its rule on 2026-12-25.
+
+**Gates.**
+
+- **V1 — PASS.** Piece 1 and piece 2 are in the kit; `--quick` exit 0 on each commit of the window and on this one.
+- **V2 — PASS.** §5: all four runs, the undecided instrument and the old basis included.
+- **V3 — PASS for `54599c4`.** The full self-conformance on a clean linked work tree at `54599c4`, 2026-12-25 03:48:22 to 04:07:57
+  +09:00: exit 0, 1,174.2 s (C11 990.3 s), `[cleanup] 残置 0 件`; the witness's tree equal to `HEAD^{tree}`. Pushed from that tree
+  on the branch `push-54599c4` on the user's 「両方 push」 (`75505d5..54599c4`); the pre-push hook let it through. CI 51649949447, read
+  by the full SHA: dotnet, fast (ubuntu-latest), fast (windows-latest) — success. The seven commits before it have no run of their
+  own. Owed for this closure commit: the full run, the push and CI.
+- **V4 — PASS.** §7.
+
+**Window.** `75505d5` → `519dd82`, `80790bd`, `9e38a4f`, `1922c1b`, `285c076`, `2dffdec`, `1250d8e`, `54599c4` (diff_audit.head; the
+window is closed). Counted from `git log --name-only`: 8 commits, no merge, 8 paths, none outside `allowed_paths`. Seven name
+ECO-134; `54599c4` is ECO-129's `waiting_on` line in the register, an allowed path. The diff and the messages were searched for the
+home folder's path and the user's address: none.
+
+**Declared.**
+
+- The times of 2026-12-13 and of this measurement are not comparable as speed: the direct arm, unchanged in its task, took 24:03 and
+  27:03 where it had taken 12:04 (§5). Between the arms of the same day BomDD was shorter by about three and a half minutes on
+  average, over two runs each.
+- The producer knew which checks had failed before; the subject is one small function (§3).
+- After §5 the user set the aim: not the benchmark, the part where the gap is too large for the merits to carry (§6). **That part
+  is not measured here**: an ordinary change of middle size in a product, nine days against an estimate of one or two. The light
+  track has been used on three small changes of one product and on none of that size.
+- What the look adds to the whole when it runs behind the user's trial is not measured; neither use ran there. `second_look:` is
+  read by no tool. The heavy track is unchanged.
+- No independent inspection of this ECO. No line in `method/improvements.md`.
+- The measurement's folder is outside this repository and is not deleted; deleting it is the user's word.
+
+### 較正 receipt (/calibrate self-application - trigger ①: verified promotion; receipt_author_role = producer; no check new or changed; one tool changed, `bomdd-init.py`, 14 lines in `80790bd`)
+
+Made after C17 refused the closure without it: the producer wrote §8 first and had not started the assessment.
+
+- **The claim (one sentence).** The kit holds the one-page standard with one independent look; measured as §3 fixed it, it is not
+  faster than before and keeps the old behaviour where the direct way does not; `54599c4` passed the full run and CI.
+- **査定した主張と判定** (the claims assessed and their verdicts; measurement × evidence):
+  - "43, 1, 41 and 3 of 43 at the first attempt": **observed / eligible** — read again at this closure from the four runs' outputs
+    outside the repository (`first-score`, `old_compat`); they equal §5.
+  - "17:46, 24:03, 26:18, 27:03": **observed / conditionally eligible** — transcribed in §5 on the day; not derived again here. The
+    judges and the clock's marks are the earlier comparison's, used unchanged; they are not this repository's instruments.
+  - "The installer still installs" (`bomdd-init.py`): **observed / conditionally eligible** — two installations in the measurement,
+    and the installation check exit 0 on copies of both (its operational part in run 1 only). Which standing check runs the 14 changed lines was not looked for.
+  - "The full run passed on `54599c4` before the push": **observed / eligible** — exit read alone; every check's line PASS (C9 is
+    not in the local run); the witness's first line equal to `HEAD^{tree}`; the push a separate step after it.
+  - "CI is green on `54599c4`": **observed / eligible** — the run's head compared with the full SHA; three jobs, each success.
+  - "The window is inside `allowed_paths`": **observed / eligible** — two controls red where expected (`method/tools/` dropped:
+    `80790bd`; the register dropped: `54599c4`, `285c076`, `519dd82`).
+  - "The look found two harms in 24 minutes" (V4): **observed / conditionally eligible** — a sub-agent's report on copies since
+    deleted; both harms read again in the code; later, in that product, two of the tests written for their repair failed before
+    it. The 24 minutes are the sub-agent's own.
+  - "Used again, 10 minutes, one omission": **observed / conditionally eligible** — the harness gives 623 s; two tests written from
+    the finding failed before the correction and passed after. The correction was looked at by nobody else.
+  - "This closure commit passes the full run and CI"; "a change of middle size does not grow to days": **unknown** (not run) — no
+    eligibility given, none used.
+- **検出した計器欠陥と帰属** (instrument defects found, and attribution): none in this repository's checks. In the measurement, one:
+  the installation check first failed three items because the box's user owned the files of the copy — the way the copy was taken,
+  not the product; run again on a copy, it passes, and its operational part was not run for run 3 (§5). In the product's use of the look: 12 tests failed because the user's application was
+  running, the producer's omission, run again closed.
+- **宣言した検出力の限界** (declared limits of detection):
+  - The assessor is the producer (playbook §9). No blind arm, no known-bad arm for this assessment.
+  - Two runs an arm; one small subject; the earlier times are not comparable as speed (§5).
+  - Two looks are not a rate. Neither says what a look misses: the second look's own correction went unread.
+  - Nothing here measures the standard on a change of middle size, the part the user named.
+- **Battery, row by row:**
+  - **Q1 asked.** §8 first said `--quick` exit 0 "on this one" before it had been seen; it was then red on C17. Kept, and true
+    only after this receipt: the exit is read before the commit.
+  - **Q2 asked.** The judges' labels are the earlier comparison's, independent of this kit; the window count has two controls.
+    The look has no known-bad arm: its two finds were confirmed by tests that failed, its silences by nothing.
+  - **Q3 asked.** "The look is worth its place" rests on two cases, each a find; no case shows it passing a sound change.
+  - **Q4 asked.** The session that made the product again was given the task and what the change left; its log was read for
+    reads outside them on the day: none. Not read again here.
+  - **Q5 asked.** The three failed items of the installation check were not counted as a product failure nor as a pass; C9 is
+    not counted as passed locally (CI's dotnet job). The closure commit's runs are unknown, above.
+  - **Q6 asked.** Full run, then its exit, then the push, as three steps; CI's conclusion read before this closure was written.
+  - **Q7 NA.** No standing check added.
+  - **Q8 NA.** No gate added; `second_look:` is read by no tool (declared).
+  - **Q9 asked.** Work tree HEAD `54599c4`; witness tree `3219d748` equal to its tree; CI run 51649949447's head the same SHA.
+  - **Q10 asked.** Above and §8.
+  - **Q11 asked.** One class explains run 3's two losses: an interface the change does not touch is written or not from run
+    to run (§5). The totals hide it; it is not repaired, on the user's word that the benchmark is not pursued (§6).
